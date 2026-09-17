@@ -1,0 +1,41 @@
+# Agent instructions
+
+このプロジェクトは実装前です。作業依頼を受けてから、その依頼の範囲を実装してください。会話が自動で引き継がれることを前提にしません。
+
+## 最初に読む
+
+1. README.md と docs/source-status.md
+2. docs/design.md と docs/tokens.md
+3. docs/architecture.md と docs/plan.md
+4. 変更する範囲の docs/components.md / docs/interactions.md / docs/preview.md / docs/acceptance.md
+
+最新のユーザー指示を優先します。デザイン規則は docs/design.md、値は docs/tokens.md、動作は docs/interactions.md / docs/preview.md を参照します。referenceに置かれたgoal-conceptに近づくことを優先します。
+判断を変えたら docs/decisions.md に理由と影響を記録してください。
+
+## 実装の原則
+
+- Vite + React + TypeScript。スタイルはCSS Modules。実行時の直接依存は原則 react / react-dom。
+- React標準機能とHTML標準要素で実現する。独自の複雑なコンボボックスや汎用ルーターを作らない。
+- 外部ライブラリが必要な場合は、目的、標準機能での代替、保守負担を示す。追加が既存の依頼範囲を超える場合だけユーザーと相談する。
+- TSXと.module.cssは同じ部品フォルダーへ。グローバルCSSはリセット・トークン・基本文字組み。
+- app/preview → features → ui の依存方向を守る。uiからfeaturesを参照しない。features同士の内部を直接参照しない。
+- コード中のコメント等はすべて英語を使用する。コメントには日本語を使用しない。
+- 共通のデザイン値を部品に重複定義しない。実装後の共有トークンの管理元は src/styles/tokens.css。JSONの手動二重管理をしない。
+- 主操作はオレンジ。副操作は中立色。成功、注意、エラー、フォーカス、グラフ系列の意味を分離する。
+- 右下45度カットの初期値はボタン4px、独立パネル8px、必要な大きな作品枠12px。通常の入力欄と区切りは直線・長方形。
+- フォーカスが欠けるclip-pathの適用を避け、内容と装飾を分ける。機能するフォーカスを最優先する。
+- 発光、凹凸の縦線、色付き装飾レール、多重フレーム、都市背景、仮称NEXUSを追加しない。
+- 日英を実データで確認する。Enterは改行、Ctrl/Cmd+Enterは送信。IME変換中は送信しない。
+- 固定データとモック処理はfeature内へ分離。本文はテキストとして表示する。外部API・認証・AI返信を追加しない。
+- 既存ファイルを調べてから編集し、資料やユーザーの変更を上書き・削除しない。テンプレートは別の空ディレクトリで生成して比較する。
+
+## 完了条件
+
+- P0で定義する npm run typecheck / npm run lint / npm run build を実行する。スクリプトが未整備なら先に整備し、実行していない検査を合格にしない。
+- 変更範囲に関係する docs/acceptance.md の項目を確認する。見た目は両テーマ、キーボード、狭幅、200%拡大を実画面で確認する。
+- 日本語IMEなど実機が必要な項目を自動操作だけで合格にしない。未確認は理由と再現手順を残す。
+- 自動テストは壊れると困る状態遷移などに限定し、形だけのテストや不要な依存を増やさない。
+- docs/plan.md の進捗と、handoff/implementation-report-template.md に沿った実施記録を更新する。
+- 報告は「変更・確認結果・未確認・次の範囲」。ファイル作成、型検査、視覚検査の完了を混同しない。
+
+このAGENTS.mdは作業の入口です。詳細仕様をここへ複製して肥大化させないでください。
