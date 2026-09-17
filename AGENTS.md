@@ -1,6 +1,6 @@
 # Agent instructions
 
-このプロジェクトは実装前です。作業依頼を受けてから、その依頼の範囲を実装してください。会話が自動で引き継がれることを前提にしません。
+このプロジェクトはP0/P1の初版を実装済みです。現在地と未確認項目はdocs/plan.mdを参照し、作業依頼の範囲を実装してください。会話が自動で引き継がれることを前提にしません。
 
 ## 最初に読む
 
@@ -9,7 +9,7 @@
 3. docs/architecture.md と docs/plan.md
 4. 変更する範囲の docs/components.md / docs/interactions.md / docs/preview.md / docs/acceptance.md
 
-最新のユーザー指示を優先します。デザイン規則は docs/design.md、値は docs/tokens.md、動作は docs/interactions.md / docs/preview.md を参照します。referenceに置かれたgoal-conceptに近づくことを優先します。
+最新のユーザー指示を優先します。デザイン規則は docs/design.md、値は docs/tokens.md、動作は docs/interactions.md / docs/preview.md を参照します。references/images/goal-concept.png の配色・ボタンのハイライトに近づけ、過剰な縦線・多重枠・都市背景は省きます。画像から採用する範囲は docs/visual-reference.md を参照します。
 判断を変えたら docs/decisions.md に理由と影響を記録してください。
 
 ## 実装の原則

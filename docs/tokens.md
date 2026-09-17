@@ -2,7 +2,7 @@
 
 ## 管理元
 
-実装を開始したら、共有する値の管理元は src/styles/tokens.css とします。テーマは同じ変数名へ別の値を割り当てます。部品のCSS Moduleは役割名を参照します。JSONが必要になったときだけCSSから一方向で生成し、手動で二重管理しません。
+共有する値の管理元は [src/styles/tokens.css](../src/styles/tokens.css) です。テーマは同じ変数名へ別の値を割り当てます。部品のCSS Moduleは役割名を参照します。JSONが必要になったときだけCSSから一方向で生成し、手動で二重管理しません。
 
 このファイルは意味と初期値の仕様です。実装後にCSSを変更したら、この表と判断記録の対応も確認してください。既存CSS原本は未入手であり、下記をその復元とは呼びません。
 
@@ -21,23 +21,44 @@
 
 focusとinfoは初期の値が同じでも別の意味として保持します。
 
-## 中立色の初期提案（handoff-01で追加、未検証）
+## 中立色のP1採用値
 
-元の背景値が手元にないため、P0/P1の試作用の出発点を置きます。過去のコントラスト比はこの表へ流用しません。
+goal imageの色調に近づけるため、Darkの背景と面を初期提案から暗く調整しました。両テーマを実画面で確認しています。過去のコントラスト比はこの表へ流用しません。
 
 | 変数名案 | 役割 | Dark | Light |
 |---|---|---|---|
-| --color-bg | ページ背景 | #18202A | #F4F6F8 |
-| --color-surface | 基本パネル | #222C38 | #FFFFFF |
-| --color-surface-raised | 独立した上位面 | #2B3745 | #EDF1F5 |
-| --color-text | 本文 | #F0F3F7 | #202A35 |
+| --color-bg | ページ背景 | #101820 | #F4F6F8 |
+| --color-surface | 基本パネル | #18232F | #FFFFFF |
+| --color-surface-raised | 独立した上位面 | #202F3D | #EDF1F5 |
+| --color-text | 本文 | #EDF2F7 | #202A35 |
 | --color-text-muted | 時刻・補助本文 | #B4C0CE | #526171 |
-| --color-divider | 装飾的な区切り | #435160 | #D1D8DF |
+| --color-divider | 装飾的な区切り | #3B4B5B | #CBD4DE |
 | --color-control-border | 識別に必要な枠 | #8394A6 | #667788 |
 | --color-hover-neutral | 中立のhover面 | #2A3644 | #E9EEF3 |
 | --color-pressed-neutral | 中立の押下面 | #354354 | #DAE2EA |
 
-Primaryは文字・輪郭を保ち、通常面はsurface、hover・押下はまず上記の中立面を試します。状態面が必要なら role-surface / role-border などを追加し、不透明な実際の組み合わせで検査します。disabledは色を薄くするだけでなく、ネイティブのdisabledと文脈によって表現します。
+中立のhover・押下面は副操作に使います。Primaryにはgoal imageに近いオレンジ系のハイライト面を別に定義しています。今後も状態面が必要なら role-surface / role-border などを追加し、不透明な実際の組み合わせで検査します。disabledは色を薄くするだけでなく、ネイティブのdisabledと文脈によって表現します。
+
+## 主操作のハイライト（2026-09-17の方針更新）
+
+--color-primaryは引き続き文字・必要な輪郭の値です。明るい面へそのまま流用せず、P1で次の役割を両テーマに定義しました。
+
+| 変数名 | 役割 | Dark | Light |
+|---|---|---|---|
+| --color-primary-surface | 主ボタン内の通常ハイライト面 | #FF9B4F | #FF9B4F |
+| --color-primary-surface-hover | 同系色のhover面 | #FFAC70 | #FFAC70 |
+| --color-primary-surface-pressed | 同系色の押下面 | #EF8438 | #EF8438 |
+| --color-on-primary | 上記の面に載る文字・アイコン | #301A0A | #301A0A |
+| --color-danger-surface-hover | dangerのhover面 | #382632 | #FFF0F2 |
+| --color-danger-surface-pressed | dangerの押下面 | #4A2B37 | #F8DDE3 |
+
+明るいオレンジの面、文字、必要な輪郭、周囲の背景を組として検査します。面だけでボタンを識別できない場合は必要な輪郭を保ちます。focusは独立した--color-focusを使います。goal image内のHEXや生成画像の画素から正式値を採用したとは扱いません。
+
+## 初期値の予備計算とP1検証（2026-09-17）
+
+不透明なsRGBの候補90組を計算し、89組が用途別の基準を満たし、1組が未達でした。Darkのdanger文字 #FF7585 をpressed-neutral #354354へ載せると3.9069:1で、通常文字の4.5:1を満たしません。この組み合わせは採用せず、P1でdangerの押下面を調整しました。装飾区切りは今回の計算対象外です。
+
+初期値の全組み合わせと計算方法は [予備計算](../handoff/token-preflight-2026-09-17.md) に履歴として残しています。P1は専用のdanger押下面を使い、実装で使用する70組が基準を満たしています。[P1検証](../handoff/contrast-p1-2026-09-17.md) はCSSから直接読み取る `npm run check:contrast -- --report` で再生成できます。装飾区切り、forced colors環境、WCAG全項目を合格とする結果ではありません。
 
 ## 色以外の初期値
 
@@ -50,10 +71,10 @@ Primaryは文字・輪郭を保ち、通常面はsurface、hover・押下はま�
 | body | 1rem、行高1.65、基準16px | 今回の初期提案。ユーザーの文字サイズ設定を尊重 |
 | small | 0.875rem、行高1.5 | 今回の初期提案 |
 | heading | 1.25 / 1.5 / 2 / 3remから用途で選択 | 今回の初期提案。狭幅で縮小・折返し |
-| control | 最小の高さ40pxを起点 | 今回の初期提案。タッチ用途は44px程度も検討 |
+| control | 最小の高さ2.75rem（基準44px） | P1採用。タッチ・キーボード操作と文字サイズを考慮 |
 | motion | 120ms程度の短い色変化、reduced motionで停止 | 今回の初期提案 |
 
-カット量とフォーカスの線幅はCSS pxで定義する起点です。文字と余白の指定単位は拡大時の振る舞いを含めP1で確定します。境界用の0や1pxまで無理に余白系列へ合わせません。
+カット量と線幅はCSS px、文字と余白はremを採用しています。斜辺内側の補正量はborder幅×0.5858で共通化しました。200%ブラウザー拡大の実機確認は残っています。境界用の0や1pxまで無理に余白系列へ合わせません。
 
 ## グラフ系列
 
@@ -65,4 +86,4 @@ P3で --chart-series-1 / 2 / 3 … を独立して定義します。操作・状
 
 実装時の通常文字は4.5:1以上を基本とし、必要な操作枠等は隣接色に対して3:1以上を確認します。単なる装飾区切りと機能上必要な輪郭は同じ扱いにしません。[文字のコントラスト](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)、[非テキストのコントラスト](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 
-検査記録には、変数名、テーマ、前景HEX、実際の背景HEX、用途、比率、基準、合否を残します。hover、押下、フォーカス、状態表示も対象。透過を使う場合は合成後の色を検査します。今回この表のコントラスト計算は行っていません。
+検査記録には、変数名、テーマ、前景HEX、実際の背景HEX、用途、比率、基準、合否を残します。hover、押下、フォーカス、状態表示も対象。透過を使う場合は合成後の色を検査します。上記の予備計算を実装後の検証の代わりにはしません。

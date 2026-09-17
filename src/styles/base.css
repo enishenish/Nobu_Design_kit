@@ -1,0 +1,24 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 0; background: var(--color-bg); }
+body {
+  margin: 0;
+  color: var(--color-text);
+  font: var(--text-body)/var(--line-body) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font: inherit; }
+button, input, textarea, select { border-radius: 0; }
+button, select { touch-action: manipulation; }
+button:not(:disabled), select:not(:disabled) { cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.4; }
+svg { display: block; }
+button, a, input, textarea, select, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+::selection { background: var(--color-primary-surface); color: var(--color-on-primary); }
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}

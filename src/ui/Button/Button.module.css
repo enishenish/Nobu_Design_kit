@@ -1,0 +1,60 @@
+.button {
+  --button-border: var(--color-control-border);
+  --button-surface: var(--color-surface);
+  --button-text: var(--color-text);
+  position: relative;
+  isolation: isolate;
+  min-height: var(--control-height);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-6);
+  border: 0;
+  background: transparent;
+  color: var(--button-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: var(--line-small);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.button::before, .button::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  transition: background-color var(--motion-short) ease;
+}
+.button::before {
+  inset: 0;
+  background: var(--button-border);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-control)), calc(100% - var(--cut-control)) 100%, 0 100%);
+}
+.button::after {
+  inset: var(--border-width);
+  background: var(--button-surface);
+  --inner-cut: calc(var(--cut-control) - var(--cut-border-adjustment));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--inner-cut)), calc(100% - var(--inner-cut)) 100%, 0 100%);
+}
+.content { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); }
+.primary {
+  --button-border: var(--color-primary);
+  --button-surface: var(--color-primary-surface);
+  --button-text: var(--color-on-primary);
+}
+.danger { --button-border: var(--color-danger); --button-text: var(--color-danger); }
+.button:hover:not(:disabled) { --button-surface: var(--color-hover-neutral); }
+.button:active:not(:disabled) { --button-surface: var(--color-pressed-neutral); }
+.primary:hover:not(:disabled) { --button-surface: var(--color-primary-surface-hover); }
+.primary:active:not(:disabled) { --button-surface: var(--color-primary-surface-pressed); }
+.danger:hover:not(:disabled) { --button-surface: var(--color-danger-surface-hover); }
+.danger:active:not(:disabled) { --button-surface: var(--color-danger-surface-pressed); }
+.button:disabled {
+  --button-border: var(--color-divider);
+  --button-surface: var(--color-surface-raised);
+  --button-text: var(--color-text-muted);
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .button { border: var(--border-width) solid ButtonText; color: ButtonText; background: ButtonFace; }
+  .button::before, .button::after { display: none; }
+  .button:disabled { color: GrayText; border-color: GrayText; }
+}

@@ -1,86 +1,74 @@
-# ローカルで開始する手順
+# ローカルで起動する手順
 
-この資料を受け取った時点ではアプリ未実装です。以下のコマンドは、ローカルで実装を開始するときの手順です。この引き継ぎ作業では実行していません。
+P0/P1の初版は実装済みです。既存資料を保持してViteを取り込み、package-lock.jsonを生成しています。通常の起動でテンプレートを生成し直す必要はありません。
 
-## 1. 作業フォルダーを準備する
+## 1. fnmの環境を使う
 
-ZIPを展開し、README.mdとAGENTS.mdが直下にあるdesign-kit-devを作業フォルダーにします。フォルダー名は変更してもかまいません。既存リポジトリへ移す場合は、既存のAGENTS.mdやREADMEを置換せず、内容を確認して統合します。
+README.mdとpackage.jsonがあるディレクトリを開き、fnmが有効なターミナルで実行します。Nodeを直接インストールせず、既存のfnmで管理します。
 
-ローカルのCodexでそのフォルダーを作業対象として開きます。Codex CLIをすでに使っている場合は、ターミナルでそのフォルダーへ移動してcodexを起動できます。依頼文でファイル名を明示する方法は [公式のCodex作業例](https://learn.chatgpt.com/docs/prompting) を参照してください。未導入の場合は利用するCLI/IDEの公式セットアップを先に済ませます。
-
-ローカルでも上位フォルダーや個人設定のAGENTS指示が適用されることがあります。プロジェクト直下のこの資料だけを読む前提で衝突を無視しないでください。[OpenAI: AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-
-## 2. 環境確認（P0）
-
-ローカルのCodexへ [初回タスク](../handoff/local-codex-first-task.md) を渡してから、次を確認します。
-
-```sh
+```powershell
+fnm use
 node --version
 npm --version
-git --version
 ```
 
-採用時点で保守されているNode.jsのLTSを起点に、Viteとreact-tsテンプレートの必要条件を公式資料で照合してください。本資料では未確認のパッチ版を固定しません。決定した実バージョンをREADMEへ記録し、必要に応じて.node-version等とpackage.jsonのenginesへ反映します。OS/CPUも記録します。[Vite Getting Started](https://vite.dev/guide/)
+採用値はNode **24.21.0**、npm **12.0.2**です。.node-version、package.jsonのengines / packageManager、package-lock.jsonへ反映しています。
 
-初回のnpm取得にはネットワークが必要です。インストール済みの依存とローカルデータで動かすモック自体は、外部APIを必要としません。
-nodeのバージョン管理にはfnmを使用します。nodeを直接インストールするような行為は実施しないでください。
+2026-09-17の実装時はfnm **1.39.0**を使用しました。PowerShellプロファイルに設定された管理先は `%USERPROFILE%\.fnm`、選択されたNodeはその `node-versions\v24.21.0\installation` 配下でした。予備調査で見つけた別の管理先のnpm 11.19.0は採用していません。Codexのコマンド環境ではプロファイルのPATHが反映されなかったため、既存のfnm execと選択済みNodeのPATHを使って実行しました。システムのPATHやプロファイルは変更していません。
 
-## 3. 資料を壊さずViteを導入する（P0）
+fnmが見つからない場合は、未導入と決めつけて再インストールせず、利用中のシェルと既存のプロファイルを確認してください。対象Nodeが未導入の環境では、fnmを使って.node-versionの版を用意します。
 
-このフォルダーは空ではありません。既存資料のあるディレクトリでテンプレートの削除・上書きオプションを選ばないでください。
+## 2. 依存を再現して起動する
 
-安全な初期案は、親フォルダーに移り、存在しない一時名でreact-tsテンプレートを生成する方法です。次は名前の例であり、同名フォルダーが存在する場合は別名にします。
-
-```sh
-npm create vite@latest design-kit-vite-staging -- --template react-ts
-```
-
-生成したファイルを比較し、必要なVite/React/TypeScript/ESLintの設定と起動ファイルをdesign-kit-devへ取り込みます。生成物のREADMEでこのREADMEを置き換えません。一時フォルダーの.gitやnode_modulesはコピーしません。react-tsの依存・設定が将来変わっていたら、不要な追加機能をそのまま持ち込まず理由を記録します。
-
-`.gitignore`はP0で用意し、node_modules、dist、検査用一時物、ローカル環境ファイルを除外します。package-lock.jsonは追跡対象です。仕様、画像、必要なソースは追跡します。
-
-初回のみpackage.jsonを確定してからnpm installを実行し、package-lock.jsonを作成・記録します。以後の再現にはnpm ciを使います。npm ciはロックファイルを必要とし、package.jsonとの不一致を自動で書き換えて解決するコマンドではありません。[npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
-
-## 4. 用意するスクリプト
-
-| コマンド | 定義する責務 |
-|---|---|
-| npm run dev | Vite開発サーバー |
-| npm run typecheck | アプリと設定を含むTypeScript検査。設定に合うtsc -b等 |
-| npm run lint | ESLint |
-| npm run build | 型検査を含む構成かを明示し、Viteの本番ビルドを生成 |
-| npm run preview | ビルドした内容をローカル確認 |
-
-型検査の対象を把握し、Viteが変換できたことだけを型検査の成功としません。追加のtestスクリプトは有効なテストを導入したときに用意します。
-
-## 5. 起動と確認（P0/P1実装後）
-
-```sh
+```powershell
 npm ci
-npm run typecheck
-npm run lint
-npm run build
 npm run dev
 ```
 
-表示されたローカルURLをブラウザーで開き、`/?theme=dark#components` と `/?theme=light#components` を確認します。ポートは端末出力を正とし、5173だと決めつけません。devサーバーはローカル利用を起点にし、公開用の設定は追加しません。
+初回の依存取得にはネットワークが必要です。モックアプリ自体は外部API・認証・外部フォントを使いません。npm ciは既存のnode_modulesを置き換えます。通常の再起動のたびに実行する必要はありません。
 
-初回インストール直後はnpm ciを毎回重ねて実行する必要はありません。B02の再現確認はクリーンな作業コピー等で行い、実施条件を記録します。
+サーバーは127.0.0.1に限定しています。今回の確認URLは次のとおりです。使用中のポートによって変わるため、実際の端末出力を正とします。
 
-P2でチャットを実装した後は、`/?theme=dark&scenario=send-error&channel=design#chat` 等で状態を確認できます。今すぐ開ける完成アプリのURLではありません。
+- 開発版: `http://127.0.0.1:5173/?theme=dark#components`
+- 開発版ライト: `http://127.0.0.1:5173/?theme=light#components`
+- ビルド版: `http://127.0.0.1:4173/?theme=dark#components`
 
-## 6. Gitで継続する
+## 3. 検査とビルド
 
-新規フォルダーならローカルでGit管理を開始し、引き継ぎ資料と各段階の実装を小さく区切って記録します。外部のGitリポジトリは必須ではありません。
+```powershell
+npm run typecheck
+npm run lint
+npm run check:contrast
+npm run build
+npm run preview
+```
 
-初回は「handoff資料」、次に「P0基盤」「P1部品一覧」のように差分を分けると、設計と実装の変更を追いやすくなります。リモート作成やpushは、この資料を用意しただけで実施されたものではありません。
+| コマンド | 責務 |
+|---|---|
+| npm run dev | Vite開発サーバー |
+| npm run typecheck | tsc -bでアプリ・Vite設定を検査 |
+| npm run lint | ESLint。警告も失敗扱い |
+| npm run check:contrast | CSSから実装色を読み、70組の用途別基準を検査 |
+| npm run check:contrast -- --report | 上記の検査とP1の色レポート再生成 |
+| npm run build | typecheck成功後にViteでdistを生成 |
+| npm run preview | distのローカル確認用サーバー |
 
-## うまく開始できない場合
+2026-09-17に別の空ディレクトリへソースと設定をコピーし、ロックと取得済みキャッシュから `npm ci --offline --no-audit --no-fund`、続いてbuildが成功しました。これはキャッシュを使ったクリーンな依存展開の確認です。詳細と実画面の検査範囲は [実施記録](../handoff/implementation-report-2026-09-17.md) にあります。
+
+## 4. 初期取り込みの履歴
+
+公式react-tsテンプレートを空の `.work/vite-seed` に生成して比較しました。既存のREADME / AGENTS / docs / 参考画像をテンプレートで置き換えていません。生成時のテンプレートはOxlintを使用していましたが、本プロジェクトの指定に合わせてESLintを構成しました。変更理由と版は [判断記録](decisions.md) にあります。
+
+.gitignoreはnode_modules、dist、.work、ローカル環境ファイル等を除外します。package-lock.json、設定、ソース、資料、検証画像は追跡対象です。今回Gitへのステージング・commit・pushは実施していません。SHA256SUMSは初回資料の履歴として保持しています。
+
+## うまく起動できない場合
 
 | 状況 | 確認すること |
 |---|---|
-| package.jsonがない | この一式は実装前の資料。P0で基盤を作る |
-| npm ciが失敗する | ロックファイルの有無・整合、Node/npm版。まず原因を確認し、lockを安易に削除しない |
-| 色やフォントが画像と違う | 画像は参考。tokens/designの仕様、OS書体、テーマURLを先に確認 |
-| ローカルCodexが方針を知らない | 作業フォルダーとAGENTS.mdの位置、上位指示、初回タスクの読み込みを確認 |
-| 前のCSS/画像が見つからない | source-status.mdの初期提案で開始。原本との同一性は主張しない |
+| package.jsonがない | 実装前の資料を開いていないか、現在の作業ディレクトリを確認 |
+| npm / fnmが見つからない | シェルの初期化とfnmの選択先を確認。別のNodeを追加インストールしない |
+| npm ciが失敗する | lockとpackage.jsonの整合、Node/npm、ネットワーク・キャッシュ。lockを安易に削除しない |
+| 画面が開かない | dev / previewが稼働中か、出力されたポートか。previewの前にbuildを実行 |
+| chat等のURLで部品一覧が表示される | P2以降は未実装。説明付きのフォールバックが現時点の動作 |
+| 色やフォントが参考画像と違う | visual-referenceの採用範囲、OS書体、テーマURL、tokensを確認 |
+| 方針が引き継がれない | AGENTS.md、README、docs/plan.md、最新の実施記録を読む |

@@ -1,11 +1,12 @@
 # 共通部品の最小契約
 
-P1で先に実装するのはButton、Panel、Field、Statusと部品一覧です。以下はAPIの設計案で、完成したコードではありません。
+P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソースはsrc/uiとsrc/preview/ComponentGalleryにあります。以下の最小契約を初版に適用しています。
 
 ## Button
 
 - ネイティブbuttonを使用。既定のtypeはbutton、送信操作で明示的にsubmitを指定する。
-- variantは primary / secondary / danger。見た目は通常輪郭型。副操作は中立色。
+- variantは primary / secondary / danger。primaryはgoal imageに近いオレンジの輪郭と面のハイライト。secondaryは中立色の輪郭型、dangerは赤い文字・輪郭を起点にする。
+- primaryの通常・hover・押下・focus-visibleを区別し、両テーマで確認する。ハイライトに発光を使わず、フォーカスは独立した青緑の外枠とする。文字・面・必要な輪郭の組み合わせはトークンで管理する。
 - disabled、busy、標準button属性を受ける。busy時は二重実行を防ぎ「送信中…」等の名前を示す。
 - キーボードフォーカスを外側へ表示する。カットは装飾層で行い、疑似要素でクリックを妨げない。
 - 任意HEX、任意カット量、任意発光等のpropsは公開しない。サイズ分岐は実需要が出てから増やす。
@@ -44,7 +45,7 @@ ChatScreen / ChannelList / MessageList / MessageComposerはchat内へ置きま�
 
 | 部品 | 並べる状態 | 実操作で確認 |
 |---|---|---|
-| Button | primary、secondary、danger、disabled、busy、長い名前 | hover、押下、Tabフォーカス、Enter/Space |
+| Button | primary、secondary、danger、disabled、busy、長い名前 | hover、押下、Tabフォーカス、Enter/Space。primaryの面と輪郭をgoal imageと比較 |
 | Field | 通常、説明付き、エラー、disabled、textarea、長文 | 入力、ラベルの関連、フォーカス |
 | Panel | 16px/24pxの余白、長文、内部に操作を含むもの | カットからのはみ出し、拡大時の欠け |
 | Status | 各状態と文言 | 色を見なくても意味が伝わるか |

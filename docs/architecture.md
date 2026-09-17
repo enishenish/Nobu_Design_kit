@@ -1,13 +1,13 @@
 # アーキテクチャ案
 
-単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。以下は実装先の計画で、現在存在するソースの一覧ではありません。
+単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。P0/P1のapp / styles / ui / previewを実装済みです。featuresとpublic/fontsは後続の計画で、まだ作成していません。
 
 ## 技術と依存
 
 | 項目 | 方針 |
 |---|---|
 | 実行時の直接依存 | react / react-dom |
-| 開発用 | Vite、公式Reactプラグイン、TypeScript、React型、ESLintと標準テンプレート相当の設定 |
+| 開発用 | Vite 8.3.0、公式Reactプラグイン6.1.1、TypeScript 6.0.2、React型、ESLint 10.10.0。実バージョンはpackage-lock.json |
 | 初期テンプレート | react-ts。React Compiler等の追加構成は初期対象外 |
 | スタイル | .module.cssとCSSカスタムプロパティ |
 | 状態 | useState、関連した遷移にuseReducer、必要な共通設定だけContext |

@@ -1,0 +1,7 @@
+.status { display: inline-flex; align-items: baseline; gap: var(--space-2); font-size: var(--text-small); line-height: var(--line-small); }
+.symbol { font-family: var(--font-mono); font-weight: 700; width: 1em; flex: none; text-align: center; }
+.success { color: var(--color-success); }
+.warning { color: var(--color-warning); }
+.danger { color: var(--color-danger); }
+.info { color: var(--color-info); }
+.neutral { color: var(--color-text-muted); }

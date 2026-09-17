@@ -1,0 +1,91 @@
+import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { Button } from '../ui/Button/Button'
+import { ComponentGallery } from '../preview/ComponentGallery/ComponentGallery'
+import {
+  isTheme, readPreviewLocation, readSavedTheme, readSystemDark,
+  replacePreviewUrl, subscribeToLocation, subscribeToSystemTheme, themeStorageKey,
+} from './previewState'
+import type { ThemePreference } from './previewState'
+import styles from './App.module.css'
+
+const readHref = () => window.location.href
+
+export function App() {
+  const href = useSyncExternalStore(subscribeToLocation, readHref)
+  const systemDark = useSyncExternalStore(subscribeToSystemTheme, readSystemDark)
+  const [savedTheme, setSavedTheme] = useState(readSavedTheme)
+  const [resetKey, setResetKey] = useState(0)
+  const [notice, setNotice] = useState('')
+  const location = readPreviewLocation(href)
+  const preference = location.theme ?? savedTheme ?? 'system'
+  const theme = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
+    const background = getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim()
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background)
+  }, [theme])
+
+  function changeTheme(value: ThemePreference) {
+    setSavedTheme(value)
+    replacePreviewUrl(value)
+    try {
+      localStorage.setItem(themeStorageKey, value)
+      setNotice('テーマを変更しました。入力内容は保持されています。')
+    } catch {
+      setNotice('テーマを変更しました。このブラウザーでは設定を保存できません。')
+    }
+  }
+
+  function resetGallery() {
+    setResetKey(key => key + 1)
+    replacePreviewUrl(preference, true)
+    setNotice('入力とデモ操作を初期状態に戻しました。テーマは維持しています。')
+  }
+
+  return (
+    <div className={styles.app}>
+      <a className={styles.skipLink} href="#components" onClick={() => document.getElementById('components')?.focus()}>部品一覧へ移動</a>
+      <header className={styles.header}>
+        <div className={styles.identity}><span className={styles.mark} aria-hidden="true">//</span><span>DESIGN KIT</span><span className={styles.version}>v0.1</span></div>
+        <span className={styles.headerNote}>日常のツールに、少しの未来を。</span>
+        <span className={styles.themeLabel}><span aria-hidden="true">◐</span> {theme === 'dark' ? 'DARK' : 'LIGHT'}</span>
+      </header>
+
+      <main id="components" tabIndex={-1} className={styles.main}>
+        <div className={styles.intro}>
+          <div>
+            <p className={styles.eyebrow}>FOUNDATIONS / COMPONENT LIBRARY</p>
+            <h1>使うための、<span>デザイン。</span></h1>
+            <p className={styles.description}>読みやすく、迷わず、心地よく。<br />チャットから作品まで、ひとつのデザイン言語で。</p>
+          </div>
+          <dl className={styles.summary}>
+            <div><dt>共通部品</dt><dd>04</dd></div>
+            <div><dt>テーマ</dt><dd>02</dd></div>
+            <div><dt>デザイン仕様</dt><dd>0.3</dd></div>
+          </dl>
+        </div>
+
+        <section className={styles.settings} aria-labelledby="settings-title">
+          <div className={styles.settingsHeading}><h2 id="settings-title">確認用設定</h2><span>部品一覧 / 標準</span></div>
+          <div className={styles.settingsControls}>
+            <label className={styles.themeControl}>テーマ
+              <select value={preference} onChange={event => { if (isTheme(event.target.value)) changeTheme(event.target.value) }}>
+                <option value="dark">ダーク</option><option value="light">ライト</option><option value="system">OSに合わせる</option>
+              </select>
+            </label>
+            <Button onClick={resetGallery}>データをリセット <span aria-hidden="true">↺</span></Button>
+          </div>
+        </section>
+        <p className={styles.notice} role="status">{notice || '各部品は実際に操作できます。テーマを切り替えて比較してください。'}</p>
+        {location.messages.length > 0 && <div className={styles.urlNotice} role="status">{location.messages.map(message => <p key={message}>{message}</p>)}</div>}
+
+        <ComponentGallery key={`${location.screen}/${location.scenario}/${resetKey}`} />
+        <footer className={styles.footer}>
+          <span>DESIGN KIT <span className={styles.footerDivider}>/</span> 小さな規則で、つながる体験。</span>
+          <span>チャット・ログ・作品表示は次のステップ</span>
+        </footer>
+      </main>
+    </div>
+  )
+}
