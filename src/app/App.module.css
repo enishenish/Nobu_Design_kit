@@ -21,7 +21,6 @@
 .settingsHeading > span { color: var(--color-text-muted); font-size: var(--text-small); }
 .settingsControls { display: flex; align-items: center; gap: var(--space-6); }
 .themeControl { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-small); }
-.themeControl select { min-height: var(--control-height); max-width: 100%; padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-control-border); color: var(--color-text); background: var(--color-surface); }
 .notice { color: var(--color-text-muted); font-size: var(--text-small); margin: var(--space-3) 0 var(--space-6); overflow-wrap: anywhere; }
 .urlNotice { margin-bottom: var(--space-6); padding: var(--space-4); border: var(--border-width) solid var(--color-warning); color: var(--color-warning); font-size: var(--text-small); }
 .footer { display: flex; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-6) 0 var(--space-8); border-top: var(--border-width) solid var(--color-divider); color: var(--color-text-muted); font-size: var(--text-small); }
@@ -48,7 +47,6 @@
   .settingsHeading { display: flex; justify-content: space-between; flex-wrap: wrap; }
   .settingsControls { align-items: stretch; flex-wrap: wrap; gap: var(--space-3); }
   .themeControl { flex: 1 1 100%; justify-content: space-between; white-space: nowrap; }
-  .themeControl select { flex: 1; }
   .settingsControls > button { flex: 1 1 auto; }
   .footer { flex-direction: column; }
 }

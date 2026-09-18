@@ -7,7 +7,10 @@ type StatusProps = HTMLAttributes<HTMLSpanElement> & {
 const symbols = { success: '✓', warning: '!', danger: '×', info: 'i', neutral: '—' }
 
 export function Status({ tone = 'neutral', className = '', children, ...props }: StatusProps) {
-  return <span {...props} className={`${styles.status} ${styles[tone]} ${className}`}>
-    <span className={styles.symbol} aria-hidden="true">{symbols[tone]}</span>{children}
-  </span>
+  return (
+    <span {...props} className={`${styles.status} ${styles[tone]} ${className}`}>
+      <span className={styles.symbol} aria-hidden="true">{symbols[tone]}</span>
+      {children}
+    </span>
+  )
 }

@@ -1,9 +1,16 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import { Button } from '../ui/Button/Button'
+import { ControlFrame } from '../ui/ControlFrame/ControlFrame'
 import { ComponentGallery } from '../preview/ComponentGallery/ComponentGallery'
 import {
-  isTheme, readPreviewLocation, readSavedTheme, readSystemDark,
-  replacePreviewUrl, subscribeToLocation, subscribeToSystemTheme, themeStorageKey,
+  isTheme,
+  readPreviewLocation,
+  readSavedTheme,
+  readSystemDark,
+  replacePreviewUrl,
+  subscribeToLocation,
+  subscribeToSystemTheme,
+  themeStorageKey,
 } from './previewState'
 import type { ThemePreference } from './previewState'
 import styles from './App.module.css'
@@ -45,11 +52,23 @@ export function App() {
 
   return (
     <div className={styles.app}>
-      <a className={styles.skipLink} href="#components" onClick={() => document.getElementById('components')?.focus()}>部品一覧へ移動</a>
+      <a
+        className={styles.skipLink}
+        href="#components"
+        onClick={() => document.getElementById('components')?.focus()}
+      >
+        部品一覧へ移動
+      </a>
       <header className={styles.header}>
-        <div className={styles.identity}><span className={styles.mark} aria-hidden="true">//</span><span>DESIGN KIT</span><span className={styles.version}>v0.1</span></div>
+        <div className={styles.identity}>
+          <span className={styles.mark} aria-hidden="true">//</span>
+          <span>DESIGN KIT</span>
+          <span className={styles.version}>v0.1</span>
+        </div>
         <span className={styles.headerNote}>日常のツールに、少しの未来を。</span>
-        <span className={styles.themeLabel}><span aria-hidden="true">◐</span> {theme === 'dark' ? 'DARK' : 'LIGHT'}</span>
+        <span className={styles.themeLabel}>
+          <span aria-hidden="true">◐</span> {theme === 'dark' ? 'DARK' : 'LIGHT'}
+        </span>
       </header>
 
       <main id="components" tabIndex={-1} className={styles.main}>
@@ -57,7 +76,10 @@ export function App() {
           <div>
             <p className={styles.eyebrow}>FOUNDATIONS / COMPONENT LIBRARY</p>
             <h1>使うための、<span>デザイン。</span></h1>
-            <p className={styles.description}>読みやすく、迷わず、心地よく。<br />チャットから作品まで、ひとつのデザイン言語で。</p>
+            <p className={styles.description}>
+              読みやすく、迷わず、心地よく。<br />
+              チャットから作品まで、ひとつのデザイン言語で。
+            </p>
           </div>
           <dl className={styles.summary}>
             <div><dt>共通部品</dt><dd>04</dd></div>
@@ -67,18 +89,39 @@ export function App() {
         </div>
 
         <section className={styles.settings} aria-labelledby="settings-title">
-          <div className={styles.settingsHeading}><h2 id="settings-title">確認用設定</h2><span>部品一覧 / 標準</span></div>
+          <div className={styles.settingsHeading}>
+            <h2 id="settings-title">確認用設定</h2>
+            <span>部品一覧 / 標準</span>
+          </div>
           <div className={styles.settingsControls}>
-            <label className={styles.themeControl}>テーマ
-              <select value={preference} onChange={event => { if (isTheme(event.target.value)) changeTheme(event.target.value) }}>
-                <option value="dark">ダーク</option><option value="light">ライト</option><option value="system">OSに合わせる</option>
-              </select>
-            </label>
+            <div className={styles.themeControl}>
+              <label htmlFor="theme-select">テーマ</label>
+              <ControlFrame>
+                <select
+                  id="theme-select"
+                  value={preference}
+                  onChange={event => {
+                    const value = event.target.value
+                    if (isTheme(value)) changeTheme(value)
+                  }}
+                >
+                  <option value="dark">ダーク</option>
+                  <option value="light">ライト</option>
+                  <option value="system">OSに合わせる</option>
+                </select>
+              </ControlFrame>
+            </div>
             <Button onClick={resetGallery}>データをリセット <span aria-hidden="true">↺</span></Button>
           </div>
         </section>
-        <p className={styles.notice} role="status">{notice || '各部品は実際に操作できます。テーマを切り替えて比較してください。'}</p>
-        {location.messages.length > 0 && <div className={styles.urlNotice} role="status">{location.messages.map(message => <p key={message}>{message}</p>)}</div>}
+        <p className={styles.notice} role="status">
+          {notice || '各部品は実際に操作できます。テーマを切り替えて比較してください。'}
+        </p>
+        {location.messages.length > 0 && (
+          <div className={styles.urlNotice} role="status">
+            {location.messages.map(message => <p key={message}>{message}</p>)}
+          </div>
+        )}
 
         <ComponentGallery key={`${location.screen}/${location.scenario}/${resetKey}`} />
         <footer className={styles.footer}>

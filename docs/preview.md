@@ -2,13 +2,13 @@
 
 ## 画面
 
-限定的なハッシュ方式を使います。画面は #components / #chat / #logs / #portfolio。外部ルーターや汎用ルーティング機構は追加しません。
+限定的なハッシュ方式を使います。現在の画面は#componentsのみです。#chat / #logs / #portfolioはP2以降の計画で、外部ルーターや汎用ルーティング機構は追加しません。
 
 P0/P1ではcomponentsだけが実装対象です。未実装の画面を完成したようにリンク表示せず、未実装ハッシュで開かれた場合は部品一覧と「この画面は未実装です」の説明へ戻します。すべて実装後の不明なハッシュもcomponentsを既定とします。
 
-## URLの書式（handoff-01の初期提案）
+## URLの書式と実装範囲
 
-クエリーはハッシュより前に置きます。次の例は実装後にViteのルート配下で使う相対URLです。
+クエリーはハッシュより前に置きます。次の相対URLは、componentsが実装済み、chat / logsが実装後に使う計画です。現在chat / logsを開くと部品一覧と未実装の説明を表示します。
 
 | 再現する状態 | URL例 |
 |---|---|
@@ -19,16 +19,16 @@ P0/P1ではcomponentsだけが実装対象です。未実装の画面を完成�
 | 長文 | /?theme=dark&scenario=long-content#chat |
 | ログ・通常 | /?theme=light&scenario=default#logs |
 
-screenはハッシュ、theme / scenario / channelはURLSearchParamsで扱います。channelはchatだけで有効。themeはdark / light / system、scenarioは対象画面の一覧だけを受け付けます。不正値は既定へ戻して説明し、画面を壊しません。
+screenはハッシュ、theme / scenario / channelはURLSearchParamsで読み取ります。P1はcomponents / defaultのみを表示し、未対応の指定を説明します。channelは適用しません。themeはdark / light / systemを受け付けます。URLを開いただけでは正規化せず、リセット時にcomponents / defaultへ揃えます。
 
-| 画面 | 対応シナリオ |
-|---|---|
-| components | default（各状態を一覧で表示） |
-| chat | default / empty / send-error / long-content |
-| logs | default / empty / long-content |
-| portfolio | default / empty / long-content |
+| 画面 | シナリオ | 実装状況 |
+|---|---|---|
+| components | default（各状態を一覧で表示） | P1実装済み |
+| chat | default / empty / send-error / long-content | P2計画・未実装 |
+| logs | default / empty / long-content | P3計画・未実装 |
+| portfolio | default / empty / long-content | P4計画・未実装 |
 
-未対応シナリオはdefaultへ、存在しないchannelはdesignへ戻します。正規化する場合はreplaceStateを使い、履歴を無限に増やしません。
+P2以降は、対象画面の未対応シナリオをdefaultへ、chatの存在しないchannelをdesignへ戻す計画です。正規化する場合はreplaceStateを使い、履歴を無限に増やしません。
 
 ## テーマの優先順位
 
@@ -40,10 +40,16 @@ systemはOS設定へ追従します。明示的なdark/lightはOS変化で上書
 
 スクリーンショット検査ではsystemを使わず、lightかdarkをURLで指定します。テーマを変えても同一画面の入力やモックデータは維持します。
 
-## 戻る・進むとリセット
+## P1の戻る・進むとリセット
+
+hashchange / popstateと、アプリ内でのreplaceStateを購読しています。URLのscreenまたはscenarioが変わると部品一覧の入力・デモを初期化し、themeだけの変更では保持します。元の不正値を含むURL指定をkeyに使うため、未実装画面からスキップリンクで#componentsへ移った場合も初期化される既知の問題があります。[構造点検S1](../handoff/structure-review-2026-09-17.md) に記録しており、未修正です。
+
+テーマ変更とリセットはreplaceStateを使い、履歴を増やしません。リセット対象とURLの正規化は下記「P0/P1で確定した境界」のとおりです。
+
+## P2以降の履歴・リセット計画
 
 - 画面・シナリオ・チャンネル選択は履歴に残し、戻る/進むで対応する選択を表示する。
-- テーマ変更はreplaceStateを初期案とし、テーマ操作だけで履歴を埋めない。
+- テーマ変更はP1と同じreplaceStateを使い、テーマ操作だけで履歴を埋めない。
 - hashchangeとpopstateを適切に処理し、同じ変化で二重にリセットしない。pushState/replaceState後の表示も更新する。
 - 画面またはシナリオが変わると、対象の固定初期状態から開始する。
 - 同じ画面・シナリオ内のチャンネル移動は会話・下書きを保つ。新しいURL直開きや再読み込みでは固定データから始める。
@@ -53,9 +59,11 @@ systemはOS設定へ追従します。明示的なdark/lightはOS変化で上書
 
 ## プレビュー操作の置き場所
 
-画面選択、テーマ、シナリオ、リセットは「確認用設定」と表示した別領域へ置きます。チャットのメッセージ操作とは分けます。名称付きselectやbuttonを使い、キーボードで操作できるようにします。
+P1はテーマとリセットを「確認用設定」の領域へ置いています。画面・シナリオの選択UIはP2以降に追加する計画です。チャットのメッセージ操作とは分け、名称付きselectやbuttonでキーボード操作に対応します。
 
 確認用設定自体も幅320pxで操作できるように折り返します。初期のスクリーンショットには設定が写っていてかまいません。設定を隠す機能は必要になってから追加します。
+
+部品一覧のパネル間隔は24px（--space-6）で統一し、狭幅の縦並びやPanel見本の間でも変えません。同じ行のパネルは行の高さに揃え、見本をまとめる容器も内側へ高さを引き継ぎます。パネル内部の16px / 24pxの余白は密度の比較として維持します。
 
 ## P0/P1で確定した境界
 
@@ -64,6 +72,7 @@ systemはOS設定へ追従します。明示的なdark/lightはOS変化で上書
 - 部品一覧のリセット対象は表示名、プロジェクト名、メッセージ、デモの処理中・結果です。固定のdisabled IDと部品見本はそのままです。処理中のタイマーは破棄します。
 - リセット時は#components / scenario=defaultへreplaceStateで正規化し、channelを除き、現在のテーマを維持します。
 - 部品一覧の保存は600msの操作見本です。チャット送信ではなく、Enterはtextarea内の改行として動きます。
+- 保存の状態・操作結果IDとタイマーはuseGalleryDemoが管理し、文言・表示色はgalleryContentで対応させます。保存待機中も他のサンプル操作は試せますが、同じ保存の重複開始は抑止します。完了時には保存結果を表示し、リセット時は待機タイマーを破棄します。
 - P1は画面・シナリオがそれぞれ1種類のため選択UIを置かず、「部品一覧 / 標準」と表示します。P2以降で選択肢を増やします。
 
 ## 再現条件として記録するもの

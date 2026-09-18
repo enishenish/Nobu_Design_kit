@@ -8,12 +8,23 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 export function Button({
-  variant = 'secondary', busy = false, busyLabel = '処理中…',
-  disabled = false, type = 'button', className = '', children, ...props
+  variant = 'secondary',
+  busy = false,
+  busyLabel = '処理中…',
+  disabled = false,
+  type = 'button',
+  className,
+  children,
+  ...props
 }: ButtonProps) {
   return (
-    <button {...props} type={type} className={`${styles.button} ${styles[variant]} ${className}`}
-      disabled={disabled || busy} aria-busy={busy || undefined}>
+    <button
+      {...props}
+      type={type}
+      className={[styles.button, styles[variant], className].filter(Boolean).join(' ')}
+      disabled={disabled || busy}
+      aria-busy={busy || undefined}
+    >
       <span className={styles.content}>{busy ? busyLabel : children}</span>
     </button>
   )

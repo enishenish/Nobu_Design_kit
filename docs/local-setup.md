@@ -48,8 +48,8 @@ npm run preview
 | npm run dev | Vite開発サーバー |
 | npm run typecheck | tsc -bでアプリ・Vite設定を検査 |
 | npm run lint | ESLint。警告も失敗扱い |
-| npm run check:contrast | CSSから実装色を読み、70組の用途別基準を検査 |
-| npm run check:contrast -- --report | 上記の検査とP1の色レポート再生成 |
+| npm run check:contrast | CSSから色・参照トークン・opacityを読み、Secondary・合成色・変更不可フィールドを含む現在の188組を検査 |
+| npm run check:contrast -- --report handoff/contrast-new.md | 上記の検査と指定した新規ファイルへの保存。既存ファイルは上書きせず失敗する。引数なしではファイルを生成しない |
 | npm run build | typecheck成功後にViteでdistを生成 |
 | npm run preview | distのローカル確認用サーバー |
 
@@ -59,7 +59,7 @@ npm run preview
 
 公式react-tsテンプレートを空の `.work/vite-seed` に生成して比較しました。既存のREADME / AGENTS / docs / 参考画像をテンプレートで置き換えていません。生成時のテンプレートはOxlintを使用していましたが、本プロジェクトの指定に合わせてESLintを構成しました。変更理由と版は [判断記録](decisions.md) にあります。
 
-.gitignoreはnode_modules、dist、.work、ローカル環境ファイル等を除外します。package-lock.json、設定、ソース、資料、検証画像は追跡対象です。今回Gitへのステージング・commit・pushは実施していません。SHA256SUMSは初回資料の履歴として保持しています。
+.gitignoreはnode_modules、dist、.work、ローカル環境ファイル等を除外します。package-lock.json、設定、ソース、資料、検証画像は追跡対象です。初版は06aaec1にコミット済みです。リモートへpushはしていません。SHA256SUMSは初回資料の履歴として保持しています。
 
 ## うまく起動できない場合
 

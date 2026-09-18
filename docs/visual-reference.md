@@ -15,10 +15,10 @@
 | 画像で見える特徴 | 採用する内容・差分 |
 |---|---|
 | 青みを帯びた暗い背景と明るい背景 | 両テーマの色調を目指す。P1でDarkの背景・面を調整し、実画面を記録 |
-| 鮮やかなオレンジの輪郭とボタン内の面 | 主操作のハイライトへ採用。文字・面・必要な輪郭は別トークンで検査 |
+| 鮮やかなオレンジの輪郭とボタン内の面 | 現在は半透明の着色と太いオレンジ輪郭。Lightは輪郭を明るくし、文字は読みやすい本文色に分離 |
 | ボタンや選択箇所から周囲へ広がる光 | 発光・ぼかしは採用しない。ハイライトは面と輪郭で表現 |
 | 凹凸のある縦線、オレンジの縦レール、多重の外枠 | 省く。中立色の単線と必要な区切りに整理 |
-| 複数の角を大きくカットしたボタン・入力欄 | button右下4px、panel右下8pxを起点に限定。入力欄は長方形 |
+| 複数の角を大きくカットしたボタン・入力欄 | 追加指定でbutton左上4px・右下12px、panel/card四隅6pxを維持。フォームは四隅4px |
 | オレンジの入力フォーカス | 採用しない。フォーカスは独立した青緑の外枠で位置を示す |
 | NEXUS、都市背景、顔写真、Inter/Noto Sans JP表記 | 正式な名称・素材・配布書体とは扱わない。初期はOS標準書体と架空データ |
 | チャット添付、Agents、検索、スライダー、バーグラフ等 | 画像は用途のイメージ。P0–P4の機能を増やす根拠にはしない |
@@ -48,19 +48,31 @@
 
 | 観察 | 実装時の扱い |
 |---|---|
-| ライト側の選択下線が明るいオレンジに見える | --color-primaryのライト初期値 #96500Bを起点にする。画像から採色しない |
-| 送信ボタンは控えめな輪郭型だけになっている | 現在の目標ではgoal imageに近いオレンジ系のハイライト面を追加し、文字色と分けて検査する |
+| ライト側の選択下線が明るいオレンジに見える | 用途ごとに色を分離。小さな文字は #96500B、主ボタン輪郭は #C76312、着色の元色は #FF9B4F。画像から採色しない |
+| 送信ボタンは控えめな輪郭型だけになっている | 最新の指定では半透明で着色し、2pxの太い輪郭と非対称カットで強調する |
 | 面にわずかな明暗のむらがある | フラットな不透明面を起点にする。背景のテクスチャやグラデーションを追加しない |
-| カットの大きさや画面全体の枠が数値仕様と一致するとは限らない | button 4px、独立panel 8pxをCSS値で実装する。画面全体をカット必須にしない |
+| カットの大きさや画面全体の枠が数値仕様と一致するとは限らない | 現在のbutton左上4px・右下12px、panel四隅6pxをCSS値で実装する。画面全体をカット必須にしない |
 | 入力はplaceholder中心で、表示ラベルがない | 実装ではラベルと説明を関連付ける。入力名をplaceholderだけへ依存させない |
 | 時刻のtimezoneや未読が省略されている | 仕様に従いUTCと未読を示す。画像を理由に情報を削らない |
 | フォーカス・hover・失敗・無効・狭幅が描かれていない | 部品一覧とシナリオ、実操作で確認する |
 | ショートカット説明やボタン比率が視覚的に調整されている | 折返しと操作領域を含め、実画面で寸法を決める |
 
-画像全体のピクセル一致は受入条件にしません。P1ではgoal imageから採用した色調とボタンのハイライトが見えることを、両テーマの実画面で比較します。同時にdesign.md / tokens.md / interactions.md / acceptance.mdの具体的な条件を満たします。
+画像全体のピクセル一致は受入条件にしません。goal imageから採用した色調に加え、最新のユーザー指定の半透明ボタン・太枠・カットを両テーマで比較します。同時にdesign.md / tokens.md / interactions.md / acceptance.mdの具体的な条件を満たします。
 
 ## 実装結果の画像
 
-P1の部品一覧を [ダーク](../handoff/screenshots/p1-dark-desktop.png) / [ライト](../handoff/screenshots/p1-light-desktop.png) として同じ1440×900 CSS pxで保存しました。ボタン・入力・狭幅の画像、URL、環境、未確認事項は [初版の実施記録](../handoff/implementation-report-2026-09-17.md) にあります。生成画像は上書きしていません。P2ではチャット通常/失敗の実際の画面を追加します。
+現行P1の配色・Secondary見本・半透明ボタン・フォームは、[Dark](../handoff/screenshots/secondary-dark-desktop.png) / [Light](../handoff/screenshots/secondary-light-desktop.png) / [Dark 320](../handoff/screenshots/secondary-dark-320.png) / [Light 320](../handoff/screenshots/secondary-light-320.png) を参照してください。撮影条件・操作確認・未確認事項は [Secondary整理時の記録](../handoff/secondary-cleanup-2026-09-17.md) にあります。以後の構造点検・文書更新では見た目を変更していません。
+
+以下は変更時点ごとの履歴です。古いボタン面・フォーム形状・パレット表記を現在の仕様として採用しません。
+
+| 変更時点 | 画像・記録 |
+|---|---|
+| フォーム四隅4px・変更不可の実線化・24px間隔 | [Light 390](../handoff/screenshots/form-light-390.png) / [Dark](../handoff/screenshots/form-dark-desktop.png) / [320](../handoff/screenshots/form-gaps-320.png)、[記録](../handoff/form-spacing-revision-2026-09-17.md) |
+| Lightの主操作色・変更不可識別 | [Light](../handoff/screenshots/light-clarity-desktop.png) / [Dark](../handoff/screenshots/light-clarity-dark.png) / [Light 320](../handoff/screenshots/light-clarity-320.png)、[記録](../handoff/light-clarity-review-2026-09-17.md) |
+| 半透明着色・Dark背景 | [Dark通常](../handoff/screenshots/tint-dark-default.png) / [Dark focus](../handoff/screenshots/tint-dark-focus.png) / [Light focus](../handoff/screenshots/tint-light-focus.png)、[記録](../handoff/tint-revision-2026-09-17.md) |
+| 透明な太枠・非対称カット | [Dark](../handoff/screenshots/outline-dark-desktop.png) / [Light](../handoff/screenshots/outline-light-desktop.png)、[記録](../handoff/outline-revision-2026-09-17.md) |
+| P0/P1初版 | [Dark](../handoff/screenshots/p1-dark-desktop.png) / [Light](../handoff/screenshots/p1-light-desktop.png)、[記録](../handoff/implementation-report-2026-09-17.md) |
+
+生成画像や過去の検査画像は上書きしていません。P2ではチャット通常/失敗の実際の画面を追加する計画です。
 
 見た目に関する判断は実装結果から更新し、生成画像だけを見てコントラストやキーボード操作を検証済みにしません。

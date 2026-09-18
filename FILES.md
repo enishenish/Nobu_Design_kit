@@ -2,7 +2,7 @@
 
 Design v0.3 / handoff-01 / 2026-09-17
 
-現在は資料・ソース・設定・検証画像の全61ファイルです。.git、node_modules、dist、.work等の生成物を除きます。初回引き渡しは23ファイル、goal image追加後は24ファイル、実装準備時は26ファイルでした。P0/P1初版で実装・設定と検証記録を追加しています。
+現在は資料・ソース・設定・検証画像の全97ファイルです。.git、node_modules、dist、.work等の生成物を除きます。初回引き渡しは23ファイル、goal image追加後は24ファイル、実装準備時は26ファイル、P0/P1初版時は61ファイルでした。輪郭・着色・Light識別・フォームと間隔の改善記録と画像、品質レビューとSecondary設計・コード整理、文書整合性の点検・更新記録を追加しています。
 
 ## 資料と参考画像
 
@@ -51,14 +51,35 @@ Design v0.3 / handoff-01 / 2026-09-17
 | [previewState.ts](src/app/previewState.ts) | URL・保存設定・OSテーマの読み取り |
 | [tokens.css](src/styles/tokens.css) / [base.css](src/styles/base.css) | 共有トークン、リセット、文字・フォーカス |
 | [ComponentGallery.tsx](src/preview/ComponentGallery/ComponentGallery.tsx) / [ComponentGallery.module.css](src/preview/ComponentGallery/ComponentGallery.module.css) | 部品一覧・入力・保存デモ |
+| [useGalleryDemo.ts](src/preview/ComponentGallery/useGalleryDemo.ts) / [galleryContent.ts](src/preview/ComponentGallery/galleryContent.ts) | 保存処理・結果IDと、表示文言・配色・固定データの分離 |
 | [Button.tsx](src/ui/Button/Button.tsx) / [Button.module.css](src/ui/Button/Button.module.css) | 主・副・危険操作とbusy |
 | [Panel.tsx](src/ui/Panel/Panel.tsx) / [Panel.module.css](src/ui/Panel/Panel.module.css) | カット付きの情報面 |
 | [Field.tsx](src/ui/Field/Field.tsx) / [Field.module.css](src/ui/Field/Field.module.css) | 標準入力と説明・エラー関連付け |
+| [ControlFrame.tsx](src/ui/ControlFrame/ControlFrame.tsx) / [ControlFrame.module.css](src/ui/ControlFrame/ControlFrame.module.css) | ネイティブフォームの四隅カット・状態面・実線枠 |
 | [Status.tsx](src/ui/Status/Status.tsx) / [Status.module.css](src/ui/Status/Status.module.css) | 記号・文言を持つ状態表示 |
-| [check-contrast.mjs](scripts/check-contrast.mjs) | CSSトークンから70組を検査 |
+| [check-contrast.mjs](scripts/check-contrast.mjs) | CSSトークンから現在の188組を検査 |
 | [初版の実施記録](handoff/implementation-report-2026-09-17.md) / [色の検査結果](handoff/contrast-p1-2026-09-17.md) | 変更、コマンド、受入結果、未確認と次の範囲 |
 | [Dark desktop](handoff/screenshots/p1-dark-desktop.png) / [Light desktop](handoff/screenshots/p1-light-desktop.png) | 1440×900 CSS pxの初版 |
 | [Dark components](handoff/screenshots/p1-dark-components.png) / [Dark 768](handoff/screenshots/p1-dark-768-buttons.png) | ボタン・入力・パネルとフォーカス |
 | [Dark 320](handoff/screenshots/p1-dark-320-top.png) / [Light 320](handoff/screenshots/p1-light-320-buttons.png) | 幅320 CSS pxの初版 |
+| [輪郭調整の実施記録](handoff/outline-revision-2026-09-17.md) / [色の再検査](handoff/contrast-outline-2026-09-17.md) | ユーザーの追加指定と62組の結果 |
+| [調整後Dark](handoff/screenshots/outline-dark-desktop.png) / [調整後Light](handoff/screenshots/outline-light-desktop.png) | 透明な太枠ボタンと四隅カット |
+| [調整後Dark 320](handoff/screenshots/outline-dark-320.png) / [調整後Light 320](handoff/screenshots/outline-light-320.png) | 狭幅の折返し・focus |
+| [着色の実施記録](handoff/tint-revision-2026-09-17.md) / [合成色の検査](handoff/contrast-tint-2026-09-17.md) | 半透明着色とDark背景、176組の検査 |
+| [着色Dark通常](handoff/screenshots/tint-dark-default.png) / [着色Dark focus](handoff/screenshots/tint-dark-focus.png) | 通常の薄い色とハイライト |
+| [着色Light focus](handoff/screenshots/tint-light-focus.png) / [着色Dark 320](handoff/screenshots/tint-dark-320.png) | Lightと狭幅での着色・focus |
+| [Light改善の実施記録](handoff/light-clarity-review-2026-09-17.md) / [色の検査](handoff/contrast-light-clarity-2026-09-17.md) | カット整合点検、主ボタン・変更不可の識別、182組 |
+| [Light改善](handoff/screenshots/light-clarity-desktop.png) / [Dark確認](handoff/screenshots/light-clarity-dark.png) | 両テーマ1440×900 CSS pxの比較 |
+| [Light改善320](handoff/screenshots/light-clarity-320.png) | 幅320 CSS pxの変更不可表示・折返し |
+| [フォームと間隔の実施記録](handoff/form-spacing-revision-2026-09-17.md) / [色の検査](handoff/contrast-form-spacing-2026-09-17.md) | 四隅4px・変更不可の実線化・24px間隔、182組 |
+| [フォームLight390](handoff/screenshots/form-light-390.png) / [フォームDark](handoff/screenshots/form-dark-desktop.png) | フォームのカット・focus・変更不可 |
+| [パネル間隔320](handoff/screenshots/form-gaps-320.png) | 縦並びでも24pxのパネル間隔 |
+| [コード品質レビュー](handoff/code-quality-review-2026-09-17.md) | 変更前の評価と改善点。対応済みの内容は次の実施記録を参照 |
+| [Secondary設計・整理の実施記録](handoff/secondary-cleanup-2026-09-17.md) / [色の検査](handoff/contrast-secondary-cleanup-2026-09-17.md) | 役割トークン・状態分離・品質整理、188組 |
+| [Secondary Dark](handoff/screenshots/secondary-dark-desktop.png) / [Secondary Light](handoff/screenshots/secondary-light-desktop.png) | 両テーマの配色見本とボタン |
+| [Secondary Dark 320](handoff/screenshots/secondary-dark-320.png) / [Secondary Light 320](handoff/screenshots/secondary-light-320.png) | 狭幅のパレット・副操作focus |
+| [構造の再点検](handoff/structure-review-2026-09-17.md) | 整理後の構造・参照・不要コードの検査と未修正の指摘 |
+| [文書整合性の点検](handoff/document-consistency-review-2026-09-17.md) | 実装を基準にした仕様・現状・履歴の照合と更新候補 |
+| [文書更新と検査の記録](handoff/document-update-2026-09-17.md) | T1–T3の対応・検査結果・コミット範囲 |
 
 SHA256SUMSは初回引き渡し時点の22ファイルを対象とする履歴で、今回更新しません。goal imageとその後のレポート・実装は対象外です。初回ZIPはdesign-kit-dev/から始まる相対パスで構成されていました。現在の作業フォルダーについてZIPの再作成・再検査はしていません。テキストの文字コードはUTF-8です。
