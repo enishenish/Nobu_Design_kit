@@ -1,8 +1,8 @@
 # Design Kit — Component Library
 
-アプリ: **v0.1.0** / デザイン仕様: **v0.3** / 更新日: 2026-09-17
+アプリ: **v0.1.0** / デザイン仕様: **v0.3** / 更新日: 2026-09-20
 
-Vite + React + TypeScript + CSS Modulesによるデザインキットの初版です。P0の開発基盤と、P1の両テーマ・Button / Panel / Field / Status・部品一覧を実装しています。チャット、ログ、作品表示は未実装です。
+Vite + React + TypeScript + CSS Modulesによるデザインキットです。P0の開発基盤、P1の両テーマ・共通部品・部品一覧に加え、P2第1回のチャット基本画面・固定データ・モック送信を実装しています。P2の統合・実機受入には残件があり、ログと作品表示は未実装です。
 
 ## 起動方法
 
@@ -14,11 +14,12 @@ npm ci
 npm run dev
 ```
 
-表示されたURLを開きます。今回の開発サーバーは [部品一覧・ダーク](http://127.0.0.1:5173/?theme=dark#components)、ビルド版は [プレビュー](http://127.0.0.1:4173/?theme=dark#components) で確認しました。ポートは起動時の出力を正とします。
+表示されたURLを開きます。P2第1回の開発サーバーは5173が使用中のため5174です。[チャット・ダーク](http://127.0.0.1:5174/?theme=dark&scenario=default&channel=design#chat)、[初期失敗・ライト](http://127.0.0.1:5174/?theme=light&scenario=send-error&channel=design#chat)、[部品一覧](http://127.0.0.1:5174/?theme=dark#components)を開けます。ポートは毎回の起動出力を正とします。
 
 ```powershell
 npm run typecheck
 npm run lint
+npm run test:chat
 npm run check:contrast
 npm run build
 npm run preview
@@ -32,6 +33,8 @@ buildは型検査を含みます。Vite **8.3.0**、React / React DOM **19.2.8**
 - 日英の入力、エラー表示、保存の600msデモ、disabled / busy、Tab・Enter・Spaceの操作を確認できます。
 - テーマ変更では入力を保持し、リセットで入力・デモ結果を初期化します。
 - 配色と文字組み、四隅6pxのパネル、左上4px・右下12pxの半透明ボタン、四隅4pxのフォーム、16px / 24pxのパネル内余白を比較できます。パネル間隔は24pxです。
+- チャットの3チャンネルを切り替え、下書き・未読・送信状態をチャンネル別に扱えます。固定600msの送信、失敗、同じ操作の再試行、失敗後編集を操作できます。
+- チャットのdefault / empty / send-error / long-contentをURLと確認用設定から選べます。Enter / Shift+Enterは改行、Ctrl / Cmd+Enterは送信です。実機IMEの受入確認は残っています。
 
 初版は `06aaec1` にコミット済みです。その後、タイトル帯・太枠ボタン・半透明着色・背景・Lightの主操作色を調整しました。最新の追加指定では4 / 6 / 12pxのカットを維持し、フォーム四隅4pxを追加。変更不可は破線を外して中立色の面と実線へ整理し、狭幅を含むパネル間隔を24pxに揃えました。[フォームと間隔の変更記録](handoff/form-spacing-revision-2026-09-17.md)
 
@@ -71,10 +74,16 @@ buildは型検査を含みます。Vite **8.3.0**、React / React DOM **19.2.8**
 
 [実装と文書の照合](handoff/document-consistency-review-2026-09-17.md) で確認したT1–T3に対応しました。P1の固定データ配置、現在と将来のリセット動作、現行資料と履歴の区別を更新しています。[文書更新と検査の記録](handoff/document-update-2026-09-17.md)
 
-整理後の [構造再点検](handoff/structure-review-2026-09-17.md) で、フォールバック画面のスキップリンクが入力を初期化する問題と、Lightの同値トークン2件を確認しました。この2件は未修正です。
+P2第1回で、[構造再点検](handoff/structure-review-2026-09-17.md) のS1（スキップリンクによる入力初期化）とS2（Lightの同値トークン2件）を修正しました。チャットの状態・モック17件とURLの3件を`npm run test:chat`で検査します。最新の変更・検査・未確認は [P2第1回の記録](handoff/p2-core-2026-09-17.md)、第2回の範囲は [P2計画](docs/p2-plan.md) を参照してください。履歴操作・不正URLの全経路と、IME・200%拡大・支援設定・スクリーンリーダー等の確認を完了扱いにしません。
+
+第1回後の追加調整で、選択チャンネルの輪郭・区切り・未読バッジを追加し、色の検査を200組へ拡張しました。[チャンネル表示の変更と検査](handoff/channel-revision-2026-09-17.md)
+
+区切り線はPanelの外枠までつなぎ、本文の余白を保持しています。[区切り線の確認](handoff/panel-dividers-2026-09-19.md)。コミット前の一覧・リンク整合性と再検査は[2026-09-20の記録](handoff/precommit-check-2026-09-20.md)を参照してください。
+
+以下はP1時点の検査履歴です。P2の再検査結果は上記の記録と区別します。
 
 - 型検査・lint・build、別の空ディレクトリでのnpm ciとbuildが成功しました。
-- 現在の実装色188組は、Secondaryの専用トークン、半透明着色と配置先の合成色、変更不可フィールドも含めて基準を満たしています。[現在の色の実施記録](handoff/contrast-secondary-cleanup-2026-09-17.md)
+- P1時点の実装色188組は、Secondaryの専用トークン、半透明着色と配置先の合成色、変更不可フィールドも含めて基準を満たしています。[当時の色の実施記録](handoff/contrast-secondary-cleanup-2026-09-17.md)
 - 内蔵ブラウザーで両テーマ、キーボード、1440 / 768 / 390 / 320 CSS pxの表示と主要操作を確認しました。
 - 200%ブラウザー拡大、forced colors / reduced motionの環境切り替え、スクリーンリーダー、補助ブラウザー、押し続けた状態の視覚確認は残っています。P2の実機IMEも未実施です。再現手順は実施記録にあります。
 

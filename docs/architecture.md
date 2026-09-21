@@ -1,6 +1,6 @@
 # アーキテクチャ案
 
-単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。P0/P1のapp / styles / ui / previewを実装済みです。featuresとpublic/fontsは後続の計画で、まだ作成していません。
+単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。P0/P1のapp / styles / ui / previewと、P2第1回のfeatures/chatを実装済みです。features/logs、features/portfolio、public/fontsは未作成です。
 
 ## 技術と依存
 
@@ -13,7 +13,7 @@
 | 状態 | useState、関連した遷移にuseReducer、必要な共通設定だけContext |
 | アイコン | 少数のインラインSVG。装飾は読み上げ対象外、操作には名前を付ける |
 | グラフ | 小規模SVG。数表とテキストの要約も用意 |
-| 検査 | 型検査、lint、build、変更範囲の実画面確認 |
+| 検査 | 型検査、lint、build、Node標準の状態・モック・URLテスト、変更範囲の実画面確認 |
 
 ViteはCSS Modulesを標準で扱います。TypeScriptの変換と型検査は別なので、型検査スクリプトを用意します。[Vite Features](https://vite.dev/guide/features)
 
@@ -21,7 +21,7 @@ UIライブラリ、Tailwind等のCSSフレームワーク、Sass、CSS-in-JS、
 
 ## 配置
 
-| 将来の配置 | 責務 |
+| 配置 | 責務 |
 |---|---|
 | src/main.tsx | 起動とグローバルスタイルの取り込み |
 | src/app/ | 画面選択、限定的なURL解釈、テーマの適用 |
@@ -50,7 +50,7 @@ appはfeatureの公開画面とpreviewを組み立てます。previewはuiとfea
 
 ## 状態と通信境界
 
-下書き等の局所的な入力はuseState。送信・失敗・再試行の組はuseReducerを候補とします。フィルター結果や件数など導出できる値を独立stateへ複製しません。[React: 状態構造](https://react.dev/learn/choosing-the-state-structure)
+単純な局所入力はuseState、P2の下書きと送信・失敗・再試行は同じuseReducerで管理します。フィルター結果や件数など導出できる値を独立stateへ複製しません。[React: 状態構造](https://react.dev/learn/choosing-the-state-structure)
 
 固定データはJSXから分離。モック送信はfeature内の小さな関数またはフックへまとめます。将来のAPI接続はその境界で差し替えます。初期から汎用APIクライアント、WebSocket、疑似サーバー、MSWを作りません。
 
@@ -58,8 +58,14 @@ P1の部品一覧では、useGalleryDemo.tsが保存待機・完了・操作結�
 
 送信の結果には安定した操作IDとリセット世代を持たせ、画面のリセット後へ遅延完了が混入しないようにします。モックIDと時刻は固定開始値とカウンターで作り、Math.randomや実時刻に依存したスクリーンショットを避けます。
 
+P2では[chatState.ts](../src/features/chat/chatState.ts)が純粋な遷移、[chatFixtures.ts](../src/features/chat/chatFixtures.ts)が初期会話と固定時刻、[mockSend.ts](../src/features/chat/mockSend.ts)が取消可能な600ms待機、[useChat.ts](../src/features/chat/useChat.ts)が実行表とcleanupを担当します。操作の照合は世代・チャンネル・操作ID・試行回数で行います。タイマー取消に加えてcallbackも無効化し、reducer側でも古い完了を排除します。StrictModeのcleanup後は現在のpendingから待機を再作成します。
+
+Appは[ChatScreen](../src/features/chat/ChatScreen/ChatScreen.tsx)へscenario / channelId / onChannelChangeを渡し、画面・シナリオ・reset keyでfeatureの寿命を管理します。themeとchannelでは再マウントしません。URLの純粋な読取・生成は[previewLocation.ts](../src/app/previewLocation.ts)、ブラウザー購読・履歴書込・テーマ保存は[previewState.ts](../src/app/previewState.ts)へ分離しています。featureはURLを読み書きしません。
+
+`npm run test:chat`はNode 24.21.0の標準node:testでTypeScriptを直接読み、状態・モック17件とURL3件を検査します。テストライブラリ・実行時依存は追加していません。hookの実際のマウント、フォーカス、IME、通知の読み上げは純粋関数テストだけでは合格にせず、[第1回の記録](../handoff/p2-core-2026-09-17.md)と第2回の実画面・実機確認へ分けます。
+
 ## ブラウザーと端末
 
 初期の主確認環境はローカルの現行Chromium系、補助で使用可能なFirefoxまたはSafari。実際のOS・ブラウザー版を実施記録に残します。特定ブラウザーだけで「全環境検証済み」としません。
 
-狭幅ではサイドバーを上部のチャンネルselectなどへ置換する初期案とします。独自モーダルやフォーカストラップは初期には不要です。チャット、部品一覧はページ全体の横スクロールを避けます。
+チャットは700px以下でチャンネル一覧を上部の標準selectへ切り替えます。独自モーダルやフォーカストラップは使いません。チャット、部品一覧はページ全体の横スクロールを避けます。200%拡大や支援設定等の未確認は実施記録に残します。

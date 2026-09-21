@@ -2,12 +2,15 @@ import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import { Button } from '../ui/Button/Button'
 import { ControlFrame } from '../ui/ControlFrame/ControlFrame'
 import { ComponentGallery } from '../preview/ComponentGallery/ComponentGallery'
+import { ChatScreen } from '../features/chat/ChatScreen/ChatScreen'
+import { chatScenarios, isChatScenario } from '../features/chat/chatTypes'
+import { scenarioLabels } from '../features/chat/chatContent'
 import {
   isTheme,
   readPreviewLocation,
   readSavedTheme,
   readSystemDark,
-  replacePreviewUrl,
+  changePreviewUrl,
   subscribeToLocation,
   subscribeToSystemTheme,
   themeStorageKey,
@@ -35,7 +38,7 @@ export function App() {
 
   function changeTheme(value: ThemePreference) {
     setSavedTheme(value)
-    replacePreviewUrl(value)
+    changePreviewUrl({ type: 'theme', value })
     try {
       localStorage.setItem(themeStorageKey, value)
       setNotice('テーマを変更しました。入力内容は保持されています。')
@@ -44,20 +47,25 @@ export function App() {
     }
   }
 
-  function resetGallery() {
+  function resetData() {
     setResetKey(key => key + 1)
-    replacePreviewUrl(preference, true)
-    setNotice('入力とデモ操作を初期状態に戻しました。テーマは維持しています。')
+    changePreviewUrl({ type: 'reset', theme: preference })
+    setNotice('データと入力を初期状態に戻しました。テーマは維持しています。')
   }
 
   return (
     <div className={styles.app}>
       <a
         className={styles.skipLink}
-        href="#components"
-        onClick={() => document.getElementById('components')?.focus()}
+        href="#main-content"
+        onClick={event => {
+          event.preventDefault()
+          const main = document.getElementById('main-content')
+          main?.focus({ preventScroll: true })
+          main?.scrollIntoView({ behavior: 'instant', block: 'start' })
+        }}
       >
-        部品一覧へ移動
+        本文へ移動
       </a>
       <header className={styles.header}>
         <div className={styles.identity}>
@@ -71,8 +79,13 @@ export function App() {
         </span>
       </header>
 
-      <main id="components" tabIndex={-1} className={styles.main}>
-        <div className={styles.intro}>
+      <main id="main-content" tabIndex={-1} className={styles.main}>
+        {location.screen === 'chat' ? (
+          <div className={styles.chatIntro}>
+            <div><p className={styles.eyebrow}>CONVERSATIONS / CHAT</p><h1>会話を、つなぐ。</h1></div>
+            <p>架空の会話で、読みやすさと使い心地を確認。</p>
+          </div>
+        ) : <div className={styles.intro}>
           <div>
             <p className={styles.eyebrow}>FOUNDATIONS / COMPONENT LIBRARY</p>
             <h1>使うための、<span>デザイン。</span></h1>
@@ -86,14 +99,33 @@ export function App() {
             <div><dt>テーマ</dt><dd>02</dd></div>
             <div><dt>デザイン仕様</dt><dd>0.3</dd></div>
           </dl>
-        </div>
+        </div>}
 
         <section className={styles.settings} aria-labelledby="settings-title">
           <div className={styles.settingsHeading}>
             <h2 id="settings-title">確認用設定</h2>
-            <span>部品一覧 / 標準</span>
+            <span>{location.screen === 'chat' ? 'チャット' : '部品一覧'} / {scenarioLabels[location.scenario]}</span>
           </div>
           <div className={styles.settingsControls}>
+            <div className={styles.themeControl}>
+              <label htmlFor="screen-select">画面</label>
+              <ControlFrame><select id="screen-select" value={location.screen} onChange={event => {
+                const value = event.target.value
+                if (value === 'components' || value === 'chat') {
+                  changePreviewUrl({ type: 'screen', value })
+                  setNotice('')
+                }
+              }}><option value="components">部品一覧</option><option value="chat">チャット</option></select></ControlFrame>
+            </div>
+            {location.screen === 'chat' && <div className={styles.themeControl}>
+              <label htmlFor="scenario-select">シナリオ</label>
+              <ControlFrame><select id="scenario-select" value={location.scenario} onChange={event => {
+                if (isChatScenario(event.target.value)) {
+                  changePreviewUrl({ type: 'scenario', value: event.target.value })
+                  setNotice('')
+                }
+              }}>{chatScenarios.map(scenario => <option key={scenario} value={scenario}>{scenarioLabels[scenario]}</option>)}</select></ControlFrame>
+            </div>}
             <div className={styles.themeControl}>
               <label htmlFor="theme-select">テーマ</label>
               <ControlFrame>
@@ -111,11 +143,11 @@ export function App() {
                 </select>
               </ControlFrame>
             </div>
-            <Button onClick={resetGallery}>データをリセット <span aria-hidden="true">↺</span></Button>
+            <Button onClick={resetData}>データをリセット <span aria-hidden="true">↺</span></Button>
           </div>
         </section>
         <p className={styles.notice} role="status">
-          {notice || '各部品は実際に操作できます。テーマを切り替えて比較してください。'}
+          {notice || (location.screen === 'chat' ? 'テーマを変えても下書きは保持されます。シナリオ変更やリセットで会話を初期化します。' : '各部品は実際に操作できます。テーマを切り替えて比較してください。')}
         </p>
         {location.messages.length > 0 && (
           <div className={styles.urlNotice} role="status">
@@ -123,10 +155,13 @@ export function App() {
           </div>
         )}
 
-        <ComponentGallery key={`${location.screen}/${location.scenario}/${resetKey}`} />
+        {location.screen === 'chat'
+          ? <ChatScreen key={`chat/${location.scenario}/${resetKey}`} scenario={location.scenario} channelId={location.channelId}
+            onChannelChange={value => changePreviewUrl({ type: 'channel', value })} />
+          : <ComponentGallery key={`components/${resetKey}`} />}
         <footer className={styles.footer}>
           <span>DESIGN KIT <span className={styles.footerDivider}>/</span> 小さな規則で、つながる体験。</span>
-          <span>チャット・ログ・作品表示は次のステップ</span>
+          <span>ローカルのデザイン・操作サンプル</span>
         </footer>
       </main>
     </div>

@@ -55,6 +55,8 @@ Darkは追加指定で一段暗く、わずかに緑寄りへ調整しました�
 
 Secondaryは操作の役割、Neutralは色の基調を表します。副操作を中立色とする初期資料の方針を継承し、成功のミント色とは分けます。副操作と通常の入力枠は同じ基調値を参照しますが、部品はそれぞれの役割トークンを使い、将来は独立して調整できます。値の由来はD30に記録しています。
 
+未読バッジには--color-unread-surface / --color-unread-marker / --color-unread-textを追加しました。それぞれsecondary-surface / secondary-border / button-secondary-textを参照し、新しいHEXは追加しません。面は既存のbutton-tint-hover-opacity（16%）、記号は不透明、本文と数字は本文色です。通知の役割名を操作のSecondaryから分け、値だけを共有します。
+
 | opacityトークン | 値 |
 |---|---|
 | --button-tint-opacity / --button-tint-hover-opacity / --button-tint-pressed-opacity | 0.08 / 0.16 / 0.22 |
@@ -67,7 +69,7 @@ Secondaryは操作の役割、Neutralは色の基調を表します。副操作�
 
 不透明なsRGBの候補90組を計算し、89組が用途別の基準を満たし、1組が未達でした。Darkのdanger文字 #FF7585 をpressed-neutral #354354へ載せると3.9069:1で、通常文字の4.5:1を満たしません。この組み合わせは採用せず、P1でdangerの押下面を調整しました。装飾区切りは今回の計算対象外です。
 
-初期値の [予備計算](../handoff/token-preflight-2026-09-17.md)、初版70組の [検証](../handoff/contrast-p1-2026-09-17.md)、透明な輪郭ボタン62組の [検証](../handoff/contrast-outline-2026-09-17.md)、半透明着色176組の [検証](../handoff/contrast-tint-2026-09-17.md)、Light改善182組の [検証](../handoff/contrast-light-clarity-2026-09-17.md) は履歴です。フォーム変更後の182組も [履歴](../handoff/contrast-form-spacing-2026-09-17.md) として保持します。現在の188組は [Secondary設計後の検証](../handoff/contrast-secondary-cleanup-2026-09-17.md) に記録しています。`npm run check:contrast` でCSSから再検査し、保存する場合は `-- --report handoff/contrast-new.md` で新しい出力先を指定します。既存ファイルは上書きしません。無効フィールドの基準はプロジェクトの読みやすさの目標です。装飾区切り、forced colors環境、WCAG全項目を合格とする結果ではありません。
+初期値の [予備計算](../handoff/token-preflight-2026-09-17.md)、初版70組の [検証](../handoff/contrast-p1-2026-09-17.md)、透明な輪郭ボタン62組の [検証](../handoff/contrast-outline-2026-09-17.md)、半透明着色176組の [検証](../handoff/contrast-tint-2026-09-17.md)、Light改善182組の [検証](../handoff/contrast-light-clarity-2026-09-17.md) は履歴です。フォーム変更後の182組とSecondary整理後の188組も履歴として保持します。現在は未読バッジ・選択チャンネルの補助文字12組を加えた [200組の検証](../handoff/contrast-channel-revision-2026-09-17.md) を参照してください。`npm run check:contrast` でCSSから再検査し、保存する場合は `-- --report handoff/contrast-new.md` で新しい出力先を指定します。既存ファイルは上書きしません。無効フィールドの基準はプロジェクトの読みやすさの目標です。装飾の記号・区切り、forced colors環境、WCAG全項目を合格とする結果ではありません。
 
 ## 色以外の初期値
 

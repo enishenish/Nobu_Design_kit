@@ -1,33 +1,16 @@
-export type ThemePreference = 'dark' | 'light' | 'system'
+import { createPreviewUrl, isTheme, readPreviewLocation } from './previewLocation'
+import type { PreviewChange, ThemePreference } from './previewLocation'
+
+export { isTheme, readPreviewLocation }
+export type { ThemePreference }
 export const themeStorageKey = 'design-kit.theme'
 const locationEvent = 'design-kit:location'
-
-export function isTheme(value: string | null): value is ThemePreference {
-  return value === 'dark' || value === 'light' || value === 'system'
-}
 
 export function readSavedTheme(): ThemePreference | null {
   try {
     const value = localStorage.getItem(themeStorageKey)
     return isTheme(value) ? value : null
   } catch { return null }
-}
-
-export function readPreviewLocation(href: string) {
-  const url = new URL(href)
-  const screen = url.hash.slice(1) || 'components'
-  const scenario = url.searchParams.get('scenario') ?? 'default'
-  const theme = url.searchParams.get('theme')
-  const messages: string[] = []
-  if (['chat', 'logs', 'portfolio'].includes(screen)) {
-    messages.push('この画面は未実装です。部品一覧を表示しています。')
-  } else if (screen !== 'components') {
-    messages.push('画面の指定を確認できないため、部品一覧を表示しています。')
-  }
-  if (scenario !== 'default') messages.push('この画面では標準シナリオを表示します。')
-  if (theme !== null && !isTheme(theme)) messages.push('テーマの指定が無効です。保存済みの設定、またはOS設定を使用します。')
-  if (url.searchParams.has('channel')) messages.push('チャンネルの指定は部品一覧には適用されません。')
-  return { theme: isTheme(theme) ? theme : null, screen, scenario, messages }
 }
 
 export function subscribeToLocation(onChange: () => void) {
@@ -41,15 +24,15 @@ export function subscribeToLocation(onChange: () => void) {
   }
 }
 
-export function replacePreviewUrl(theme: ThemePreference, normalize = false) {
-  const url = new URL(window.location.href)
-  url.searchParams.set('theme', theme)
-  if (normalize) {
-    url.hash = 'components'
-    url.searchParams.set('scenario', 'default')
-    url.searchParams.delete('channel')
-  }
-  window.history.replaceState(null, '', url)
+export function changePreviewUrl(change: PreviewChange) {
+  const current = readPreviewLocation(window.location.href)
+  if (change.type === 'channel' && current.channelId === change.value) return
+  if (change.type === 'scenario' && current.scenario === change.value) return
+  if (change.type === 'screen' && current.screen === change.value) return
+  const href = createPreviewUrl(window.location.href, change)
+  if (href === window.location.href) return
+  if (change.type === 'theme' || change.type === 'reset') window.history.replaceState(null, '', href)
+  else window.history.pushState(null, '', href)
   window.dispatchEvent(new Event(locationEvent))
 }
 

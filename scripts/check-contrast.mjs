@@ -79,15 +79,33 @@ for (const [theme, colors] of Object.entries({ dark, light })) {
     }
   }
 }
+for (const [theme, colors] of Object.entries({ dark, light })) {
+  const base = toRgb(colors['color-surface'])
+  const mix = (tint, background, alpha) => tint.map((channel, index) => channel * alpha + background[index] * (1 - alpha))
+  for (const state of ['normal', 'hover', 'pressed']) {
+    const stateOpacity = opacities[`button-tint${state === 'normal' ? '' : `-${state}`}-opacity`]
+    const quietSurface = mix(toRgb(colors['color-secondary-surface']), base, state === 'normal' ? 0 : stateOpacity)
+    const badgeSurface = mix(toRgb(colors['color-unread-surface']), quietSurface, opacities['button-tint-hover-opacity'])
+    const selectedSurface = mix(toRgb(colors['color-primary-surface']), base, stateOpacity)
+    for (const [foreground, composite, usage, background] of [
+      ['unread-text', badgeSurface, `Unread badge on ${state} channel`, `surface + secondary ${state} + unread tint`],
+      ['text-muted', selectedSurface, `Selected channel supporting text ${state}`, `surface + primary ${state}`],
+    ]) {
+      const foregroundHex = colors[`color-${foreground}`]
+      const ratio = contrast(foregroundHex, composite)
+      results.push({ theme, foreground, foregroundHex, background, backgroundHex: toHex(composite), usage, ratio, threshold: 4.5, pass: ratio >= 4.5 })
+    }
+  }
+}
 const failed = results.filter(result => !result.pass)
 console.log(`Contrast: ${results.length - failed.length}/${results.length} pairs pass. Source: src/styles/tokens.css`)
 if (failed.length) console.table(failed)
 if (options.report) {
   const rows = results.map(r => `| ${r.theme} | --color-${r.foreground} ${r.foregroundHex} | --color-${r.background} ${r.backgroundHex} | ${r.usage} | ${r.ratio.toFixed(4)} | ${r.threshold}:1 | ${r.pass ? 'PASS' : 'FAIL'} |`)
   const report = [
-    '# P1 color contrast results', '',
+    '# UI color contrast results', '',
     'Source: `src/styles/tokens.css`. Reproduce: `npm run check:contrast`. To save a new report, use `npm run check:contrast -- --report <new-file.md>`; existing files are not overwritten.', '',
-    'sRGB alpha compositing: tint × opacity + underlying surface × (1 − opacity). Contrast uses unrounded composite channels; displayed composite HEX is rounded. Thresholds are applied before rounding. Hover and keyboard focus use the same tint. This covers the listed P1 color pairs, not full WCAG conformance. Disabled button boundaries and decorative dividers are excluded; disabled field checks are project readability targets. Forced colors and focus geometry require browser inspection.', '',
+    'sRGB alpha compositing: tint × opacity + underlying surface × (1 − opacity). Contrast uses unrounded composite channels; displayed composite HEX is rounded. Thresholds are applied before rounding. Hover and keyboard focus use the same tint. This covers the listed UI color pairs, not full WCAG conformance. Unread badges include the underlying quiet channel hover/pressed tint. Disabled button boundaries, decorative chevrons and dividers are excluded; disabled field checks are project readability targets. Forced colors and focus geometry require browser inspection.', '',
     '[Calculation reference](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)', '',
     '| Theme | Foreground | Background | Usage | Ratio | Minimum | Result |',
     '|---|---|---|---|---|---|---|', ...rows, '',

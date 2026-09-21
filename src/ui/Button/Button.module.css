@@ -81,6 +81,10 @@
   --button-stroke: var(--border-control-pressed);
   --button-fill-opacity: var(--button-pressed-opacity);
 }
+.quiet:not(:hover, :focus-visible, :active, :disabled) {
+  --button-border: transparent;
+  --button-fill-opacity: 0;
+}
 .button:disabled {
   --button-border: var(--color-divider);
   --button-text: var(--color-text-muted);

@@ -6,6 +6,7 @@ P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソ�
 
 - ネイティブbuttonを使用。既定のtypeはbutton、送信操作で明示的にsubmitを指定する。
 - variantは primary / secondary / danger。面は役割色の半透明着色。primaryはオレンジ、secondaryは中立色、dangerは赤い文字・輪郭。左上4px・右下12pxをカットする。
+- appearanceはoutlined（既定）/ quiet。quietは非操作時の面と輪郭を隠し、hover・キーボードfocus・押下では通常の役割色を表示する。チャンネル一覧の未選択項目に使い、選択項目はprimaryのoutlinedを使う。カット描画をfeatureへ複製しない。
 - primary / secondaryの面・輪郭・文字は別トークン。Lightのprimaryは明るいオレンジの輪郭と本文色の文字、Darkはオレンジの輪郭と文字を使う。secondaryは中立色の着色・輪郭と本文色。Color systemの役割名・用途別見本と対応させる。
 - 通常・hover/focus・押下で着色を濃くし、輪郭も2px / 3px / 4pxにする。両テーマで確認する。focusは独立した青緑の外枠を併用。文字・輪郭は着色と配置先の面を合成した実際の背景に対して検査する。
 - disabled、busy、標準button属性を受ける。busy時は二重実行を防ぎ「送信中…」等の名前を示す。
@@ -26,7 +27,7 @@ P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソ�
 
 - 表示ラベル、入力、補足、エラーを結び付ける部品。見た目のためにlabelを省略しない。
 - idとlabel、説明・エラーのID、aria-describedby、aria-invalidを適切に接続する。
-- P1では標準inputとtextareaに必要な範囲だけ対応。巨大な汎用フォーム基盤にしない。
+- 標準inputとtextareaに必要な範囲だけ対応。P2でComponentPropsWithRefを用い、それぞれのネイティブ属性とrefの型を保って入力へ渡す。巨大な汎用フォーム基盤にしない。
 - 通常枠は四隅4pxの中立色の実線。共通のControlFrameで装飾層を切り欠き、入力本体と外側focusは切り抜かない。textareaのネイティブな縦リサイズに追従する。エラー時は赤い枠に加えて具体的な文言を出す。
 - disabledはネイティブ属性を保ち、専用の中立背景・補助本文色と、ラベル内の鍵付き「変更不可」バッジで区別する。輪郭は実線で、破線は使わない。鍵は装飾扱い。変更できない理由は呼び出し元のhintから入力へ関連付ける。
 - placeholderは例示であり、ラベルの代わりにしない。
@@ -42,7 +43,15 @@ P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソ�
 
 ## 用途固有として始める部品
 
-ChatScreen / ChannelList / MessageList / MessageComposerはchat内へ置きます。LogFilter / LogTable / SeriesChartはlogs内、作品カード等はportfolio内です。見た目が似ているだけでuiへ移しません。
+P2第1回でChatScreen / ChannelList / MessageList / MessageComposerを[src/features/chat](../src/features/chat/ChatScreen/ChatScreen.tsx)に実装しました。ChatScreenは状態と配置、ChannelListは選択・未読・送信状態、MessageListは本文とスクロール、MessageComposerは入力・送信・IME抑止・条件付きフォーカス復帰を担当します。本文を1件ずつPanelで囲みません。
+
+狭幅のチャンネル選択は標準selectです。MessageComposerはFieldのtextareaとref、Buttonのbusy、Statusの失敗表示を使います。送信中だけ入力をdisabledにし、通信失敗を入力不正としてaria-invalidにしません。失敗説明はaria-describedbyで接続し、動的な通知はchat側で管理します。読み上げの実機受入は残っています。
+
+追加調整で、チャンネル見出しの下線と本文との中立色の単線を設けました。選択中はButtonと同じオレンジの4/12pxカット枠。未読ありはSecondaryの基調色を参照する `› 未読 2 ‹` のバッジで件数を太くし、記号だけを読み上げから外します。狭幅はselectの上へ合計未読数を表示します。バッジは非操作要素で、独立ボタンとして扱いません。
+
+チャットの見出し下線と列間（狭幅では上下）の区切りはPanelの枠までつなぎます。内容の余白は共有panel-paddingで保持します。
+
+LogFilter / LogTable / SeriesChartと作品カードはP3/P4の計画です。見た目が似ているだけでuiへ移しません。
 
 ## 部品一覧で確認するもの
 

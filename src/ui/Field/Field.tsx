@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import type { InputHTMLAttributes, TextareaHTMLAttributes } from 'react'
+import type { ComponentPropsWithRef } from 'react'
 import { ControlFrame } from '../ControlFrame/ControlFrame'
 import styles from './Field.module.css'
 
@@ -9,8 +9,8 @@ type SharedProps = {
   error?: string
 }
 type FieldProps = SharedProps & (
-  | ({ as?: 'input' } & InputHTMLAttributes<HTMLInputElement>)
-  | ({ as: 'textarea' } & TextareaHTMLAttributes<HTMLTextAreaElement>)
+  | ({ as?: 'input' } & ComponentPropsWithRef<'input'>)
+  | ({ as: 'textarea' } & ComponentPropsWithRef<'textarea'>)
 )
 
 export function Field({ label, hint, error, id, className = '', ...props }: FieldProps) {

@@ -1,0 +1,28 @@
+.channels { min-width: 0; padding: var(--panel-padding); border-inline-end: var(--border-width) solid var(--color-divider); }
+.heading { font-size: var(--text-small); color: var(--color-text-muted); margin-inline: calc(-1 * var(--panel-padding)); padding-inline: var(--panel-padding); padding-bottom: var(--space-4); border-bottom: var(--border-width) solid var(--color-divider); margin-bottom: var(--space-4); font-weight: 600; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.channel { width: 100%; text-align: left; padding: var(--space-3); font-weight: 400; }
+.channelContent { display: grid; gap: var(--space-2); }
+.channel[aria-current='true'] .name { font-weight: 650; }
+.name { font-size: var(--text-body); line-height: var(--line-body); }
+.detail, .note { font-size: var(--text-small); color: var(--color-text-muted); font-weight: 400; }
+.detail { display: grid; gap: var(--space-1); }
+.detail > :first-child { display: inline-flex; align-items: center; min-height: var(--space-8); }
+.unread { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-self: start; gap: var(--space-2); padding: var(--space-1) var(--space-2); color: var(--color-unread-text); font-size: var(--text-small); line-height: var(--line-small); white-space: nowrap; }
+.unread::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--color-unread-surface); opacity: var(--button-tint-hover-opacity); pointer-events: none; }
+.unread strong { font-family: var(--font-mono); font-size: var(--text-body); font-weight: 700; }
+.bracket { color: var(--color-unread-marker); font-family: var(--font-mono); font-weight: 700; }
+.note { margin-top: var(--space-6); }
+.narrow { display: none; }
+@media (max-width: 700px) {
+  .channels { border-inline-end: 0; border-bottom: var(--border-width) solid var(--color-divider); }
+  .wide { display: none; }
+  .narrow { display: grid; gap: var(--space-4); font-size: var(--text-small); }
+  .narrowHeading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: calc(var(--space-8) + var(--space-4) + var(--border-width)); margin-bottom: 0; }
+}
+@media (forced-colors: active) {
+  .channel[aria-current='true'] .name { text-decoration: underline; }
+  .unread { border: var(--border-width) solid CanvasText; color: CanvasText; }
+  .unread::before { display: none; }
+  .bracket { color: CanvasText; }
+}

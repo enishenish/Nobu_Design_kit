@@ -1,8 +1,8 @@
 # 同梱ファイル一覧
 
-Design v0.3 / handoff-01 / 2026-09-17
+Design v0.3 / handoff-01 / 2026-09-20
 
-現在は資料・ソース・設定・検証画像の全97ファイルです。.git、node_modules、dist、.work等の生成物を除きます。初回引き渡しは23ファイル、goal image追加後は24ファイル、実装準備時は26ファイル、P0/P1初版時は61ファイルでした。輪郭・着色・Light識別・フォームと間隔の改善記録と画像、品質レビューとSecondary設計・コード整理、文書整合性の点検・更新記録を追加しています。
+現在は資料・ソース・設定・検証画像の全137ファイルです。.git、node_modules、dist、.work等の生成物を除きます。初回引き渡しは23ファイル、goal image追加後は24ファイル、実装準備時は26ファイル、P0/P1初版時は61ファイル、P2計画時は99ファイル、第1回実装時は126ファイルでした。過去の記録を保持し、チャンネル選択・未読と区切り線の追加調整、検査画像を追加しています。P2は基本実装済み・統合と実機受入残ありです。
 
 ## 資料と参考画像
 
@@ -21,6 +21,7 @@ Design v0.3 / handoff-01 / 2026-09-17
 | [docs/interactions.md](docs/interactions.md) | チャットと各用途の動作 |
 | [docs/local-setup.md](docs/local-setup.md) | ローカル開始・安全な初期化・コマンド |
 | [docs/plan.md](docs/plan.md) | 実装順序・進捗・保留事項 |
+| [docs/p2-plan.md](docs/p2-plan.md) | P2チャットの実装前計画、2回の実装・検証範囲、状態/URL境界、受入方法 |
 | [docs/preview.md](docs/preview.md) | 確認用画面・URL・テーマ・リセット |
 | [docs/source-status.md](docs/source-status.md) | 原本の有無・継承と提案の区別 |
 | [docs/sources.md](docs/sources.md) | 公式資料と参照した要点 |
@@ -57,7 +58,7 @@ Design v0.3 / handoff-01 / 2026-09-17
 | [Field.tsx](src/ui/Field/Field.tsx) / [Field.module.css](src/ui/Field/Field.module.css) | 標準入力と説明・エラー関連付け |
 | [ControlFrame.tsx](src/ui/ControlFrame/ControlFrame.tsx) / [ControlFrame.module.css](src/ui/ControlFrame/ControlFrame.module.css) | ネイティブフォームの四隅カット・状態面・実線枠 |
 | [Status.tsx](src/ui/Status/Status.tsx) / [Status.module.css](src/ui/Status/Status.module.css) | 記号・文言を持つ状態表示 |
-| [check-contrast.mjs](scripts/check-contrast.mjs) | CSSトークンから現在の188組を検査 |
+| [check-contrast.mjs](scripts/check-contrast.mjs) | CSSトークンから現在の200組を検査 |
 | [初版の実施記録](handoff/implementation-report-2026-09-17.md) / [色の検査結果](handoff/contrast-p1-2026-09-17.md) | 変更、コマンド、受入結果、未確認と次の範囲 |
 | [Dark desktop](handoff/screenshots/p1-dark-desktop.png) / [Light desktop](handoff/screenshots/p1-light-desktop.png) | 1440×900 CSS pxの初版 |
 | [Dark components](handoff/screenshots/p1-dark-components.png) / [Dark 768](handoff/screenshots/p1-dark-768-buttons.png) | ボタン・入力・パネルとフォーカス |
@@ -81,5 +82,40 @@ Design v0.3 / handoff-01 / 2026-09-17
 | [構造の再点検](handoff/structure-review-2026-09-17.md) | 整理後の構造・参照・不要コードの検査と未修正の指摘 |
 | [文書整合性の点検](handoff/document-consistency-review-2026-09-17.md) | 実装を基準にした仕様・現状・履歴の照合と更新候補 |
 | [文書更新と検査の記録](handoff/document-update-2026-09-17.md) | T1–T3の対応・検査結果・コミット範囲 |
+
+## P2計画で追加した記録
+
+| ファイル | 内容 |
+|---|---|
+| [計画作成の記録](handoff/p2-planning-2026-09-17.md) | 4f4d7deの確認、計画と索引の更新、検査結果、実装・実機確認の未着手 |
+
+## P2第1回で追加したファイル
+
+| ファイル | 内容 |
+|---|---|
+| [previewLocation.ts](src/app/previewLocation.ts) / [previewLocation.test.mjs](src/app/previewLocation.test.mjs) | 純粋なURL解釈・生成と3テスト |
+| [chatTypes.ts](src/features/chat/chatTypes.ts) / [chatFixtures.ts](src/features/chat/chatFixtures.ts) / [chatContent.ts](src/features/chat/chatContent.ts) | 型・固定データ・表示文言 |
+| [chatState.ts](src/features/chat/chatState.ts) / [chatState.test.mjs](src/features/chat/chatState.test.mjs) | 純粋な状態遷移と重要経路テスト |
+| [mockSend.ts](src/features/chat/mockSend.ts) / [mockSend.test.mjs](src/features/chat/mockSend.test.mjs) / [useChat.ts](src/features/chat/useChat.ts) | 600msモック・取消・reducerとの接続 |
+| [ChatScreen.tsx](src/features/chat/ChatScreen/ChatScreen.tsx) / [ChatScreen.module.css](src/features/chat/ChatScreen/ChatScreen.module.css) | 状態・基本配置・通知の組み立て |
+| [ChannelList.tsx](src/features/chat/ChannelList/ChannelList.tsx) / [ChannelList.module.css](src/features/chat/ChannelList/ChannelList.module.css) | チャンネル・未読・狭幅select |
+| [MessageList.tsx](src/features/chat/MessageList/MessageList.tsx) / [MessageList.module.css](src/features/chat/MessageList/MessageList.module.css) | 本文・UTC時刻・スクロール位置 |
+| [MessageComposer.tsx](src/features/chat/MessageComposer/MessageComposer.tsx) / [MessageComposer.module.css](src/features/chat/MessageComposer/MessageComposer.module.css) | 入力・送信・失敗・再試行・フォーカス |
+| [第1回の実施記録](handoff/p2-core-2026-09-17.md) | 変更・検査・C/Xの実施範囲・未確認と第2回への手順 |
+| [通常Dark](handoff/screenshots/p2-core-dark-default.png) / [通常Light](handoff/screenshots/p2-core-light-default.png) | 1440×900の通常画面 |
+| [失敗Dark](handoff/screenshots/p2-core-dark-error.png) / [失敗Light](handoff/screenshots/p2-core-light-error.png) | 1440×900の初期失敗・本文保持・再試行 |
+| [狭幅Dark](handoff/screenshots/p2-core-dark-320.png) / [狭幅失敗Light](handoff/screenshots/p2-core-light-error-320.png) | 幅320pxの設定・select・入力 |
+| [長文Light390](handoff/screenshots/p2-core-light-long-390.png) / [長文Dark768](handoff/screenshots/p2-core-dark-long-768.png) | 長文の折返しと会話領域のfocus |
+
+## チャンネル表示の追加調整
+
+| ファイル | 内容 |
+|---|---|
+| [実施記録](handoff/channel-revision-2026-09-17.md) / [色の検査](handoff/contrast-channel-revision-2026-09-17.md) | 選択枠・区切り・未読表示、200組の検査と残件 |
+| [Dark](handoff/screenshots/channel-revision-dark.png) / [Light](handoff/screenshots/channel-revision-light.png) | 選択枠・未読バッジ・focus |
+| [Light 768](handoff/screenshots/channel-revision-light-768.png) / [Dark 320](handoff/screenshots/channel-revision-dark-320.png) | 中間幅の失敗状態と狭幅の合計未読 |
+| [区切り線の実施記録](handoff/panel-dividers-2026-09-19.md) | Panelの枠へ内部区切りを接続 |
+| [コミット前点検](handoff/precommit-check-2026-09-20.md) | 一覧・リンク・自動検査の再確認 |
+| [Dark](handoff/screenshots/panel-dividers-dark-2026-09-19.png) / [Light](handoff/screenshots/panel-dividers-light-2026-09-19.png) / [狭幅](handoff/screenshots/panel-dividers-mobile-2026-09-19.png) | 接続部分とfocusの確認 |
 
 SHA256SUMSは初回引き渡し時点の22ファイルを対象とする履歴で、今回更新しません。goal imageとその後のレポート・実装は対象外です。初回ZIPはdesign-kit-dev/から始まる相対パスで構成されていました。現在の作業フォルダーについてZIPの再作成・再検査はしていません。テキストの文字コードはUTF-8です。

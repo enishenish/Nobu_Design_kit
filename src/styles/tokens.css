@@ -11,6 +11,9 @@
   --color-secondary-surface: var(--color-neutral-accent);
   --color-secondary-border: var(--color-neutral-accent);
   --color-button-secondary-text: var(--color-text);
+  --color-unread-surface: var(--color-secondary-surface);
+  --color-unread-marker: var(--color-secondary-border);
+  --color-unread-text: var(--color-button-secondary-text);
   --color-primary: #ffaa66;
   --color-primary-border: var(--color-primary);
   --color-button-primary-text: var(--color-primary);
@@ -72,8 +75,6 @@
   --color-primary: #96500b;
   --color-primary-border: #c76312;
   --color-button-primary-text: var(--color-text);
-  --color-primary-surface: #ff9b4f;
-  --color-on-primary: #301a0a;
   --color-success: #32664e;
   --color-warning: #775e00;
   --color-danger: #b52242;

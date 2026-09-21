@@ -1,0 +1,11 @@
+.conversation { min-width: 0; }
+.viewport { max-height: min(32rem, 55dvh); overflow-y: auto; overflow-anchor: none; scrollbar-gutter: stable; padding: var(--space-2); margin: calc(-1 * var(--space-2)); }
+.messages { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-6); }
+.message { min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; margin-bottom: var(--space-2); }
+.meta strong { font-size: var(--text-small); font-weight: 650; }
+.meta time { color: var(--color-text-muted); font: var(--text-small)/var(--line-small) var(--font-mono); }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty { padding-block: var(--space-8); text-align: center; }
+.empty p + p { color: var(--color-text-muted); font-size: var(--text-small); margin-top: var(--space-2); }
+.latest { display: flex; justify-content: flex-end; margin-top: var(--space-3); }
