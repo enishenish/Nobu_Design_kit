@@ -1,6 +1,6 @@
 # 受入条件
 
-現行P1の見た目・主要操作・188組の色検査は [Secondary整理時の実施記録](../handoff/secondary-cleanup-2026-09-17.md) を参照してください。構造点検で追加確認した未修正の問題は [再点検記録](../handoff/structure-review-2026-09-17.md)、今回の文書更新とコマンド再検査は [文書更新の記録](../handoff/document-update-2026-09-17.md) にあります。
+現行P1の見た目・主要操作・188組の色検査は [Secondary整理時の実施記録](../handoff/secondary-cleanup-2026-09-17.md) を参照してください。構造点検で追加確認したS1・S2の修正と確認結果は [構造点検S1・S2の修正記録](../handoff/structure-fixes-2026-12-24.md)（元の指摘は [再点検記録](../handoff/structure-review-2026-09-17.md)）、今回の文書更新とコマンド再検査は [文書更新の記録](../handoff/document-update-2026-09-17.md) にあります。
 
 変更時点の履歴として、[フォームと間隔](../handoff/form-spacing-revision-2026-09-17.md)、[Light改善](../handoff/light-clarity-review-2026-09-17.md)、[着色と背景](../handoff/tint-revision-2026-09-17.md)、[輪郭](../handoff/outline-revision-2026-09-17.md)、[P0/P1初版](../handoff/implementation-report-2026-09-17.md) の記録を保持しています。過去の画像・件数を現行の基準へ読み替えません。
 

@@ -44,7 +44,7 @@
 
 P0/P1を実装済みです。副操作は初期資料の中立色の方針を継承し、Secondary専用の面・輪郭・文字トークンを定義しました。ボタンは半透明、カットは4 / 6 / 12px、フォームは四隅4px、変更不可は中立面と実線、パネル間隔は24pxです。元のv0.3 CSS / JSONを復元したものではありません。
 
-現行の色188組と実画面の確認範囲は [Secondary整理時の記録](../handoff/secondary-cleanup-2026-09-17.md)、未修正の入力消失と同値トークンは [構造点検](../handoff/structure-review-2026-09-17.md)、文書整合性への対応は [文書更新](../handoff/document-update-2026-09-17.md) に記載しています。P2以降、200%拡大、支援設定等の残件は [plan.md](plan.md) を参照してください。
+現行の色188組と実画面の確認範囲は [Secondary整理時の記録](../handoff/secondary-cleanup-2026-09-17.md)、[構造点検](../handoff/structure-review-2026-09-17.md) のS1・S2の修正と確認結果は [構造点検S1・S2の修正記録](../handoff/structure-fixes-2026-12-24.md)、文書整合性への対応は [文書更新](../handoff/document-update-2026-09-17.md) に記載しています。P2以降、200%拡大、支援設定等の残件は [plan.md](plan.md) を参照してください。
 
 ## 変更時点ごとの検査履歴
 

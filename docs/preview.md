@@ -42,7 +42,7 @@ systemはOS設定へ追従します。明示的なdark/lightはOS変化で上書
 
 ## P1の戻る・進むとリセット
 
-hashchange / popstateと、アプリ内でのreplaceStateを購読しています。URLのscreenまたはscenarioが変わると部品一覧の入力・デモを初期化し、themeだけの変更では保持します。元の不正値を含むURL指定をkeyに使うため、未実装画面からスキップリンクで#componentsへ移った場合も初期化される既知の問題があります。[構造点検S1](../handoff/structure-review-2026-09-17.md) に記録しており、未修正です。
+hashchange / popstateと、アプリ内でのreplaceStateを購読しています。URLのscreenまたはscenarioが変わると部品一覧の入力・デモを初期化し、themeだけの変更では保持します。スキップリンク「部品一覧へ移動」は既定のハッシュ遷移を止め（`preventDefault()`）、`#components` へのフォーカス移動とスクロールのみを行うため、未実装画面のフォールバック表示中も `ComponentGallery` が再マウントされず入力が保持されます（[構造点検S1・S2の修正記録](../handoff/structure-fixes-2026-12-24.md)）。
 
 テーマ変更とリセットはreplaceStateを使い、履歴を増やしません。リセット対象とURLの正規化は下記「P0/P1で確定した境界」のとおりです。
 

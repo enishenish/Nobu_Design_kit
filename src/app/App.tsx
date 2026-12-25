@@ -55,7 +55,12 @@ export function App() {
       <a
         className={styles.skipLink}
         href="#components"
-        onClick={() => document.getElementById('components')?.focus()}
+        onClick={event => {
+          event.preventDefault()
+          const target = document.getElementById('components')
+          target?.focus()
+          target?.scrollIntoView()
+        }}
       >
         部品一覧へ移動
       </a>
