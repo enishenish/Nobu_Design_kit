@@ -28,7 +28,7 @@ export function changePreviewUrl(change: PreviewChange) {
   const current = readPreviewLocation(window.location.href)
   if (change.type === 'channel' && current.channelId === change.value) return
   if (change.type === 'scenario' && current.scenario === change.value) return
-  if (change.type === 'screen' && current.screen === change.value) return
+  if (change.type === 'screen' && current.activeScreen === change.value) return
   const href = createPreviewUrl(window.location.href, change)
   if (href === window.location.href) return
   if (change.type === 'theme' || change.type === 'reset') window.history.replaceState(null, '', href)

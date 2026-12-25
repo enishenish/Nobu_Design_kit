@@ -37,8 +37,8 @@ export function ChatScreen({ scenario, channelId, onChannelChange }: Props) {
             })} />
           <MessageComposer key={`${channelId}/composer`} channelName={channelId} channel={channel} scenario={scenario} onChange={changeDraft} onSubmit={submit} />
           <div className={styles.notifications}>
-            <p role="status" aria-atomic="true"><span key={`status-${result?.sequence ?? 0}`}>{status}</span></p>
-            <p role="alert" aria-atomic="true"><span key={`error-${result?.sequence ?? 0}`}>{failureChannel ? `# ${failureChannel}への送信に失敗しました。本文は保持されています。` : ''}</span></p>
+            <p role="status" aria-atomic="true"><span key={`status-${String(result?.sequence ?? 0)}`}>{status}</span></p>
+            <p role="alert" aria-atomic="true"><span key={`error-${String(result?.sequence ?? 0)}`}>{failureChannel ? `# ${failureChannel}への送信に失敗しました。本文は保持されています。` : ''}</span></p>
           </div>
         </section>
       </div>

@@ -2,7 +2,7 @@
 
 Design v0.3 / handoff-01 / 2026-12-24
 
-現在は資料・ソース・設定・検証画像の全141ファイルです。.git、node_modules、dist、.work等の生成物を除きます。初回引き渡しは23ファイル、goal image追加後は24ファイル、実装準備時は26ファイル、P0/P1初版時は61ファイル、P2計画時は99ファイル、第1回実装時は126ファイル、チャンネル表示・区切り線整理後は137ファイルでした。P2は第2回の統合検証まで完了し、実機受入のみ残ありです。
+現在は資料・ソース・設定・検証画像の全146ファイルです。.git、node_modules、dist、.work等の生成物を除きます。初回引き渡しは23ファイル、goal image追加後は24ファイル、実装準備時は26ファイル、P0/P1初版時は61ファイル、構造整理時は102ファイル、P2計画時は99ファイル、第1回実装時は126ファイル、チャンネル表示・区切り線整理後は137ファイルでした。P2は第2回の統合検証および構造整理マージまで完了し、実機受入のみ残ありです。
 
 ## 資料と参考画像
 
@@ -82,6 +82,9 @@ Design v0.3 / handoff-01 / 2026-12-24
 | [構造の再点検](handoff/structure-review-2026-09-17.md) | 整理後の構造・参照・不要コードの検査と未修正の指摘 |
 | [文書整合性の点検](handoff/document-consistency-review-2026-09-17.md) | 実装を基準にした仕様・現状・履歴の照合と更新候補 |
 | [文書更新と検査の記録](handoff/document-update-2026-09-17.md) | T1–T3の対応・検査結果・コミット範囲 |
+| [構造整理の実施記録](handoff/refactoring-conventions-2026-12-24.md) | S1/S2解消・共通UI契約/CSS規約統一・strictTypeChecked・実画面再確認 |
+| [整理後Dark](handoff/screenshots/refactor-dark-desktop.png) / [整理後Light](handoff/screenshots/refactor-light-desktop.png) | 1440×900 両テーマ実画面 |
+| [整理後フォーカス](handoff/screenshots/refactor-dark-focus.png) / [整理後320](handoff/screenshots/refactor-dark-320.png) | Tabフォーカス・幅320 CSS px実画面 |
 
 ## P2計画で追加した記録
 
@@ -123,6 +126,8 @@ Design v0.3 / handoff-01 / 2026-12-24
 | ファイル | 内容 |
 |---|---|
 | [S1・S2の修正記録](handoff/structure-fixes-2026-12-24.md) | `sweeper` でのS1・S2修正およびOrca内蔵ブラウザー検証記録 |
+| [構造整理・実画面再確認の実施記録](handoff/refactoring-conventions-2026-12-24.md) | 共通UI/CSS規約の明文化、`strictTypeChecked` 導入、実画面再確認の記録 |
+| [Dark](handoff/screenshots/refactor-dark-desktop.png) / [Light](handoff/screenshots/refactor-light-desktop.png) / [Dark focus](handoff/screenshots/refactor-dark-focus.png) / [Dark 320](handoff/screenshots/refactor-dark-320.png) | 構造整理時の両テーマ・Tabフォーカス・狭幅の実画面確認 |
 | [P2第2回の実施記録](handoff/p2-round2-2026-12-24.md) | フォーカス回復、URL境界テスト追加、統合経路検証の結果と残件 |
 | [押下Dark](handoff/screenshots/p2-active-dark-2026-12-24.png) / [押下Light](handoff/screenshots/p2-active-light-2026-12-24.png) | 1440×900のPrimaryボタン押下継続状態（4px輪郭・22%着色） |
 

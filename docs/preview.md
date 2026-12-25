@@ -42,7 +42,7 @@ systemはOS設定へ追従します。明示的なdark/lightはOS変化で上書
 
 ## 実装済みの履歴・リセット境界
 
-hashchange / popstateと、アプリ内の履歴更新通知を購読しています。純粋なURL解釈・生成は[previewLocation.ts](../src/app/previewLocation.ts)、ブラウザーとの接続は[previewState.ts](../src/app/previewState.ts)、featureの再作成は[App.tsx](../src/app/App.tsx)が担当します。
+hashchange / popstateと、アプリ内の履歴更新通知を購読しています。純粋なURL解釈・生成（要求画面 `requestedScreen` と解決済み描画画面 `activeScreen` の分離を含む）は[previewLocation.ts](../src/app/previewLocation.ts)、ブラウザーとの接続は[previewState.ts](../src/app/previewState.ts)、featureの再作成（`activeScreen` 基準）は[App.tsx](../src/app/App.tsx)が担当します。
 
 画面・シナリオ・チャンネルの変更はpushState、themeとresetはreplaceStateです。同じ実効画面・シナリオ・チャンネルの選び直しでは何もしません。Appのreset keyはURLと独立して増えるため、同じURLでもリセットできます。
 

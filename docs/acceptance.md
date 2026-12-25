@@ -1,6 +1,6 @@
 # 受入条件
 
-P2は第1回（基本実装）と第2回（URL履歴・フォーカス回復・統合操作検証）を実施しました。確認結果・環境・未確認は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)（第1回は [P2第1回の記録](../handoff/p2-core-2026-09-17.md)）を参照してください。[構造点検](../handoff/structure-review-2026-09-17.md) のS1/S2は修正済みです（[S1・S2修正記録](../handoff/structure-fixes-2026-12-24.md)）。純粋な状態・モック17件とURL6件の合格を、実機受入完了と混同しません。
+P2は第1回（基本実装）と第2回（URL履歴・フォーカス回復・統合操作検証）を実施し、構造整理（`strictTypeChecked`・共通UI/CSS規約統一）を統合しました。確認結果・環境・未確認は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)（第1回は [P2第1回の記録](../handoff/p2-core-2026-09-17.md)、構造整理は [構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md)）を参照してください。[構造点検](../handoff/structure-review-2026-09-17.md) のS1/S2は修正済みです（[S1・S2修正記録](../handoff/structure-fixes-2026-12-24.md)）。純粋な状態・モック17件とURL6件の合格を、実機受入完了と混同しません。
 
 P1の見た目・主要操作・188組の色検査は [Secondary整理時の実施記録](../handoff/secondary-cleanup-2026-09-17.md)、当時の文書更新とコマンド再検査は [文書更新の記録](../handoff/document-update-2026-09-17.md) に残しています。`U02` 押下状態・`X03` OS動的切替・`X05` 4幅×両テーマ・`X08` `reduced-motion` も [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) で確認済みです。実機IME（`C05`）、200%拡大（`X06`）、`forced-colors`（`X08`）、スクリーンリーダー（`X09`）等は実機確認待ちとして引き継ぎます。
 

@@ -21,7 +21,7 @@ export function ChannelList({ channelId, channels, onChange }: Props) {
   const detail = (id: ChannelId) => {
     const channel = channels[id]
     const unread = id === channelId ? 0 : channel.unread
-    return [unread > 0 ? `未読 ${unread}` : '未読なし',
+    return [unread > 0 ? `未読 ${String(unread)}` : '未読なし',
       channel.send.status === 'pending' ? '送信中' : channel.send.status === 'failed' ? '送信失敗' : ''].filter(Boolean).join(' / ')
   }
   return (

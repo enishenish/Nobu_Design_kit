@@ -1,3 +1,4 @@
+import type { StatusTone } from '../../ui/Status/Status'
 import type { GalleryResult } from './useGalleryDemo'
 
 export const initialFields = {
@@ -28,7 +29,7 @@ export const resultViews = {
   delete: { text: '削除を選択しました（操作サンプル。データは削除しません）。', tone: 'neutral' },
   longLabel: { text: '長い名前のボタンを操作しました。', tone: 'neutral' },
   panel: { text: 'パネル内の操作を確認しました。', tone: 'neutral' },
-} satisfies Record<GalleryResult, { text: string; tone: 'success' | 'neutral' }>
+} satisfies Record<GalleryResult, { text: string; tone: Extract<StatusTone, 'success' | 'neutral'> }>
 
 export const statusSamples = [
   { tone: 'success', label: '接続済み', description: '正常に利用できます' },
@@ -36,4 +37,4 @@ export const statusSamples = [
   { tone: 'danger', label: '送信に失敗', description: 'もう一度お試しください' },
   { tone: 'info', label: '補足情報', description: '操作の手がかりを表示' },
   { tone: 'neutral', label: '待機中', description: '次の操作を待っています' },
-] as const
+] as const satisfies readonly { tone: StatusTone; label: string; description: string }[]

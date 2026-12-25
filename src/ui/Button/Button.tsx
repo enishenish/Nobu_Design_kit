@@ -1,9 +1,12 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 import styles from './Button.module.css'
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'danger'
-  appearance?: 'outlined' | 'quiet'
+export type ButtonVariant = 'primary' | 'secondary' | 'danger'
+export type ButtonAppearance = 'outlined' | 'quiet'
+
+export type ButtonProps = ComponentProps<'button'> & {
+  variant?: ButtonVariant
+  appearance?: ButtonAppearance
   busy?: boolean
   busyLabel?: string
 }
@@ -23,7 +26,9 @@ export function Button({
     <button
       {...props}
       type={type}
-      className={[styles.button, styles[variant], appearance === 'quiet' && styles.quiet, className].filter(Boolean).join(' ')}
+      className={[styles.button, styles[variant], appearance === 'quiet' && styles.quiet, className]
+        .filter(Boolean)
+        .join(' ')}
       disabled={disabled || busy}
       aria-busy={busy || undefined}
     >

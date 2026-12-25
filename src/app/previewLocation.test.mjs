@@ -4,13 +4,22 @@ import { createPreviewUrl, readPreviewLocation } from './previewLocation.ts'
 
 test('chat URLs resolve scenarios and channels while invalid values explain their fallback', () => {
   const valid = readPreviewLocation('http://localhost/?theme=light&scenario=send-error&channel=general#chat')
-  assert.deepEqual(valid, { screen: 'chat', scenario: 'send-error', channelId: 'general', theme: 'light', messages: [] })
+  assert.deepEqual(valid, {
+    requestedScreen: 'chat',
+    activeScreen: 'chat',
+    scenario: 'send-error',
+    channelId: 'general',
+    theme: 'light',
+    messages: [],
+  })
   const invalid = readPreviewLocation('http://localhost/?theme=no&scenario=no&channel=no#chat')
   assert.equal(invalid.scenario, 'default')
   assert.equal(invalid.channelId, 'design')
   assert.equal(invalid.theme, null)
   assert.equal(invalid.messages.length, 3)
-  assert.equal(readPreviewLocation('http://localhost/#logs').screen, 'components')
+  const logsFallback = readPreviewLocation('http://localhost/#logs')
+  assert.equal(logsFallback.requestedScreen, 'logs')
+  assert.equal(logsFallback.activeScreen, 'components')
 })
 
 test('channel and theme changes preserve the scenario; reset preserves theme and scenario', () => {
@@ -48,7 +57,7 @@ test('theme change preserves raw invalid URL parameters while reset normalizes t
 
   const resetChat = createPreviewUrl(themed, { type: 'reset', theme: 'dark' })
   const resolvedReset = readPreviewLocation(resetChat)
-  assert.equal(resolvedReset.screen, 'chat')
+  assert.equal(resolvedReset.activeScreen, 'chat')
   assert.equal(resolvedReset.scenario, 'default')
   assert.equal(resolvedReset.channelId, 'design')
   assert.equal(resolvedReset.theme, 'dark')
@@ -74,7 +83,7 @@ test('explicit channel change from invalid scenario normalizes scenario to defau
   const invalidScenario = 'http://localhost/?theme=light&scenario=bad&channel=bad#chat'
   const nextHref = createPreviewUrl(invalidScenario, { type: 'channel', value: 'release' })
   const resolved = readPreviewLocation(nextHref)
-  assert.equal(resolved.screen, 'chat')
+  assert.equal(resolved.activeScreen, 'chat')
   assert.equal(resolved.scenario, 'default')
   assert.equal(resolved.channelId, 'release')
   assert.equal(resolved.theme, 'light')

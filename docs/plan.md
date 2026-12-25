@@ -8,9 +8,9 @@ P0/P1を実装済みです。現行の外形はボタン左上4px・右下12px�
 
 文書整合性のT1–T3に対応し、P1の固定データ配置、現在と将来のリセット動作、現行資料と履歴の区別を更新しました。当時の検査とコミット範囲は [文書更新の記録](../handoff/document-update-2026-09-17.md)、更新前の指摘は [文書整合性の点検](../handoff/document-consistency-review-2026-09-17.md) にあります。P1の調整はmainの`4f4d7de`に集約され、この計画作成時のHEADも同じコミットです。
 
-[構造点検](../handoff/structure-review-2026-09-17.md) のS1（スキップリンクによる入力初期化）とS2（Lightの同値トークン2件）は修正済みです（[修正記録](../handoff/structure-fixes-2026-12-24.md)）。P2第1回・第2回を通じ、3チャンネル、4シナリオ、下書き・未読、送信・失敗・再試行・編集・遅延結果の破棄、URL履歴全経路、履歴遷移時のフォーカス回復を実装・統合検証しました。P3/P4は未着手です。
+[構造点検](../handoff/structure-review-2026-09-17.md) のS1（スキップリンクによる入力初期化）とS2（Lightの同値トークン2件）は修正済みです（[修正記録](../handoff/structure-fixes-2026-12-24.md) / [構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md)）。共通UI/CSS規約の明文化・`strictTypeChecked` 導入も統合し、P2第1回・第2回を通じ、3チャンネル、4シナリオ、下書き・未読、送信・失敗・再試行・編集・遅延結果の破棄、URL履歴全経路、履歴遷移時のフォーカス回復を実装・統合検証しました。P3/P4は未着手です。
 
-P2第2回では履歴後のフォーカス回復を追加し、`npm run test:chat` を23件へ拡張、型・lint・build・色200組・Orca内蔵ブラウザーでの統合経路（`C03` / `C09` / `C11` / `C14` / `X01`–`X05` / `X07` / `X08` `reduced-motion` / `U02` 押下状態）を確認しました。詳細は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) にあります。実機IME（`C05`）、200%拡大（`X06`）、Windows `forced-colors`（`X08`）、スクリーンリーダー（`X09`）等の実機受入のみ残っています。
+P2第2回では履歴後のフォーカス回復を追加し、`npm run test:chat` を23件へ拡張、型・`strictTypeChecked` lint・build・色200組・Orca内蔵ブラウザーでの統合経路（`C03` / `C09` / `C11` / `C14` / `X01`–`X05` / `X07` / `X08` `reduced-motion` / `U02` 押下状態）を確認しました。詳細は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) にあります。実機IME（`C05`）、200%拡大（`X06`）、Windows `forced-colors`（`X08`）、スクリーンリーダー（`X09`）等の実機受入のみ残っています。
 
 ## 変更の履歴
 
@@ -36,6 +36,7 @@ P2第2回では履歴後のフォーカス回復を追加し、`npm run test:cha
 | P2第1回・基本画面と状態処理 | [実装・検証の記録](../handoff/p2-core-2026-09-17.md) |
 | P2チャンネルの選択・未読の強調 | [追加調整の記録](../handoff/channel-revision-2026-09-17.md) |
 | 構造点検S1・S2の修正記録 | [S1・S2の修正記録](../handoff/structure-fixes-2026-12-24.md) |
+| 構造整理・規約明文化・strictTypeChecked・実画面再確認 | [構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md) |
 | P2第2回・統合検証とフォーカス回復 | [第2回の記録](../handoff/p2-round2-2026-12-24.md) |
 
 各記録の色・形・検査件数はその時点のものです。現在の仕様へ読み替えません。
@@ -47,7 +48,7 @@ P2第2回では履歴後のフォーカス回復を追加し、`npm run test:cha
 | H | 設計・作業規約・初回タスク・参考画像・ZIP | リンク、内容、同梱物を検査 | 準備済み。結果はpackage-check.md |
 | R | 資料・goal imageの照合、方針更新、環境・Skill調査 | 差分・確認済み方針・残件を記録 | 実施済み。preparation-report-2026-09-17.md |
 | P0 | 環境、Vite基盤、指示書取り込み、トークン、最小テーマ | B01–B06 | 実装・確認済み。lockを含め06aaec1でGit登録 |
-| P1 | Button/Panel/Field/Status、部品一覧、テーマと確認設定 | U01–U08、関係するX項目 | 実装済み。S1/S2・U02押下状態・X03動的切替・X08 reduced-motion確認済み。X06/X08 forced-colors/X09等は実機確認待ち |
+| P1 | Button/Panel/Field/Status、部品一覧、テーマと確認設定 | U01–U08、関係するX項目 | 実装済み（S1/S2解消、共通UI/CSS規約・strictTypeChecked・U02押下状態・X03動的切替・X08 reduced-motion確認済み）。X06/X08 forced-colors/X09等は実機確認待ち |
 | P2 | チャット、固定データ、送信/失敗/再試行、シナリオ | C01–C14、関係するX項目 | 実装・統合検証済み・実機受入のみ残あり（`C05` / `X06` / `X08` `forced-colors` / `X09` 等）。[第2回の記録](../handoff/p2-round2-2026-12-24.md) |
 | P3 | ログ検索・状態フィルター・SVGグラフ | L01–L05、関係するX項目 | 未着手 |
 | P4 | プロフィール・作品表示 | P01–P03、関係するX項目 | 未着手 |

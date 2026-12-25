@@ -61,7 +61,7 @@ export function MessageComposer({ channel, channelName, scenario, onChange, onSu
         onCompositionEnd={() => { composing.current = false }}
         onKeyDown={event => {
           if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey) || event.shiftKey) return
-          if (event.nativeEvent.isComposing || composing.current || event.nativeEvent.keyCode === 229) return
+          if (event.nativeEvent.isComposing || composing.current) return
           event.preventDefault()
           if (!event.repeat) submit()
         }} />

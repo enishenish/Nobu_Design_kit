@@ -1,6 +1,6 @@
 # 判断記録
 
-更新日: 2026-09-17。状態は「継承」「初期案」「保留」で区別します。会話で確認できない内容をユーザーの確定指定にしません。
+更新日: 2026-12-24。状態は「継承」「初期案」「保留」で区別します。会話で確認できない内容をユーザーの確定指定にしません。
 
 この文書は判断した時点の履歴です。変更は後続の節に追記しており、初期の値・表現が現在も有効とは限りません。現在の規則は [design.md](design.md)、値は [tokens.md](tokens.md)、実装状況と残件は [plan.md](plan.md) を参照してください。
 
@@ -125,6 +125,25 @@
 - ユーザー指定により、D33の内側へ引いた区切りを外枠まで延長。通常Panelの見出しと整合させます。
 - ChatScreenの配置をPanelの内側全面へ広げ、列側へ内容余白を置きます。見出し下線と狭幅の上下区切りも枠まで接続。共有のpanel-paddingを使い、共通Panelの契約は変更しません。
 - U03/U04、X05/X07の変更範囲を両テーマ・1280/320px・Tabで確認。型・lint・build成功、200%と実機受入は残件。[実施記録](../handoff/panel-dividers-2026-09-19.md)。
+
+## 2026-12-24：D35 構造整理（S1/S2解消）・共通UI/CSS規約の明文化
+
+（[構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md) 作成時の番号 D31 を P2 ブランチ統合時に D35 へ採番）
+
+- P2以降の展開に備えたコード冗長性・流用性チェックの結果を受け、構造点検（2026-09-17）で残件となっていた S1（未実装ハッシュ上のスキップリンクによる入力初期化）と S2（Lightテーマの同値トークン重複 `--color-primary-surface` / `--color-on-primary`）を解消しました。
+- URL解析で `requestedScreen` とフォールバック済み `activeScreen` を分離し、`App.tsx` の画面再マウント用 `key` には `activeScreen` を使用します。スキップリンクは `event.preventDefault()` でハッシュ書き換えを抑止し、`#main-content`（P1単体時は `#components`）へのフォーカス移動のみ行います。
+- 共通UI（`src/ui/`）の流用性と契約を統一するため、`className` のルート付与統一（`filter(Boolean).join(' ')`）、`ControlFrame` からの `flex: 1` 除去と `className` 対応、React 19 `ComponentProps<...>` への移行（`ref` 対応）、`ButtonVariant` / `ButtonAppearance` / `PanelDensity` / `StatusTone` 等ユニオン型と `Props` 型のエクスポートを実施しました。
+- CSSの保守性向上として、`ControlFrame.module.css` / `Panel.module.css` の `::before`・`::after` に重複していた 8 頂点 `clip-path` 式をローカル変数 `--cut` で共通化し、親CSSからのタグ依存セレクター（`.panelSamples button` / `.settingsControls > button`）を明示的なクラスへ置換しました。また `font:` ショートハンドによる `line-height` リセットの揺れ、中間ウェイト（550/650 → 600）、ブレークポイント（1080px / 720px、狭幅例外 360px）、複数行フォーマットを統一しました。
+- `scripts/check-contrast.mjs` は出力・検査仕様を変えずに、5重ネストを責務別関数へ分割して複雑度を下げました（統合時はP2のチャンネル・未読12組を加えた200組を検査）。
+- これらの設計・記述ルールを `AGENTS.md`・`docs/architecture.md`・`docs/components.md` に明文化しました。B03/B05、U01–U07、X04/X07 に関係します。
+
+## 2026-12-24：D36 `typescript-eslint` strictTypeChecked 導入と実画面再確認
+
+（[構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md) 作成時の番号 D32 を P2 ブランチ統合時に D36 へ採番）
+
+- `eslint.config.js` に既存の `typescript-eslint` の型情報付き厳格ルール（`strictTypeChecked` + `projectService: true`）を有効化し、未使用変数・未使用import・冗長な条件分岐（`no-unnecessary-condition`）・非nullアサーション等を継続検査できる構成にしました。JSX のイベントハンドラー短縮記法（`onClick={() => ...}`）のみ `ignoreArrowShorthand: true` で許容しています。
+- `src/main.tsx` の `document.getElementById('root')!` を明示的な null ガードへ、`src/app/App.tsx` および `src/features/chat/` のテンプレートリテラル内数値を `String(...)` へ修正し、`MessageComposer.tsx` の非推奨 `keyCode === 229` を削除して型安全な `isComposing` / `composing.current` へ揃えました。
+- Orca 内蔵ブラウザー（Chrome 156 / Electron 45.6.1）で `npm run preview`（`http://127.0.0.1:4173/`）を実画面検証し、S1 解消・S2 解消・`ControlFrame` 伸縮制御・`--cut` `clip-path`・busy/リセット・1440/768/390/320px レイアウト・Tab フォーカス・コンソールエラー 0 件を確認しました。
 
 ## 以後の記録形式
 

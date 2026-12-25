@@ -19,6 +19,8 @@
 - 外部ライブラリが必要な場合は、目的、標準機能での代替、保守負担を示す。追加が既存の依頼範囲を超える場合だけユーザーと相談する。
 - TSXと.module.cssは同じ部品フォルダーへ。グローバルCSSはリセット・トークン・基本文字組み。
 - app/preview → features → ui の依存方向を守る。uiからfeaturesを参照しない。features同士の内部を直接参照しない。
+- 共通UI部品は `className` をルート要素へ `[..., className].filter(Boolean).join(' ')` で付与し、`src/ui/` 内に親レイアウト前提（`flex: 1` 等）を持たせない。標準HTML属性・`ref` は React 19 の `ComponentProps<...>` で受け、variant/tone 等のユニオン型と Props 型を部品からエクスポートする（詳細は docs/components.md）。
+- CSSは `::before` / `::after` 間で繰り返す `clip-path` 式をローカル変数 `--cut` で共通化し、親から子部品へのスタイル指定は要素タグセレクターではなく明示的な `className` を使う。`font:` ショートハンドによる `line-height` リセットを避け、標準ウェイト（400/500/600/700）・共通ブレークポイント（1080px / 720px、狭幅例外 360px）・複数行フォーマットに揃える。URLの要求画面と描画画面（`requestedScreen` / `activeScreen`）を分離する（詳細は docs/architecture.md）。
 - コード中のコメント等はすべて英語を使用する。コメントには日本語を使用しない。
 - 共通のデザイン値を部品に重複定義しない。実装後の共有トークンの管理元は src/styles/tokens.css。JSONの手動二重管理をしない。
 - 主操作はオレンジ。副操作は中立色。成功、注意、エラー、フォーカス、グラフ系列の意味を分離する。

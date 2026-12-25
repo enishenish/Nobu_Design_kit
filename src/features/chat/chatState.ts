@@ -85,7 +85,7 @@ export function chatReducer(state: ChatState, event: ChatEvent): ChatState {
           ...channel,
           send: {
             status: 'pending',
-            operationId: `chat-operation-${nextOperationSequence}`,
+            operationId: `chat-operation-${String(nextOperationSequence)}`,
             channelId,
             body: channel.draft,
             attempt: 1,

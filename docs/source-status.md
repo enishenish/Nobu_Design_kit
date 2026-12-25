@@ -44,7 +44,7 @@
 
 P0/P1とP2第1回のチャット基本画面を実装済みです。P2は固定データ、状態遷移、600msの送信・失敗・再試行、URLと確認用設定への最小接続までを含み、全受入完了ではありません。副操作はSecondary専用の面・輪郭・文字トークンを使います。ボタンは半透明、カットは4 / 6 / 12px、フォームは四隅4px、変更不可は中立面と実線、パネル間隔は24pxです。元のv0.3 CSS / JSONを復元したものではありません。
 
-P1の色188組・実画面確認は [Secondary整理時の記録](../handoff/secondary-cleanup-2026-09-17.md)、文書整合性への対応は [文書更新](../handoff/document-update-2026-09-17.md) に残しています。[構造点検](../handoff/structure-review-2026-09-17.md) のS1/S2はP2第1回で修正しました。今回の再検査と変更は [P2第1回の記録](../handoff/p2-core-2026-09-17.md) を正とし、過去の合格を流用しません。P2第2回の統合・履歴・実機確認、P3/P4の残件は [plan.md](plan.md) を参照してください。
+P1の色188組・実画面確認は [Secondary整理時の記録](../handoff/secondary-cleanup-2026-09-17.md)、文書整合性への対応は [文書更新](../handoff/document-update-2026-09-17.md) に残しています。[構造点検](../handoff/structure-review-2026-09-17.md) のS1/S2解消、共通UI/CSS規約の明文化、`typescript-eslint` strictTypeChecked 導入、および実画面再確認は [構造整理・実画面再確認の記録](../handoff/refactoring-conventions-2026-12-24.md) と [S1・S2修正記録](../handoff/structure-fixes-2026-12-24.md) に記載しています。P2第1回/第2回の変更と統合検証は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)（第1回は [P2第1回の記録](../handoff/p2-core-2026-09-17.md)）を正とし、P3/P4の残件は [plan.md](plan.md) を参照してください。
 
 ## 変更時点ごとの検査履歴
 
@@ -58,6 +58,7 @@ P1の色188組・実画面確認は [Secondary整理時の記録](../handoff/sec
 | フォーム四隅4px・実線化・間隔 | 182組 | [フォームと間隔](../handoff/form-spacing-revision-2026-09-17.md) |
 | Secondaryの役割定義 | 188組 | [Secondary整理](../handoff/secondary-cleanup-2026-09-17.md) |
 | チャンネル選択・未読表示 | 200組 | [追加調整](../handoff/channel-revision-2026-09-17.md) / [コミット前の再検査](../handoff/precommit-check-2026-09-20.md) |
+| 構造整理・規約統一・P2第2回統合検証 | 200組 | [構造整理](../handoff/refactoring-conventions-2026-12-24.md) / [P2第2回](../handoff/p2-round2-2026-12-24.md) |
 
 件数は対象の組合せが異なるため、同じ検査の増減として比較しません。初版では型・lint・build、別の空ディレクトリでのnpm ciとbuild、両テーマ・主要操作・狭幅を確認しました。画像・コマンド・未確認事項は各時点の記録を正とします。
 

@@ -64,7 +64,7 @@ export function createChatFixtures(scenario: ChatScenario, generation: symbol): 
 
   if (scenario === 'long-content') {
     channels.design.messages.push(...longBodies.map((body, index) => ({
-      id: `design-long-${index + 1}`,
+      id: `design-long-${String(index + 1)}`,
       author: index % 2 === 0 ? 'A' : 'B',
       body,
       timestamp: new Date(Date.UTC(2026, 8, 1, 10, 27, index)).toISOString(),

@@ -61,12 +61,13 @@
 
 ## 実装結果の画像
 
-現行P1の配色・Secondary見本・半透明ボタン・フォームは、[Dark](../handoff/screenshots/secondary-dark-desktop.png) / [Light](../handoff/screenshots/secondary-light-desktop.png) / [Dark 320](../handoff/screenshots/secondary-dark-320.png) / [Light 320](../handoff/screenshots/secondary-light-320.png) を参照してください。撮影条件・操作確認・未確認事項は [Secondary整理時の記録](../handoff/secondary-cleanup-2026-09-17.md) にあります。以後の構造点検・文書更新では見た目を変更していません。
+現行P1の配色・Secondary見本・半透明ボタン・フォームは、[Dark](../handoff/screenshots/refactor-dark-desktop.png) / [Light](../handoff/screenshots/refactor-light-desktop.png) / [Dark focus](../handoff/screenshots/refactor-dark-focus.png) / [Dark 320](../handoff/screenshots/refactor-dark-320.png) を参照してください。撮影条件・操作確認・未確認事項は [構造整理・実画面再確認の記録](../handoff/refactoring-conventions-2026-12-24.md) にあります。
 
 以下は変更時点ごとの履歴です。古いボタン面・フォーム形状・パレット表記を現在の仕様として採用しません。
 
 | 変更時点 | 画像・記録 |
 |---|---|
+| Secondary設計・コード整理 | [Dark](../handoff/screenshots/secondary-dark-desktop.png) / [Light](../handoff/screenshots/secondary-light-desktop.png) / [Dark 320](../handoff/screenshots/secondary-dark-320.png) / [Light 320](../handoff/screenshots/secondary-light-320.png)、[記録](../handoff/secondary-cleanup-2026-09-17.md) |
 | フォーム四隅4px・変更不可の実線化・24px間隔 | [Light 390](../handoff/screenshots/form-light-390.png) / [Dark](../handoff/screenshots/form-dark-desktop.png) / [320](../handoff/screenshots/form-gaps-320.png)、[記録](../handoff/form-spacing-revision-2026-09-17.md) |
 | Lightの主操作色・変更不可識別 | [Light](../handoff/screenshots/light-clarity-desktop.png) / [Dark](../handoff/screenshots/light-clarity-dark.png) / [Light 320](../handoff/screenshots/light-clarity-320.png)、[記録](../handoff/light-clarity-review-2026-09-17.md) |
 | 半透明着色・Dark背景 | [Dark通常](../handoff/screenshots/tint-dark-default.png) / [Dark focus](../handoff/screenshots/tint-dark-focus.png) / [Light focus](../handoff/screenshots/tint-light-focus.png)、[記録](../handoff/tint-revision-2026-09-17.md) |
