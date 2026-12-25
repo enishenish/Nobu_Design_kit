@@ -1,6 +1,6 @@
 # 判断記録
 
-更新日: 2026-09-17。状態は「継承」「初期案」「保留」で区別します。会話で確認できない内容をユーザーの確定指定にしません。
+更新日: 2026-12-24。状態は「継承」「初期案」「保留」で区別します。会話で確認できない内容をユーザーの確定指定にしません。
 
 この文書は判断した時点の履歴です。変更は後続の節に追記しており、初期の値・表現が現在も有効とは限りません。現在の規則は [design.md](design.md)、値は [tokens.md](tokens.md)、実装状況と残件は [plan.md](plan.md) を参照してください。
 
@@ -94,6 +94,21 @@
 - JSXを読みやすく整形し、未使用data-control・重複CSSを除去。Fieldの制御用asをネイティブ要素へ渡さず除くため、ESLintはrestで除外するプロパティだけを未使用変数の検査から外します。通常の未使用変数は引き続きエラーです。
 - 色レポートは--reportで出力先を明示し、既存ファイルへ上書きしない構成へ変更。履歴の固定パスを廃止しました。既存レポート指定時の失敗とハッシュ不変も確認しています。
 - B03/B05、U01/U02/U04–U07、X04/X05/X07に関係します。型・lint・build・188組、両テーマ・各幅・キーボード・保存とリセットを確認。検査範囲と残件は [実施記録](../handoff/secondary-cleanup-2026-09-17.md) を参照してください。
+
+## 2026-12-24：D31 構造整理（S1/S2解消）・共通UI/CSS規約の明文化
+
+- P2以降の展開に備えたコード冗長性・流用性チェックの結果を受け、構造点検（2026-09-17）で残件となっていた S1（未実装ハッシュ上のスキップリンクによる入力初期化）と S2（Lightテーマの同値トークン重複 `--color-primary-surface` / `--color-on-primary`）を解消しました。
+- URL解析（`previewState.ts`）で `requestedScreen` とフォールバック済み `activeScreen` を分離し、`App.tsx` の `ComponentGallery` 再マウント用 `key` には `activeScreen` を使用します。スキップリンクは `event.preventDefault()` でハッシュ書き換えを抑止し、`#components` へのフォーカス移動のみ行います。
+- 共通UI（`src/ui/`）の流用性と契約を統一するため、`className` のルート付与統一（`filter(Boolean).join(' ')`）、`ControlFrame` からの `flex: 1` 除去と `className` 対応、React 19 `ComponentProps<...>` への移行（`ref` 対応）、`ButtonVariant` / `PanelDensity` / `StatusTone` 等ユニオン型と `Props` 型のエクスポートを実施しました。
+- CSSの保守性向上として、`ControlFrame.module.css` / `Panel.module.css` の `::before`・`::after` に重複していた 8 頂点 `clip-path` 式をローカル変数 `--cut` で共通化し、親CSSからのタグ依存セレクター（`.panelSamples button` / `.settingsControls > button`）を明示的なクラスへ置換しました。また `font:` ショートハンドによる `line-height` リセットの揺れ、中間ウェイト（550/650 → 600）、ブレークポイント（1080px / 720px、狭幅例外 360px）、複数行フォーマットを統一しました。
+- `scripts/check-contrast.mjs` は出力・188組の検査仕様を変えずに、5重ネストを責務別関数へ分割して複雑度を下げました。
+- これらの設計・記述ルールを `AGENTS.md`・`docs/architecture.md`・`docs/components.md` に明文化しました。B03/B05、U01–U07、X04/X07 に関係します。検査結果と未確認項目は [構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md) に記載しています。
+
+## 2026-12-24：D32 `typescript-eslint` strictTypeChecked 導入と実画面再確認
+
+- `eslint.config.js` に既存の `typescript-eslint` の型情報付き厳格ルール（`strictTypeChecked` + `projectService: true`）を有効化し、未使用変数・未使用import・冗長な条件分岐（`no-unnecessary-condition`）・非nullアサーション等を継続検査できる構成にしました。JSX のイベントハンドラー短縮記法（`onClick={() => ...}`）のみ `ignoreArrowShorthand: true` で許容しています。
+- `src/main.tsx` の `document.getElementById('root')!` を明示的な null ガードへ、`src/app/App.tsx` のテンプレートリテラル内数値を `String(resetKey)` へ修正しました。
+- Orca 内蔵ブラウザー（Chrome 156 / Electron 45.6.1）で `npm run preview`（`http://127.0.0.1:4173/`）を実画面検証し、S1 解消・S2 解消・`ControlFrame` 伸縮制御・`--cut` `clip-path`・busy/リセット・1440/768/390/320px レイアウト・Tab フォーカス・コンソールエラー 0 件を確認しました。
 
 ## 以後の記録形式
 

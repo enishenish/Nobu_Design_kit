@@ -1,8 +1,10 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 import styles from './Button.module.css'
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'danger'
+export type ButtonVariant = 'primary' | 'secondary' | 'danger'
+
+export type ButtonProps = ComponentProps<'button'> & {
+  variant?: ButtonVariant
   busy?: boolean
   busyLabel?: string
 }

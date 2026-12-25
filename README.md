@@ -1,6 +1,6 @@
 # Design Kit — Component Library
 
-アプリ: **v0.1.0** / デザイン仕様: **v0.3** / 更新日: 2026-09-17
+アプリ: **v0.1.0** / デザイン仕様: **v0.3** / 更新日: 2026-12-24
 
 Vite + React + TypeScript + CSS Modulesによるデザインキットの初版です。P0の開発基盤と、P1の両テーマ・Button / Panel / Field / Status・部品一覧を実装しています。チャット、ログ、作品表示は未実装です。
 
@@ -71,7 +71,7 @@ buildは型検査を含みます。Vite **8.3.0**、React / React DOM **19.2.8**
 
 [実装と文書の照合](handoff/document-consistency-review-2026-09-17.md) で確認したT1–T3に対応しました。P1の固定データ配置、現在と将来のリセット動作、現行資料と履歴の区別を更新しています。[文書更新と検査の記録](handoff/document-update-2026-09-17.md)
 
-整理後の [構造再点検](handoff/structure-review-2026-09-17.md) で、フォールバック画面のスキップリンクが入力を初期化する問題と、Lightの同値トークン2件を確認しました。この2件は未修正です。
+整理後の [構造再点検](handoff/structure-review-2026-09-17.md) で挙げられたS1（フォールバック画面のスキップリンクによる入力初期化）とS2（Lightの同値トークン2件）は解消し、共通UI/CSSの記述規約の明文化、`typescript-eslint` `strictTypeChecked` の導入、`check-contrast.mjs` の分割整理および内蔵ブラウザーでの実画面再確認を実施しました。[構造整理の実施記録](handoff/refactoring-conventions-2026-12-24.md)
 
 - 型検査・lint・build、別の空ディレクトリでのnpm ciとbuildが成功しました。
 - 現在の実装色188組は、Secondaryの専用トークン、半透明着色と配置先の合成色、変更不可フィールドも含めて基準を満たしています。[現在の色の実施記録](handoff/contrast-secondary-cleanup-2026-09-17.md)

@@ -1,6 +1,6 @@
 # 実装計画と進捗
 
-更新日: 2026-09-17 / design v0.3 / handoff-01
+更新日: 2026-12-24 / design v0.3 / handoff-01
 
 ## 現在地
 
@@ -8,7 +8,7 @@ P0/P1を実装済みです。現行の外形はボタン左上4px・右下12px�
 
 文書整合性のT1–T3に対応し、P1の固定データ配置、現在と将来のリセット動作、現行資料と履歴の区別を更新しました。今回の検査とコミット範囲は [文書更新の記録](../handoff/document-update-2026-09-17.md)、更新前の指摘は [文書整合性の点検](../handoff/document-consistency-review-2026-09-17.md) にあります。
 
-[構造点検](../handoff/structure-review-2026-09-17.md) のS1（フォールバック画面のスキップリンクで入力が初期化される）とS2（Lightの同値トークン2件）は未修正です。200%拡大や支援設定などの実機確認も残っています。P2以降は未着手です。
+[構造点検](../handoff/structure-review-2026-09-17.md) のS1（フォールバック画面のスキップリンクで入力が初期化される）とS2（Lightの同値トークン2件）は2026-12-24の構造整理で解消し、共通UI/CSSの記述規約を `AGENTS.md`・`docs/architecture.md`・`docs/components.md` に明文化、`eslint.config.js` へ `typescript-eslint` `strictTypeChecked` を導入したうえで Orca 内蔵ブラウザーによる実画面再確認（Dark/Light・1440/768/390/320px・S1/テーマ切替/保存デモ/リセット/Tabフォーカス・コンソールエラー0件）を実施しました（[構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md)）。200%拡大や支援設定などの実機確認は残っています。P2以降は未着手です。
 
 ## 変更の履歴
 
@@ -21,6 +21,8 @@ P0/P1を実装済みです。現行の外形はボタン左上4px・右下12px�
 | Light主操作色・変更不可識別 | [Light改善](../handoff/light-clarity-review-2026-09-17.md) |
 | フォーム四隅4px・実線化・24px間隔 | [フォームと間隔](../handoff/form-spacing-revision-2026-09-17.md) |
 | 品質レビューR1–R5と対応 | [変更前の評価](../handoff/code-quality-review-2026-09-17.md) / [Secondary整理](../handoff/secondary-cleanup-2026-09-17.md) |
+| 構造点検・文書整合性更新 | [構造点検](../handoff/structure-review-2026-09-17.md) / [文書更新](../handoff/document-update-2026-09-17.md) |
+| 構造整理・規約明文化・strictTypeChecked・実画面再確認 | [構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md) |
 
 各記録の色・形・検査件数はその時点のものです。現在の仕様へ読み替えません。
 
@@ -31,7 +33,7 @@ P0/P1を実装済みです。現行の外形はボタン左上4px・右下12px�
 | H | 設計・作業規約・初回タスク・参考画像・ZIP | リンク、内容、同梱物を検査 | 準備済み。結果はpackage-check.md |
 | R | 資料・goal imageの照合、方針更新、環境・Skill調査 | 差分・確認済み方針・残件を記録 | 実施済み。preparation-report-2026-09-17.md |
 | P0 | 環境、Vite基盤、指示書取り込み、トークン、最小テーマ | B01–B06 | 実装・確認済み。lockを含め06aaec1でGit登録 |
-| P1 | Button/Panel/Field/Status、部品一覧、テーマと確認設定 | U01–U08、関係するX項目 | 実装済み。S1/S2未修正。U02の押下実画面、X03の保存失敗、X06/X08/X09等は未確認 |
+| P1 | Button/Panel/Field/Status、部品一覧、テーマと確認設定 | U01–U08、関係するX項目 | 実装済み（S1/S2解消、共通UI/CSS規約・strictTypeChecked整理、主要実画面再確認済み）。U02の押下継続実画面、X03の保存失敗、X06/X08/X09等は未確認 |
 | P2 | チャット、固定データ、送信/失敗/再試行、シナリオ | C01–C14、関係するX項目 | 未着手 |
 | P3 | ログ検索・状態フィルター・SVGグラフ | L01–L05、関係するX項目 | 未着手 |
 | P4 | プロフィール・作品表示 | P01–P03、関係するX項目 | 未着手 |

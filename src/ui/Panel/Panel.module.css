@@ -1,21 +1,65 @@
-.panel { position: relative; isolation: isolate; min-width: 0; overflow-wrap: anywhere; }
-.comfortable { --panel-padding: var(--space-6); }
-.compact { --panel-padding: var(--space-4); }
-.header { padding: var(--space-4) var(--panel-padding); border-bottom: var(--border-width) solid var(--color-divider); }
-.body { padding: var(--panel-padding); }
-.panel::before, .panel::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
+.panel {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.comfortable {
+  --panel-padding: var(--space-6);
+}
+
+.compact {
+  --panel-padding: var(--space-4);
+}
+
+.header {
+  padding: var(--space-4) var(--panel-padding);
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+.body {
+  padding: var(--panel-padding);
+}
+
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
+  );
+}
+
 .panel::before {
+  --cut: var(--cut-panel);
   inset: 0;
   background: var(--color-divider);
-  clip-path: polygon(var(--cut-panel) 0, calc(100% - var(--cut-panel)) 0, 100% var(--cut-panel), 100% calc(100% - var(--cut-panel)), calc(100% - var(--cut-panel)) 100%, var(--cut-panel) 100%, 0 calc(100% - var(--cut-panel)), 0 var(--cut-panel));
 }
+
 .panel::after {
+  --cut: calc(var(--cut-panel) - var(--cut-border-adjustment));
   inset: var(--border-width);
   background: var(--color-surface);
-  --inner-cut: calc(var(--cut-panel) - var(--cut-border-adjustment));
-  clip-path: polygon(var(--inner-cut) 0, calc(100% - var(--inner-cut)) 0, 100% var(--inner-cut), 100% calc(100% - var(--inner-cut)), calc(100% - var(--inner-cut)) 100%, var(--inner-cut) 100%, 0 calc(100% - var(--inner-cut)), 0 var(--inner-cut));
 }
+
 @media (forced-colors: active) {
-  .panel { border: var(--border-width) solid CanvasText; background: Canvas; }
-  .panel::before, .panel::after { display: none; }
+  .panel {
+    border: var(--border-width) solid CanvasText;
+    background: Canvas;
+  }
+
+  .panel::before,
+  .panel::after {
+    display: none;
+  }
 }

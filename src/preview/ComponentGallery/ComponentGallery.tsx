@@ -178,7 +178,7 @@ export function ComponentGallery() {
             }>
               <h3>ひと呼吸おける、余白。</h3>
               <p>本文や作品には、ゆとりを。長い文章も自然に折り返します。</p>
-              <Button onClick={() => demo.select('panel')}>
+              <Button className={styles.panelAction} onClick={() => demo.select('panel')}>
                 パネル内の操作 <span aria-hidden="true">↗</span>
               </Button>
             </Panel>

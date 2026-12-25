@@ -3,7 +3,9 @@ html { min-width: 0; background: var(--color-bg); }
 body {
   margin: 0;
   color: var(--color-text);
-  font: var(--text-body)/var(--line-body) var(--font-sans);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--line-body);
   -webkit-font-smoothing: antialiased;
 }
 button, input, textarea, select { font: inherit; border-radius: 0; }

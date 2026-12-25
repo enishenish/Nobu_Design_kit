@@ -1,8 +1,8 @@
 # 同梱ファイル一覧
 
-Design v0.3 / handoff-01 / 2026-09-17
+Design v0.3 / handoff-01 / 2026-12-24
 
-現在は資料・ソース・設定・検証画像の全97ファイルです。.git、node_modules、dist、.work等の生成物を除きます。初回引き渡しは23ファイル、goal image追加後は24ファイル、実装準備時は26ファイル、P0/P1初版時は61ファイルでした。輪郭・着色・Light識別・フォームと間隔の改善記録と画像、品質レビューとSecondary設計・コード整理、文書整合性の点検・更新記録を追加しています。
+現在は資料・ソース・設定・検証画像の全102ファイルです。.git、node_modules、dist、.work等の生成物を除きます。初回引き渡しは23ファイル、goal image追加後は24ファイル、実装準備時は26ファイル、P0/P1初版時は61ファイルでした。輪郭・着色・Light識別・フォームと間隔の改善記録と画像、品質レビューとSecondary設計・コード整理、文書整合性の点検・更新記録、および2026-12-24の構造整理・strictTypeChecked・実画面再確認の記録と検証画像を追加しています。
 
 ## 資料と参考画像
 
@@ -81,5 +81,8 @@ Design v0.3 / handoff-01 / 2026-09-17
 | [構造の再点検](handoff/structure-review-2026-09-17.md) | 整理後の構造・参照・不要コードの検査と未修正の指摘 |
 | [文書整合性の点検](handoff/document-consistency-review-2026-09-17.md) | 実装を基準にした仕様・現状・履歴の照合と更新候補 |
 | [文書更新と検査の記録](handoff/document-update-2026-09-17.md) | T1–T3の対応・検査結果・コミット範囲 |
+| [構造整理の実施記録](handoff/refactoring-conventions-2026-12-24.md) | S1/S2解消・共通UI契約/CSS規約統一・strictTypeChecked・実画面再確認 |
+| [整理後Dark](handoff/screenshots/refactor-dark-desktop.png) / [整理後Light](handoff/screenshots/refactor-light-desktop.png) | 1440×900 両テーマ実画面 |
+| [整理後フォーカス](handoff/screenshots/refactor-dark-focus.png) / [整理後320](handoff/screenshots/refactor-dark-320.png) | Tabフォーカス・幅320 CSS px実画面 |
 
 SHA256SUMSは初回引き渡し時点の22ファイルを対象とする履歴で、今回更新しません。goal imageとその後のレポート・実装は対象外です。初回ZIPはdesign-kit-dev/から始まる相対パスで構成されていました。現在の作業フォルダーについてZIPの再作成・再検査はしていません。テキストの文字コードはUTF-8です。

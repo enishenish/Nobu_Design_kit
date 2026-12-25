@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import type { InputHTMLAttributes, TextareaHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 import { ControlFrame } from '../ControlFrame/ControlFrame'
 import styles from './Field.module.css'
 
@@ -8,12 +8,13 @@ type SharedProps = {
   hint?: string
   error?: string
 }
-type FieldProps = SharedProps & (
-  | ({ as?: 'input' } & InputHTMLAttributes<HTMLInputElement>)
-  | ({ as: 'textarea' } & TextareaHTMLAttributes<HTMLTextAreaElement>)
+
+export type FieldProps = SharedProps & (
+  | ({ as?: 'input' } & ComponentProps<'input'>)
+  | ({ as: 'textarea' } & ComponentProps<'textarea'>)
 )
 
-export function Field({ label, hint, error, id, className = '', ...props }: FieldProps) {
+export function Field({ label, hint, error, id, className, ...props }: FieldProps) {
   const generatedId = useId()
   const fieldId = id ?? generatedId
   const description = [
@@ -23,10 +24,10 @@ export function Field({ label, hint, error, id, className = '', ...props }: Fiel
   ].filter(Boolean).join(' ') || undefined
   const common = {
     id: fieldId,
-    className: className || undefined,
     'aria-describedby': description,
     'aria-invalid': error ? true : props['aria-invalid'],
   }
+
   let control
   if (props.as === 'textarea') {
     const { as: _as, ...attributes } = props
@@ -35,8 +36,9 @@ export function Field({ label, hint, error, id, className = '', ...props }: Fiel
     const { as: _as, ...attributes } = props
     control = <input {...attributes} {...common} />
   }
+
   return (
-    <div className={styles.field}>
+    <div className={[styles.field, className].filter(Boolean).join(' ')}>
       <label htmlFor={fieldId} className={styles.label}>
         <span>{label}</span>
         {props.disabled && (

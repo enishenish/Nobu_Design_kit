@@ -55,7 +55,10 @@ export function App() {
       <a
         className={styles.skipLink}
         href="#components"
-        onClick={() => document.getElementById('components')?.focus()}
+        onClick={event => {
+          event.preventDefault()
+          document.getElementById('components')?.focus()
+        }}
       >
         部品一覧へ移動
       </a>
@@ -96,7 +99,7 @@ export function App() {
           <div className={styles.settingsControls}>
             <div className={styles.themeControl}>
               <label htmlFor="theme-select">テーマ</label>
-              <ControlFrame>
+              <ControlFrame className={styles.themeSelectFrame}>
                 <select
                   id="theme-select"
                   value={preference}
@@ -111,7 +114,7 @@ export function App() {
                 </select>
               </ControlFrame>
             </div>
-            <Button onClick={resetGallery}>データをリセット <span aria-hidden="true">↺</span></Button>
+            <Button className={styles.resetButton} onClick={resetGallery}>データをリセット <span aria-hidden="true">↺</span></Button>
           </div>
         </section>
         <p className={styles.notice} role="status">
@@ -123,7 +126,7 @@ export function App() {
           </div>
         )}
 
-        <ComponentGallery key={`${location.screen}/${location.scenario}/${resetKey}`} />
+        <ComponentGallery key={`${location.activeScreen}/${location.scenario}/${String(resetKey)}`} />
         <footer className={styles.footer}>
           <span>DESIGN KIT <span className={styles.footerDivider}>/</span> 小さな規則で、つながる体験。</span>
           <span>チャット・ログ・作品表示は次のステップ</span>

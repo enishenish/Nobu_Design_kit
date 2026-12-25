@@ -1,6 +1,8 @@
 export type ThemePreference = 'dark' | 'light' | 'system'
 export const themeStorageKey = 'design-kit.theme'
 const locationEvent = 'design-kit:location'
+const defaultScreen = 'components' as const
+const plannedScreens = new Set(['chat', 'logs', 'portfolio'])
 
 export function isTheme(value: string | null): value is ThemePreference {
   return value === 'dark' || value === 'light' || value === 'system'
@@ -15,19 +17,20 @@ export function readSavedTheme(): ThemePreference | null {
 
 export function readPreviewLocation(href: string) {
   const url = new URL(href)
-  const screen = url.hash.slice(1) || 'components'
+  const requestedScreen = url.hash.slice(1) || defaultScreen
+  const activeScreen = defaultScreen
   const scenario = url.searchParams.get('scenario') ?? 'default'
   const theme = url.searchParams.get('theme')
   const messages: string[] = []
-  if (['chat', 'logs', 'portfolio'].includes(screen)) {
+  if (plannedScreens.has(requestedScreen)) {
     messages.push('この画面は未実装です。部品一覧を表示しています。')
-  } else if (screen !== 'components') {
+  } else if (requestedScreen !== defaultScreen) {
     messages.push('画面の指定を確認できないため、部品一覧を表示しています。')
   }
   if (scenario !== 'default') messages.push('この画面では標準シナリオを表示します。')
   if (theme !== null && !isTheme(theme)) messages.push('テーマの指定が無効です。保存済みの設定、またはOS設定を使用します。')
   if (url.searchParams.has('channel')) messages.push('チャンネルの指定は部品一覧には適用されません。')
-  return { theme: isTheme(theme) ? theme : null, screen, scenario, messages }
+  return { theme: isTheme(theme) ? theme : null, requestedScreen, activeScreen, scenario, messages }
 }
 
 export function subscribeToLocation(onChange: () => void) {

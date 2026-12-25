@@ -47,7 +47,7 @@ npm run preview
 |---|---|
 | npm run dev | Vite開発サーバー |
 | npm run typecheck | tsc -bでアプリ・Vite設定を検査 |
-| npm run lint | ESLint。警告も失敗扱い |
+| npm run lint | ESLint（typescript-eslint strictTypeChecked 含む）。警告も失敗扱い |
 | npm run check:contrast | CSSから色・参照トークン・opacityを読み、Secondary・合成色・変更不可フィールドを含む現在の188組を検査 |
 | npm run check:contrast -- --report handoff/contrast-new.md | 上記の検査と指定した新規ファイルへの保存。既存ファイルは上書きせず失敗する。引数なしではファイルを生成しない |
 | npm run build | typecheck成功後にViteでdistを生成 |

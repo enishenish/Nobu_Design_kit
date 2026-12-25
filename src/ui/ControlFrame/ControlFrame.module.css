@@ -4,22 +4,40 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  flex: 1;
   min-width: 0;
 }
-.frame::before, .frame::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
+
+.frame::before,
+.frame::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
+  );
+}
+
 .frame::before {
+  --cut: var(--cut-field);
   inset: 0;
   background: var(--field-border);
-  clip-path: polygon(var(--cut-field) 0, calc(100% - var(--cut-field)) 0, 100% var(--cut-field), 100% calc(100% - var(--cut-field)), calc(100% - var(--cut-field)) 100%, var(--cut-field) 100%, 0 calc(100% - var(--cut-field)), 0 var(--cut-field));
   transition: background-color var(--motion-short) ease;
 }
+
 .frame::after {
-  --inner-cut: calc(var(--cut-field) - var(--cut-border-adjustment));
+  --cut: calc(var(--cut-field) - var(--cut-border-adjustment));
   inset: var(--border-width);
   background: var(--field-surface);
-  clip-path: polygon(var(--inner-cut) 0, calc(100% - var(--inner-cut)) 0, 100% var(--inner-cut), 100% calc(100% - var(--inner-cut)), calc(100% - var(--inner-cut)) 100%, var(--inner-cut) 100%, 0 calc(100% - var(--inner-cut)), 0 var(--inner-cut));
 }
+
 .frame > :is(input, textarea, select) {
   width: 100%;
   min-width: 0;
@@ -29,14 +47,52 @@
   background: transparent;
   color: var(--color-text);
 }
-.frame > textarea { resize: vertical; line-height: var(--line-body); overflow-wrap: anywhere; }
-.frame > :is(input, textarea)::placeholder { color: var(--color-text-muted); opacity: 1; }
-.frame option { background: var(--color-bg); color: var(--color-text); }
-.frame:has(> [aria-invalid='true']) { --field-border: var(--color-danger); }
-.frame:has(> :disabled) { --field-border: var(--color-control-border); --field-surface: var(--color-field-disabled-surface); }
-.frame > :disabled { cursor: not-allowed; color: var(--color-text-muted); opacity: 1; }
+
+.frame > textarea {
+  resize: vertical;
+  line-height: var(--line-body);
+  overflow-wrap: anywhere;
+}
+
+.frame > :is(input, textarea)::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.frame option {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.frame:has(> [aria-invalid='true']) {
+  --field-border: var(--color-danger);
+}
+
+.frame:has(> :disabled) {
+  --field-border: var(--color-control-border);
+  --field-surface: var(--color-field-disabled-surface);
+}
+
+.frame > :disabled {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
 @media (forced-colors: active) {
-  .frame::before, .frame::after { display: none; }
-  .frame > :is(input, textarea, select) { border-color: ButtonText; background: Canvas; color: CanvasText; }
-  .frame > :disabled { border-color: GrayText; color: GrayText; }
+  .frame::before,
+  .frame::after {
+    display: none;
+  }
+
+  .frame > :is(input, textarea, select) {
+    border-color: ButtonText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .frame > :disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
 }

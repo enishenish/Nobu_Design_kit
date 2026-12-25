@@ -2,6 +2,13 @@
 
 P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソースはsrc/uiとsrc/preview/ComponentGalleryにあります。以下の最小契約を初版に適用しています。
 
+## 共通実装規約
+
+- `className` はすべての共通部品でルート要素に付与し、`[styles.xxx, ..., className].filter(Boolean).join(' ')` で結合します。
+- `src/ui/` 側のCSSに `flex: 1` などの親レイアウト前提を持たせません。必要な配置・伸縮は親から `className` を渡して指定します。
+- 標準HTML要素をラップする部品は React 19 の `ComponentProps<'button'>` 等で属性と `ref` を受け、制御用プロパティ（`as` 等）がDOMへ漏れないよう分岐で取り除きます。
+- `ButtonVariant`、`PanelDensity`、`StatusTone` などのユニオン型および各 `Props` 型を部品モジュールからエクスポートし、呼び出し側で型を再定義しないようにします。
+
 ## Button
 
 - ネイティブbuttonを使用。既定のtypeはbutton、送信操作で明示的にsubmitを指定する。
@@ -26,8 +33,8 @@ P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソ�
 
 - 表示ラベル、入力、補足、エラーを結び付ける部品。見た目のためにlabelを省略しない。
 - idとlabel、説明・エラーのID、aria-describedby、aria-invalidを適切に接続する。
-- P1では標準inputとtextareaに必要な範囲だけ対応。巨大な汎用フォーム基盤にしない。
-- 通常枠は四隅4pxの中立色の実線。共通のControlFrameで装飾層を切り欠き、入力本体と外側focusは切り抜かない。textareaのネイティブな縦リサイズに追従する。エラー時は赤い枠に加えて具体的な文言を出す。
+- P1では標準inputとtextareaに必要な範囲だけ対応。巨大な汎用フォーム基盤にしない。`className` はルート要素（`.field`）へ適用し、親レイアウトからの配置調整に使う。
+- 通常枠は四隅4pxの中立色の実線。共通のControlFrameで装飾層を切り欠き、入力本体と外側focusは切り抜かない。`ControlFrame` は `className` を受け取り、伸縮指定は親側に委ねる。textareaのネイティブな縦リサイズに追従する。エラー時は赤い枠に加えて具体的な文言を出す。
 - disabledはネイティブ属性を保ち、専用の中立背景・補助本文色と、ラベル内の鍵付き「変更不可」バッジで区別する。輪郭は実線で、破線は使わない。鍵は装飾扱い。変更できない理由は呼び出し元のhintから入力へ関連付ける。
 - placeholderは例示であり、ラベルの代わりにしない。
 - selectはネイティブを使い、ControlFrameで入力欄と同じ四隅4pxを適用する。複雑な独自選択UIを作らない。テーマ選択のlabelとselectはhtmlFor / idで明示的に接続する。

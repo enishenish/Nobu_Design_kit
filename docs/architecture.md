@@ -40,13 +40,24 @@ UIライブラリ、Tailwind等のCSSフレームワーク、Sass、CSS-in-JS、
 
 appはfeatureの公開画面とpreviewを組み立てます。previewはuiとfeatureの公開されたシナリオ入口を使います。featureはuiを利用します。uiはfeature、app、previewを参照しません。feature同士は互いの内部部品・状態を直接参照しません。
 
-プレビュー操作はfeatureの内部stateを直接書き換えず、scenarioやreset key等の小さな入口で制御します。外部公開用の汎用プラグイン機構は作りません。
+プレビュー操作はfeatureの内部stateを直接書き換えず、scenarioやreset key等の小さな入口で制御します。外部公開用の汎用プラグイン機構は作りません。また、URL解析では要求された画面（`requestedScreen`）とフォールバック解決済みの描画画面（`activeScreen`）を分離し、再マウント用 `key` には `activeScreen` を使用します。
 
 ## スタイルの境界
 
 グローバルCSSはリセット・トークン・基本文字組みに限定します。共通部品の見た目はそのCSS Module内、画面の配置はfeatureのCSS Module内です。画面から共通部品の内部セレクターを強制上書きしません。余白やグリッドは親のレイアウトで調整し、見た目の自由指定propsを増やしません。
 
 チャットとログに似た枠を用いることはできますが、自己紹介サイトは独自のヘッダーと余白を持てます。共通Shellの多機能化で全用途を統一しません。
+
+### 共通UIとCSSの記述規約
+
+P2以降の画面・部品展開で記述の揺れやレイアウト干渉を防ぐため、以下を統一規則とします。
+
+- **className の付与先**: `src/ui/` の共通部品が受け取る `className` は、必ずその部品の**ルート要素**へ `[styles.xxx, ..., className].filter(Boolean).join(' ')` で付与します（テンプレートリテラルで末尾空白を残さない）。
+- **親レイアウト非依存**: `src/ui/` の CSS Module 内に親コンテナーの都合（`flex: 1` 等）を直書きしません。伸縮やグリッド配置は、呼び出し元の親 CSS から渡す `className` で制御します。
+- **要素タグセレクターの禁止**: 親の CSS Module から `.panelSamples button` や `.settingsControls > button` のように子部品のHTMLタグへ直接スタイルを当てません。対象部品へ明示的なクラス（例: `className={styles.panelAction}`）を渡します。
+- **疑似要素 `clip-path` の重複排除**: `::before` と `::after` で同じ多角形 `clip-path` 式を使う場合、`.block::before, .block::after` に1回だけ定義し、カット量はローカルカスタムプロパティ `--cut` で切り替えます。
+- **フォントと行高の明示**: `font:` ショートハンドによる `line-height` / `font-weight` の暗黙リセットを避け、`font-family`・`font-size`・`line-height` を明示します。ウェイトは非バリアブル書体での丸め差を避けるため `400 / 500 / 600 / 700` を基準にします。
+- **ブレークポイントと整形**: レスポンシブ分岐は `1080px`（タブレット）と `720px`（モバイル）を基準とし、極小幅の例外は `360px` とします。CSS Module は差分比較しやすいよう1宣言1行の複数行フォーマットに揃えます。
 
 ## 状態と通信境界
 

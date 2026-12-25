@@ -1,7 +1,46 @@
-.field { display: grid; align-content: start; gap: var(--space-2); min-width: 0; }
-.label { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-small); font-weight: 600; }
-.disabledBadge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); background: var(--color-field-disabled-surface); color: var(--color-text); font-weight: 500; }
-.disabledBadge svg { width: 1em; height: 1em; flex: none; }
-.hint, .error { font-size: var(--text-small); line-height: var(--line-small); }
-.hint { color: var(--color-text-muted); }
-.error { color: var(--color-danger); }
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.disabledBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-field-disabled-surface);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.disabledBadge svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.hint,
+.error {
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: var(--color-danger);
+}

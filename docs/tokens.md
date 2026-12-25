@@ -45,13 +45,13 @@ Darkは追加指定で一段暗く、わずかに緑寄りへ調整しました�
 
 | 変数名 | 役割 | Dark | Light |
 |---|---|---|---|
-| --color-primary-surface | 主ボタンの着色・配色見本・テキスト選択の面 | #FF9B4F | #FF9B4F |
+| --color-primary-surface | 主ボタンの着色・配色見本・テキスト選択の面 | #FF9B4F | #FF9B4F（:root継承） |
 | --color-primary-border | 主ボタンの輪郭 | var(--color-primary) = #FFAA66 | #C76312 |
 | --color-button-primary-text | 主ボタンの文字 | var(--color-primary) = #FFAA66 | var(--color-text) = #202A35 |
 | --color-secondary-surface | 副ボタンの着色・配色見本 | var(--color-neutral-accent) = #8394A6 | var(--color-neutral-accent) = #667788 |
 | --color-secondary-border | 副ボタンの輪郭 | var(--color-neutral-accent) = #8394A6 | var(--color-neutral-accent) = #667788 |
 | --color-button-secondary-text | 副ボタンの文字 | var(--color-text) = #EDF2F7 | var(--color-text) = #202A35 |
-| --color-on-primary | 選択したテキスト | #301A0A | #301A0A |
+| --color-on-primary | 選択したテキスト | #301A0A | #301A0A（:root継承） |
 
 Secondaryは操作の役割、Neutralは色の基調を表します。副操作を中立色とする初期資料の方針を継承し、成功のミント色とは分けます。副操作と通常の入力枠は同じ基調値を参照しますが、部品はそれぞれの役割トークンを使い、将来は独立して調整できます。値の由来はD30に記録しています。
 
