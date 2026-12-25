@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Button } from '../ui/Button/Button'
 import { ControlFrame } from '../ui/ControlFrame/ControlFrame'
 import { ComponentGallery } from '../preview/ComponentGallery/ComponentGallery'
@@ -27,6 +27,9 @@ export function App() {
   const [resetKey, setResetKey] = useState(0)
   const [notice, setNotice] = useState('')
   const location = readPreviewLocation(href)
+  const mainRef = useRef<HTMLElement>(null)
+  const viewKey = `${location.screen}/${location.scenario}/${location.channelId}`
+  const previousView = useRef(viewKey)
   const preference = location.theme ?? savedTheme ?? 'system'
   const theme = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference
 
@@ -35,6 +38,14 @@ export function App() {
     const background = getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim()
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background)
   }, [theme])
+
+  useLayoutEffect(() => {
+    if (previousView.current === viewKey) return
+    previousView.current = viewKey
+    if (!document.activeElement || document.activeElement === document.body) {
+      mainRef.current?.focus({ preventScroll: true })
+    }
+  }, [viewKey])
 
   function changeTheme(value: ThemePreference) {
     setSavedTheme(value)
@@ -60,7 +71,7 @@ export function App() {
         href="#main-content"
         onClick={event => {
           event.preventDefault()
-          const main = document.getElementById('main-content')
+          const main = mainRef.current
           main?.focus({ preventScroll: true })
           main?.scrollIntoView({ behavior: 'instant', block: 'start' })
         }}
@@ -79,7 +90,7 @@ export function App() {
         </span>
       </header>
 
-      <main id="main-content" tabIndex={-1} className={styles.main}>
+      <main ref={mainRef} id="main-content" tabIndex={-1} className={styles.main}>
         {location.screen === 'chat' ? (
           <div className={styles.chatIntro}>
             <div><p className={styles.eyebrow}>CONVERSATIONS / CHAT</p><h1>会話を、つなぐ。</h1></div>

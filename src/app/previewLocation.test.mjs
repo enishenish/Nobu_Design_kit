@@ -35,3 +35,48 @@ test('screen and scenario changes start at design; components remove channel', (
   assert.equal(components.searchParams.get('scenario'), 'default')
   assert.equal(components.searchParams.has('channel'), false)
 })
+
+test('theme change preserves raw invalid URL parameters while reset normalizes them', () => {
+  const invalidChat = 'http://localhost/?theme=bad&scenario=bad&channel=bad#chat'
+  const themed = createPreviewUrl(invalidChat, { type: 'theme', value: 'dark' })
+  const themedUrl = new URL(themed)
+  assert.equal(themedUrl.hash, '#chat')
+  assert.equal(themedUrl.searchParams.get('theme'), 'dark')
+  assert.equal(themedUrl.searchParams.get('scenario'), 'bad')
+  assert.equal(themedUrl.searchParams.get('channel'), 'bad')
+  assert.equal(readPreviewLocation(themed).messages.length, 2)
+
+  const resetChat = createPreviewUrl(themed, { type: 'reset', theme: 'dark' })
+  const resolvedReset = readPreviewLocation(resetChat)
+  assert.equal(resolvedReset.screen, 'chat')
+  assert.equal(resolvedReset.scenario, 'default')
+  assert.equal(resolvedReset.channelId, 'design')
+  assert.equal(resolvedReset.theme, 'dark')
+  assert.deepEqual(resolvedReset.messages, [])
+})
+
+test('reset from unimplemented or unknown hashes normalizes to components with no channel', () => {
+  for (const rawUrl of [
+    'http://localhost/?theme=bad&scenario=bad&channel=general#logs',
+    'http://localhost/?scenario=send-error&channel=release#unknown',
+  ]) {
+    const resetHref = createPreviewUrl(rawUrl, { type: 'reset', theme: 'light' })
+    const resetUrl = new URL(resetHref)
+    assert.equal(resetUrl.hash, '#components')
+    assert.equal(resetUrl.searchParams.get('scenario'), 'default')
+    assert.equal(resetUrl.searchParams.get('theme'), 'light')
+    assert.equal(resetUrl.searchParams.has('channel'), false)
+    assert.deepEqual(readPreviewLocation(resetHref).messages, [])
+  }
+})
+
+test('explicit channel change from invalid scenario normalizes scenario to default', () => {
+  const invalidScenario = 'http://localhost/?theme=light&scenario=bad&channel=bad#chat'
+  const nextHref = createPreviewUrl(invalidScenario, { type: 'channel', value: 'release' })
+  const resolved = readPreviewLocation(nextHref)
+  assert.equal(resolved.screen, 'chat')
+  assert.equal(resolved.scenario, 'default')
+  assert.equal(resolved.channelId, 'release')
+  assert.equal(resolved.theme, 'light')
+  assert.deepEqual(resolved.messages, [])
+})

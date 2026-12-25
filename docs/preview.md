@@ -2,9 +2,9 @@
 
 ## 画面
 
-限定的なハッシュ方式を使います。#componentsとP2第1回の#chatを実装済みです。#logs / #portfolioはP3/P4の計画で、外部ルーターや汎用ルーティング機構は追加していません。
+限定的なハッシュ方式を使います。#componentsとP2の#chatを実装済みです。#logs / #portfolioはP3/P4の計画で、外部ルーターや汎用ルーティング機構は追加していません。
 
-未実装のlogs / portfolioは選択肢に加えず、直開きされた場合は部品一覧と未実装の説明を表示します。不明なハッシュも説明付きでcomponentsを既定とします。P2第1回は基本動作への接続であり、履歴・不正URLの全経路と支援環境を含む統合受入は第2回に残っています。[実際の確認結果](../handoff/p2-core-2026-09-17.md)
+未実装のlogs / portfolioは選択肢に加えず、直開きされた場合は部品一覧と未実装の説明を表示します。不明なハッシュも説明付きでcomponentsを既定とします。P2第2回でURL履歴・不正URL回復・フォーカス回復を統合検証しました。[第2回の確認結果](../handoff/p2-round2-2026-12-24.md)（第1回は[こちら](../handoff/p2-core-2026-09-17.md)）を参照してください。
 
 ## URLの書式と実装範囲
 
@@ -24,7 +24,7 @@ screenはハッシュ、theme / scenario / channelはURLSearchParamsで読み取
 | 画面 | シナリオ | 実装状況 |
 |---|---|---|
 | components | default（各状態を一覧で表示） | P1実装済み |
-| chat | default / empty / send-error / long-content | P2第1回実装済み・統合受入残あり |
+| chat | default / empty / send-error / long-content | P2実装・統合検証済み（実機受入残あり） |
 | logs | default / empty / long-content | P3計画・未実装 |
 | portfolio | default / empty / long-content | P4計画・未実装 |
 
@@ -58,7 +58,7 @@ hashchange / popstateと、アプリ内の履歴更新通知を購読してい�
 
 スキップリンクは既定のハッシュ遷移を止め、現在のmain-contentへfocusとスクロールだけを移します。元のURLやfeatureの世代を変えないため、[構造点検S1](../handoff/structure-review-2026-09-17.md) の入力初期化を解消しています。実効画面がcomponentsのままの不正ハッシュ変更でも、不正な元指定を再マウントkeyへ含めません。
 
-上記は現行実装の契約で、全経路を検証済みという意味ではありません。履歴の連続操作、重複通知、不正URLからの回復、履歴で消えた要素からのフォーカス復帰などは[P2計画](p2-plan.md)の第2回で統合確認します。
+上記は現行実装の契約であり、履歴連続操作・重複通知・不正URL回復・履歴で消えた要素からのフォーカス回復（`#main-content` への回復）まで [P2第2回](../handoff/p2-round2-2026-12-24.md) で統合確認済みです。実機IME・200%拡大・支援環境は実機残件として保持します。
 
 ## プレビュー操作の置き場所
 
