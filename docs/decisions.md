@@ -145,6 +145,23 @@
 - `src/main.tsx` の `document.getElementById('root')!` を明示的な null ガードへ、`src/app/App.tsx` および `src/features/chat/` のテンプレートリテラル内数値を `String(...)` へ修正し、`MessageComposer.tsx` の非推奨 `keyCode === 229` を削除して型安全な `isComposing` / `composing.current` へ揃えました。
 - Orca 内蔵ブラウザー（Chrome 156 / Electron 45.6.1）で `npm run preview`（`http://127.0.0.1:4173/`）を実画面検証し、S1 解消・S2 解消・`ControlFrame` 伸縮制御・`--cut` `clip-path`・busy/リセット・1440/768/390/320px レイアウト・Tab フォーカス・コンソールエラー 0 件を確認しました。
 
+## 2026-12-25：D37 P3（ログ検索・状態フィルター・小規模SVGグラフ）の実装
+
+- `src/styles/tokens.css` へ操作・状態色から独立した `--chart-series-1` / `2` / `3`（Dark `#5ec9d6` / `#e6b35c` / `#b39ddb`、Light `#0e6b78` / `#8f5314` / `#5a43a8`）を定義し、`scripts/check-contrast.mjs` で両テーマ×3系列×3背景（18組）を加えた計218組のコントラスト検査（全件5.42:1以上）を実施しました。
+- `src/features/logs/` に固定サンプル（`default` / `empty` / `long-content`）、純粋検索・絞り込み・0起点Y軸スケール・終端ラベル重なり回避ロジック（`logsState.ts` + `logsState.test.mjs` 8件）、チェックボックス切替（色・線種・マーカーの固定対応）・テキスト要約・同じ値の数表を備えた `SeriesChart` / `LogFilter` / `LogTable` / `LogsScreen` を実装し、`src/app/` へ `#logs` 画面・URL境界テスト（`test:chat` 計24件）を統合しました。
+- 外部グラフライブラリやランダム/実時刻データを使用せず、ログと時系列値が独立した固定サンプルである旨を画面へ明記しています。`L01`–`L05`、`X01`–`X05`、`X07`、`X08` `reduced-motion` をOrca内蔵ブラウザーで確認し、200%拡大・`forced-colors`・スクリーンリーダーは実機残件として保持しています（[P3の記録](../handoff/p3-logs-2026-12-25.md)）。
+
+## 2026-12-25：D38 リファクタリング監査指摘の取り込みと P3/P2/P1 再確認
+
+- `refactoring-check` ワーカーの監査指摘を取り込み、以下を実施しました：
+  - `MessageList.tsx` のスクロール位置通知を内部 `useRef` 保持＋アンマウント時（チャンネル切替時）1 回書き戻しへ変更し、スクロール中の `ChatScreen` 全体再描画と二重スクロール効果を解消。
+  - `chatTypes.ts` / `chatState.ts` / `useChat.ts` で `isSameChatOperation` と `getMatchingPending` を導入し、操作一致判定の重複とデッドブランチを除去。
+  - `ChannelList.tsx` / `chatContent.ts` でチャンネル表示用ビューモデルを 1 箇所へ統合し、`MessageComposer.tsx` で `hasDraft` と `restoreFocus` リセットを整理。
+  - チャット CSS Modules 4 ファイルの規約統一（`.actions button` / `.header > span` のタグセレクター廃止、`font:` ショートハンド展開、ウェイト `650`→`600`、ブレークポイント `1000px/700px`→`1080px/720px`、複数行整形）、`ComponentGallery.module.css` の `.sampleId` 重複統合と `font-weight: 300`→`400`、`Button.module.css` の共通基底宣言統合と複数行整形。
+  - `previewLocation.ts` / `previewState.ts` / `App.tsx` で `isPreviewScreen` 追加と `createPreviewUrl` への既パース結果渡しにより二重パースを解消。`check-contrast.mjs` に `requireColor` / `getOpacity` 検証ヘルパーを追加。
+  - `eslint.config.js` に `no-restricted-imports` を追加し、`app/preview -> features -> ui` および feature 間の依存境界を機械的に保護。
+- 取り込み後に CLI 全検査（`typecheck` / `lint` / `test:chat` 24件 / `test:logs` 8件 / `check:contrast` 218組 / `build`）、`jscpd --health`（`75 B`、duplication 90 / dead-code 56 / complexity 84）、および Orca 内蔵ブラウザーでの P3・P2（スクロール復元と 720px 狭幅切替）・P1 回帰確認を実施し、全件 PASS を確認しました（[P3の記録](../handoff/p3-logs-2026-12-25.md)）。
+
 ## 以後の記録形式
 
 日付、変更する判断ID、以前の内容、新しい内容、理由、影響するファイル/受入ID、実画面での確認結果を短く追記します。初期値の調整とデザイン方針の変更は区別します。

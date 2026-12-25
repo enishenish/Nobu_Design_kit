@@ -43,7 +43,8 @@
 }
 
 .sectionNumber,
-.stateLabel {
+.stateLabel,
+.sampleId {
   font-family: var(--font-mono);
   font-size: var(--text-small);
   line-height: var(--line-small);
@@ -155,7 +156,7 @@
 .typeSample > span {
   font-size: 4rem;
   line-height: 1;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .typeSample p:first-child {
@@ -258,10 +259,6 @@
 
 .sampleId {
   display: block;
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  line-height: var(--line-small);
-  color: var(--color-text-muted);
   margin-top: var(--space-4);
   overflow-wrap: anywhere;
 }

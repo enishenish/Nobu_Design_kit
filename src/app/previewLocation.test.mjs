@@ -17,9 +17,10 @@ test('chat URLs resolve scenarios and channels while invalid values explain thei
   assert.equal(invalid.channelId, 'design')
   assert.equal(invalid.theme, null)
   assert.equal(invalid.messages.length, 3)
-  const logsFallback = readPreviewLocation('http://localhost/#logs')
-  assert.equal(logsFallback.requestedScreen, 'logs')
-  assert.equal(logsFallback.activeScreen, 'components')
+  const portfolioFallback = readPreviewLocation('http://localhost/#portfolio')
+  assert.equal(portfolioFallback.requestedScreen, 'portfolio')
+  assert.equal(portfolioFallback.activeScreen, 'components')
+  assert.equal(portfolioFallback.messages.length, 1)
 })
 
 test('channel and theme changes preserve the scenario; reset preserves theme and scenario', () => {
@@ -66,7 +67,7 @@ test('theme change preserves raw invalid URL parameters while reset normalizes t
 
 test('reset from unimplemented or unknown hashes normalizes to components with no channel', () => {
   for (const rawUrl of [
-    'http://localhost/?theme=bad&scenario=bad&channel=general#logs',
+    'http://localhost/?theme=bad&scenario=bad&channel=general#portfolio',
     'http://localhost/?scenario=send-error&channel=release#unknown',
   ]) {
     const resetHref = createPreviewUrl(rawUrl, { type: 'reset', theme: 'light' })
@@ -88,4 +89,43 @@ test('explicit channel change from invalid scenario normalizes scenario to defau
   assert.equal(resolved.channelId, 'release')
   assert.equal(resolved.theme, 'light')
   assert.deepEqual(resolved.messages, [])
+})
+
+test('logs URLs resolve supported scenarios, warn on send-error or channel, and strip channel on reset', () => {
+  const validLogs = readPreviewLocation('http://localhost/?theme=dark&scenario=long-content#logs')
+  assert.equal(validLogs.requestedScreen, 'logs')
+  assert.equal(validLogs.activeScreen, 'logs')
+  assert.equal(validLogs.scenario, 'long-content')
+  assert.equal(validLogs.theme, 'dark')
+  assert.deepEqual(validLogs.messages, [])
+
+  const invalidLogs = readPreviewLocation('http://localhost/?theme=light&scenario=send-error&channel=general#logs')
+  assert.equal(invalidLogs.activeScreen, 'logs')
+  assert.equal(invalidLogs.scenario, 'default')
+  assert.equal(invalidLogs.messages.length, 2)
+
+  const themedLogs = createPreviewUrl('http://localhost/?theme=light&scenario=send-error&channel=general#logs', {
+    type: 'theme',
+    value: 'dark',
+  })
+  const themedLogsUrl = new URL(themedLogs)
+  assert.equal(themedLogsUrl.searchParams.get('scenario'), 'send-error')
+  assert.equal(themedLogsUrl.searchParams.get('channel'), 'general')
+
+  const resetLogs = createPreviewUrl(themedLogs, { type: 'reset', theme: 'dark' })
+  const resetLogsUrl = new URL(resetLogs)
+  assert.equal(resetLogsUrl.hash, '#logs')
+  assert.equal(resetLogsUrl.searchParams.get('scenario'), 'default')
+  assert.equal(resetLogsUrl.searchParams.has('channel'), false)
+  assert.deepEqual(readPreviewLocation(resetLogs).messages, [])
+
+  const switchToLogs = new URL(
+    createPreviewUrl('http://localhost/?theme=light&scenario=send-error&channel=release#chat', {
+      type: 'screen',
+      value: 'logs',
+    }),
+  )
+  assert.equal(switchToLogs.hash, '#logs')
+  assert.equal(switchToLogs.searchParams.get('scenario'), 'default')
+  assert.equal(switchToLogs.searchParams.has('channel'), false)
 })

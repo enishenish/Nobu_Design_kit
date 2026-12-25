@@ -2,7 +2,7 @@
 
 P1の部品一覧は実装済みです。初期入力、配色見本、操作結果の文言、状態見本は [galleryContent.ts](../src/preview/ComponentGallery/galleryContent.ts)、保存デモは [useGalleryDemo.ts](../src/preview/ComponentGallery/useGalleryDemo.ts) にあります。実在ユーザーのデータは含めません。
 
-チャットの固定データはP2第1回で[chatFixtures.ts](../src/features/chat/chatFixtures.ts)へ実装しました。ログ・作品はP3/P4の計画です。初期化ごとに独立した配列・オブジェクトを作り、操作で原本を書き換えません。
+チャットの固定データはP2第1回で[chatFixtures.ts](../src/features/chat/chatFixtures.ts)へ、ログ・グラフの固定データはP3で[logsFixtures.ts](../src/features/logs/logsFixtures.ts)へ実装しました。作品はP4の計画です。初期化ごとに独立した配列・オブジェクトを作り、操作で原本を書き換えません。
 
 ## チャット共通（P2第1回実装）
 
@@ -37,11 +37,11 @@ long-contentの追加素材:
 
 上記5素材をdesignへ5件追加します。IDはdesign-long-1〜5、時刻は10:27:00から1秒刻み、表示名はA/Bを交互に使います。長いtextareaの入力は固定下書きにせず、操作で確認します。本文が安全にテキスト表示されることと、折返し・操作位置の実画面確認は別に記録します。
 
-## ログ・グラフの初期データ（P3案）
+## ログ・グラフの初期データ（P3実装）
 
-ログは最低12行、状態はsuccess / warning / dangerをすべて含める。各行に固定ID、固定日時、状態、本文。検索に使える語「接続」「送信」「timeout」を含める。long-contentでは長いIDと長い本文を追加する。emptyでは0行・グラフデータ0点。
+`default` はログ12行（`LOG-20260901-001`〜`012`、UTC 09:00〜10:50、`success` 6 / `warning` 3 / `danger` 3）で、検索語「接続」「送信」「timeout」（`timeout` と `Timeout`）を含みます。`long-content` は長いID・日英長文・`<script>alert('log-sample')</script>`（テキスト表示確認）の3行を加えた計15行です。`empty` は0行・グラフデータ0点です。
 
-グラフは3系列、各12点の固定値。IDはseries-a / series-b / series-c、表示名は「系列A / B / C」、単位は「件」、X軸はUTCの時刻。Y軸は0から始める。値はP3で具体化してファイルに固定し、ランダム生成しない。ログと時系列値は独立したサンプルと明記し、実測の集計だと見せない。
+グラフは3系列（`series-a` / `series-b` / `series-c`、表示名「系列A / B / C」、単位「件」、X軸は `2026-09-01 UTC` の `09:00`〜`20:00` の12点）で、Y軸は0起点です。`long-content` では長い系列ラベルを使い、凡例・要約・数表・グラフ直接ラベルでの折返し・非重なりを確認します。ログと時系列値は独立した固定サンプルであり、画面上で実測の集計ではない旨を明記しています。
 
 ## 自己紹介の初期データ（P4案）
 

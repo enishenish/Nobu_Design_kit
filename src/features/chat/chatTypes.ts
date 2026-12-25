@@ -27,6 +27,13 @@ export type ChatOperation = {
   generation: symbol
 }
 
+export function isSameChatOperation(a: ChatOperation, b: ChatOperation): boolean {
+  return a.generation === b.generation
+    && a.channelId === b.channelId
+    && a.operationId === b.operationId
+    && a.attempt === b.attempt
+}
+
 export type ChatSendState =
   | { status: 'idle' }
   | ({ status: 'pending' } & ChatOperation)

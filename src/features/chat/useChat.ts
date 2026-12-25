@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useReducer, useRef } from 'react'
-import { channelIds } from './chatTypes'
+import { channelIds, isSameChatOperation } from './chatTypes'
 import type { ChannelId, ChatOperation, ChatScenario } from './chatTypes'
 import { chatReducer, createChatState } from './chatState'
 import { mockSend } from './mockSend'
@@ -26,8 +26,7 @@ export function useChat(scenario: ChatScenario, channelId: ChannelId) {
     for (const id of channelIds) {
       const send = state.channels[id].send
       const running = active.get(id)
-      if (send.status === 'pending' && running?.operation.operationId === send.operationId
-        && running.operation.attempt === send.attempt && running.operation.generation === send.generation) continue
+      if (send.status === 'pending' && running && isSameChatOperation(running.operation, send)) continue
       running?.cancel()
       active.delete(id)
       if (send.status !== 'pending') continue

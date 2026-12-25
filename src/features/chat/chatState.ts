@@ -1,4 +1,5 @@
 import { createChatFixtures, createSentMessage } from './chatFixtures.ts'
+import { isSameChatOperation } from './chatTypes.ts'
 import type {
   ChannelId,
   ChatChannelState,
@@ -23,24 +24,20 @@ function replaceChannel(state: ChatState, channelId: ChannelId, channel: ChatCha
   return { ...state, channels: { ...state.channels, [channelId]: channel } }
 }
 
-function matchesPending(state: ChatState, operation: ChatOperation): boolean {
+function getMatchingPending(state: ChatState, operation: ChatOperation) {
+  if (state.generation !== operation.generation) return null
   const send = state.channels[operation.channelId].send
-  return send.status === 'pending'
-    && state.generation === operation.generation
-    && send.generation === operation.generation
-    && send.channelId === operation.channelId
-    && send.operationId === operation.operationId
-    && send.attempt === operation.attempt
+  if (send.status !== 'pending' || !isSameChatOperation(send, operation)) return null
+  return send
 }
 
 export function chatReducer(state: ChatState, event: ChatEvent): ChatState {
   if (event.type === 'sendSucceeded' || event.type === 'sendFailed') {
-    if (!matchesPending(state, event.operation)) return state
+    const send = getMatchingPending(state, event.operation)
+    if (!send) return state
 
-    const channelId = event.operation.channelId
+    const channelId = send.channelId
     const channel = state.channels[channelId]
-    const send = channel.send
-    if (send.status !== 'pending') return state
 
     const succeeded = event.type === 'sendSucceeded'
     const updated = replaceChannel(state, channelId, succeeded

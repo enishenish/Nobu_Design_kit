@@ -1,0 +1,270 @@
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-title);
+  line-height: var(--line-small);
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+}
+
+.seriesFieldset {
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-divider);
+  min-width: 0;
+}
+
+.legend {
+  padding: 0 var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  font-weight: 600;
+}
+
+.checkboxGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.checkboxInput {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.25rem 0 0;
+  flex: none;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.legendSwatch {
+  flex: none;
+  margin-top: 0.3rem;
+}
+
+.checkboxText {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.seriesName {
+  font-weight: 600;
+}
+
+.seriesPattern {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+}
+
+.emptyBox {
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--color-divider);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+}
+
+.chartScroll {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-divider);
+  background: var(--color-bg);
+  padding: var(--space-4);
+}
+
+.chartSvg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+
+.gridLine {
+  stroke: var(--color-divider);
+  stroke-width: 1;
+}
+
+.axisLine {
+  stroke: var(--color-neutral-accent);
+  stroke-width: 1;
+}
+
+.axisLabel {
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.axisUnit {
+  fill: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.endLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.summarySection {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.subheading {
+  font-size: var(--text-body);
+  line-height: var(--line-small);
+  font-weight: 600;
+}
+
+.summaryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.summaryItem {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-divider);
+  background: var(--color-surface-raised);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+}
+
+.summaryName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.summaryDot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.summaryValues {
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.tableScroll {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-divider);
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+}
+
+.tableCaption {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  color: var(--color-text-muted);
+  border-bottom: var(--border-width) solid var(--color-divider);
+  background: var(--color-surface-raised);
+}
+
+.dataTable th,
+.dataTable td {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-divider);
+  text-align: left;
+  vertical-align: top;
+}
+
+.dataTable thead th {
+  background: var(--color-surface-raised);
+  font-weight: 600;
+}
+
+.dataTable tbody tr:last-child th,
+.dataTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.timeCell {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.numericCol,
+.numericCell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.numericCell {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.colLabel {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.colSub {
+  display: block;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .checkboxGrid {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}

@@ -1,14 +1,65 @@
-.panel { margin-top: var(--space-6); }
-.layout { display: grid; grid-template-columns: calc(14rem + var(--panel-padding)) minmax(0, 1fr); margin: calc(-1 * var(--panel-padding)); }
-.chat { display: grid; align-content: start; gap: var(--space-6); min-width: 0; padding: var(--panel-padding); }
-.header { display: flex; align-items: start; justify-content: space-between; gap: var(--space-4); margin-inline: calc(-1 * var(--panel-padding)); padding-inline: var(--panel-padding); padding-bottom: var(--space-4); border-bottom: var(--border-width) solid var(--color-divider); }
-.header h2 { font-size: var(--text-title); font-weight: 600; }
-.header p { color: var(--color-text-muted); font-size: var(--text-small); margin-top: var(--space-1); }
-.header > span { font-size: var(--text-small); }
-.notifications { color: var(--color-text-muted); font-size: var(--text-small); min-height: 1.5em; }
-.notifications [role='alert'] { color: var(--color-danger); }
-@media (max-width: 1000px) { .layout { grid-template-columns: calc(12rem + var(--panel-padding)) minmax(0, 1fr); } }
-@media (max-width: 700px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .header { flex-wrap: wrap; }
+.panel {
+  margin-top: var(--space-6);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: calc(14rem + var(--panel-padding)) minmax(0, 1fr);
+  margin: calc(-1 * var(--panel-padding));
+}
+
+.chat {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--panel-padding);
+}
+
+.header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-inline: calc(-1 * var(--panel-padding));
+  padding-inline: var(--panel-padding);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+.header h2 {
+  font-size: var(--text-title);
+  font-weight: 600;
+}
+
+.header p {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  margin-top: var(--space-1);
+}
+
+.notifications {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  min-height: 1.5em;
+}
+
+.notifications [role='alert'] {
+  color: var(--color-danger);
+}
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: calc(12rem + var(--panel-padding)) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .header {
+    flex-wrap: wrap;
+  }
 }

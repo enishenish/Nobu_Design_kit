@@ -1,8 +1,8 @@
 # Design Kit — Component Library
 
-アプリ: **v0.1.0** / デザイン仕様: **v0.3** / 更新日: 2026-12-24
+アプリ: **v0.1.0** / デザイン仕様: **v0.3** / 更新日: 2026-12-25
 
-Vite + React + TypeScript + CSS Modulesによるデザインキットです。P0の開発基盤、P1の両テーマ・共通部品・部品一覧に加え、P2（チャット）の第1回基本実装および第2回統合検証（URL履歴・フォーカス回復・非同期競合・狭幅）を完了しています。実機IME・200%拡大・支援環境等の実機受入確認と、ログ・作品表示（P3/P4）は残っています。
+Vite + React + TypeScript + CSS Modulesによるデザインキットです。P0の開発基盤、P1の両テーマ・共通部品・部品一覧、P2（チャット）の第1回・第2回統合検証に加え、P3（ログ検索・状態フィルター・小規模SVGグラフ）の実装と内蔵ブラウザー検証を完了しています。実機IME・200%拡大・支援環境等の実機受入確認と、作品表示（P4）は残っています。
 
 ## 起動方法
 
@@ -20,6 +20,7 @@ npm run dev
 npm run typecheck
 npm run lint
 npm run test:chat
+npm run test:logs
 npm run check:contrast
 npm run build
 npm run preview
@@ -34,7 +35,7 @@ buildは型検査を含みます。Vite **8.3.0**、React / React DOM **19.2.8**
 - テーマ変更では入力を保持し、リセットで入力・デモ結果を初期化します。
 - 配色と文字組み、四隅6pxのパネル、左上4px・右下12pxの半透明ボタン、四隅4pxのフォーム、16px / 24pxのパネル内余白を比較できます。パネル間隔は24pxです。
 - チャットの3チャンネルを切り替え、下書き・未読・送信状態をチャンネル別に扱えます。固定600msの送信、失敗、同じ操作の再試行、失敗後編集を操作できます。
-- チャットのdefault / empty / send-error / long-contentをURLと確認用設定から選べます。Enter / Shift+Enterは改行、Ctrl / Cmd+Enterは送信です。実機IMEの受入確認は残っています。
+- ログの検索（大小文字非区別・前後空白トリム）・状態フィルター（AND）と、3系列のSVG折れ線グラフ（色・線種・マーカー固定、チェックボックス切替、テキスト要約、同じ値の数表）をdefault / empty / long-contentで確認できます。
 
 初版は `06aaec1` にコミット済みです。その後、タイトル帯・太枠ボタン・半透明着色・背景・Lightの主操作色を調整しました。最新の追加指定では4 / 6 / 12pxのカットを維持し、フォーム四隅4pxを追加。変更不可は破線を外して中立色の面と実線へ整理し、狭幅を含むパネル間隔を24pxに揃えました。[フォームと間隔の変更記録](handoff/form-spacing-revision-2026-09-17.md)
 
@@ -74,7 +75,7 @@ buildは型検査を含みます。Vite **8.3.0**、React / React DOM **19.2.8**
 
 [実装と文書の照合](handoff/document-consistency-review-2026-09-17.md) で確認したT1–T3に対応しました。P1の固定データ配置、現在と将来のリセット動作、現行資料と履歴の区別を更新しています。[文書更新と検査の記録](handoff/document-update-2026-09-17.md)
 
-P2第1回で、[構造再点検](handoff/structure-review-2026-09-17.md) のS1（スキップリンクによる入力初期化）とS2（Lightの同値トークン2件）を修正し（[S1・S2修正記録](handoff/structure-fixes-2026-12-24.md)）、さらに共通UI/CSS規約の明文化・`typescript-eslint` `strictTypeChecked` の導入・`check-contrast.mjs` の整理（[構造整理の実施記録](handoff/refactoring-conventions-2026-12-24.md)）も統合しました。P2第2回では履歴遷移時のフォーカス回復を追加し、状態・モック17件とURLの6件（計23件）を`npm run test:chat`で検査したほか、URL履歴・不正URL回復・保存失敗・OSテーマ動的切替・`reduced-motion`・ボタン押下状態（`U02`）・4幅×両テーマ・同時送信・連打・リセット競合を内蔵ブラウザーで確認しています。最新の変更・検査・未確認は [P2第2回の記録](handoff/p2-round2-2026-12-24.md)（第1回は [P2第1回の記録](handoff/p2-core-2026-09-17.md)）を参照してください。実機IME・200%拡大・Windows `forced-colors`・スクリーンリーダー等の実機確認を完了扱いにしません。
+P2第1回で、[構造再点検](handoff/structure-review-2026-09-17.md) のS1（スキップリンクによる入力初期化）とS2（Lightの同値トークン2件）を修正し（[S1・S2修正記録](handoff/structure-fixes-2026-12-24.md)）、さらに共通UI/CSS規約の明文化・`typescript-eslint` `strictTypeChecked` の導入・`check-contrast.mjs` の整理（[構造整理の実施記録](handoff/refactoring-conventions-2026-12-24.md)）も統合しました。P2第2回では履歴遷移時のフォーカス回復を追加し、状態・モック17件とURLの6件（計23件）を`npm run test:chat`で検査したほか、URL履歴・不正URL回復・保存失敗・OSテーマ動的切替・`reduced-motion`・ボタン押下状態（`U02`）・4幅×両テーマ・同時送信・連打・リセット競合を内蔵ブラウザーで確認しています。さらにP3ではログ・グラフ（`#logs`）を実装し、`npm run test:logs`（8件）・`npm run test:chat`（24件）・色218組・`L01`–`L05`・4幅×両テーマ・`reduced-motion` を確認しました。最新の変更・検査・未確認は [P3の記録](handoff/p3-logs-2026-12-25.md)（P2は [P2第2回の記録](handoff/p2-round2-2026-12-24.md)）を参照してください。実機IME・200%拡大・Windows `forced-colors`・スクリーンリーダー等の実機確認を完了扱いにしません。
 
 第1回後の追加調整で、選択チャンネルの輪郭・区切り・未読バッジを追加し、色の検査を200組へ拡張しました。[チャンネル表示の変更と検査](handoff/channel-revision-2026-09-17.md)
 

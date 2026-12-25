@@ -1,0 +1,39 @@
+.layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.logHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.logTitle {
+  font-size: var(--text-title);
+  line-height: var(--line-small);
+  font-weight: 600;
+}
+
+.logMeta {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+}
+
+.logBody {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.srStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

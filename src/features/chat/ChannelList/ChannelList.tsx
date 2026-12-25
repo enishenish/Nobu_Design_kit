@@ -1,5 +1,6 @@
 import { Button } from '../../../ui/Button/Button'
 import { ControlFrame } from '../../../ui/ControlFrame/ControlFrame'
+import { channelSendStatusLabels } from '../chatContent'
 import { channelIds, isChannelId } from '../chatTypes'
 import type { ChannelId, ChatState } from '../chatTypes'
 import styles from './ChannelList.module.css'
@@ -17,45 +18,44 @@ function UnreadBadge({ count }: { count: number }) {
 }
 
 export function ChannelList({ channelId, channels, onChange }: Props) {
-  const totalUnread = channelIds.reduce((total, id) => total + (id === channelId ? 0 : channels[id].unread), 0)
-  const detail = (id: ChannelId) => {
+  const items = channelIds.map(id => {
+    const selected = id === channelId
     const channel = channels[id]
-    const unread = id === channelId ? 0 : channel.unread
-    return [unread > 0 ? `未読 ${String(unread)}` : '未読なし',
-      channel.send.status === 'pending' ? '送信中' : channel.send.status === 'failed' ? '送信失敗' : ''].filter(Boolean).join(' / ')
-  }
+    const unread = selected ? 0 : channel.unread
+    const statusLabel = channelSendStatusLabels[channel.send.status]
+    const detailText = [unread > 0 ? `未読 ${String(unread)}` : '未読なし', statusLabel]
+      .filter(Boolean)
+      .join(' / ')
+    return { id, selected, unread, statusLabel, detailText }
+  })
+  const totalUnread = items.reduce((total, item) => total + item.unread, 0)
+
   return (
     <aside className={styles.channels} aria-label="チャンネル">
       <div className={styles.wide}>
         <h2 className={styles.heading}>チャンネル</h2>
         <ul className={styles.list}>
-          {channelIds.map(id => {
-            const selected = id === channelId
-            const channel = channels[id]
-            return (
-              <li key={id}>
-                <Button
-                  variant={selected ? 'primary' : 'secondary'}
-                  appearance={selected ? 'outlined' : 'quiet'}
-                  aria-current={selected ? 'true' : undefined}
-                  onClick={() => onChange(id)}
-                  className={styles.channel}
-                >
-                  <span className={styles.channelContent}>
-                    <span className={styles.name}><span aria-hidden="true"># </span>{id}</span>
-                    <span className={styles.detail}>
-                      {!selected && channel.unread > 0
-                        ? <UnreadBadge count={channel.unread} />
-                        : <span>{selected ? '選択中 · 未読なし' : '未読なし'}</span>}
-                      {channel.send.status !== 'idle' && (
-                        <span>{channel.send.status === 'pending' ? '送信中' : '送信失敗'}</span>
-                      )}
-                    </span>
+          {items.map(({ id, selected, unread, statusLabel }) => (
+            <li key={id}>
+              <Button
+                variant={selected ? 'primary' : 'secondary'}
+                appearance={selected ? 'outlined' : 'quiet'}
+                aria-current={selected ? 'true' : undefined}
+                onClick={() => onChange(id)}
+                className={styles.channel}
+              >
+                <span className={styles.channelContent}>
+                  <span className={styles.name}><span aria-hidden="true"># </span>{id}</span>
+                  <span className={styles.detail}>
+                    {unread > 0
+                      ? <UnreadBadge count={unread} />
+                      : <span>{selected ? '選択中 · 未読なし' : '未読なし'}</span>}
+                    {statusLabel && <span>{statusLabel}</span>}
                   </span>
-                </Button>
-              </li>
-            )
-          })}
+                </span>
+              </Button>
+            </li>
+          ))}
         </ul>
         <p className={styles.note}>架空のチャンネルと会話です。</p>
       </div>
@@ -68,7 +68,7 @@ export function ChannelList({ channelId, channels, onChange }: Props) {
           <select id="chat-channel-select" value={channelId} onChange={event => {
             if (isChannelId(event.target.value)) onChange(event.target.value)
           }}>
-            {channelIds.map(id => <option key={id} value={id}># {id} — {detail(id)}</option>)}
+            {items.map(({ id, detailText }) => <option key={id} value={id}># {id} — {detailText}</option>)}
           </select>
         </ControlFrame>
       </div>

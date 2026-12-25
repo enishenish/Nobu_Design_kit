@@ -23,8 +23,36 @@ export default defineConfig([
     },
   },
   {
+    files: ['vite.config.ts'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
+  },
+  {
+    files: ['src/ui/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: ['**/app/**', '**/preview/**', '**/features/**'],
+      }],
+    },
+  },
+  {
+    files: ['src/features/chat/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: ['**/app/**', '**/preview/**', '**/features/logs/**', '**/features/portfolio/**'],
+      }],
+    },
+  },
+  {
+    files: ['src/features/logs/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: ['**/app/**', '**/preview/**', '**/features/chat/**', '**/features/portfolio/**'],
+      }],
+    },
   },
   {
     files: ['**/*.{js,mjs}'],

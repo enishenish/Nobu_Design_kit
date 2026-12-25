@@ -1,9 +1,46 @@
-.composer { display: grid; gap: var(--space-3); border-top: var(--border-width) solid var(--color-divider); padding-top: var(--space-6); }
-.actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-.note, .error { font-size: var(--text-small); }
-.note { color: var(--color-text-muted); max-width: 36rem; }
-.actions button { flex: none; min-width: 7rem; }
-.announcement { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 700px) {
-  .actions { align-items: stretch; flex-direction: column; gap: var(--space-3); }
+.composer {
+  display: grid;
+  gap: var(--space-3);
+  border-top: var(--border-width) solid var(--color-divider);
+  padding-top: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.note,
+.error {
+  font-size: var(--text-small);
+}
+
+.note {
+  color: var(--color-text-muted);
+  max-width: 36rem;
+}
+
+.submitButton {
+  flex: none;
+  min-width: 7rem;
+}
+
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
 }

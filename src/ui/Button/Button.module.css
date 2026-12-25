@@ -17,21 +17,31 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
-.button::before {
+
+.button::before,
+.button::after {
   content: '';
   position: absolute;
   pointer-events: none;
   z-index: -1;
+}
+
+.button::before {
   inset: 0;
   background: var(--button-border);
   --diagonal-inset: calc(var(--button-stroke) * (1 - var(--cut-inset-ratio)));
   --inner-start: calc(var(--cut-control-start) + var(--diagonal-inset));
   --inner-end: calc(var(--cut-control-end) + var(--diagonal-inset));
   /* The inner loop removes the fill, so every parent surface remains visible. */
-  clip-path: polygon(evenodd,
-    var(--cut-control-start) 0, 100% 0,
-    100% calc(100% - var(--cut-control-end)), calc(100% - var(--cut-control-end)) 100%,
-    0 100%, 0 var(--cut-control-start), var(--cut-control-start) 0,
+  clip-path: polygon(
+    evenodd,
+    var(--cut-control-start) 0,
+    100% 0,
+    100% calc(100% - var(--cut-control-end)),
+    calc(100% - var(--cut-control-end)) 100%,
+    0 100%,
+    0 var(--cut-control-start),
+    var(--cut-control-start) 0,
     var(--inner-start) var(--button-stroke),
     var(--button-stroke) var(--inner-start),
     var(--button-stroke) calc(100% - var(--button-stroke)),
@@ -41,30 +51,43 @@
     var(--inner-start) var(--button-stroke)
   );
 }
+
 .button::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
   inset: var(--button-stroke);
   background: var(--button-tint);
   opacity: var(--button-fill-opacity);
   transition: opacity var(--motion-short) ease;
   --inner-start: calc(var(--cut-control-start) - var(--button-stroke) * var(--cut-inset-ratio));
   --inner-end: calc(var(--cut-control-end) - var(--button-stroke) * var(--cut-inset-ratio));
-  clip-path: polygon(var(--inner-start) 0, 100% 0, 100% calc(100% - var(--inner-end)), calc(100% - var(--inner-end)) 100%, 0 100%, 0 var(--inner-start));
+  clip-path: polygon(
+    var(--inner-start) 0,
+    100% 0,
+    100% calc(100% - var(--inner-end)),
+    calc(100% - var(--inner-end)) 100%,
+    0 100%,
+    0 var(--inner-start)
+  );
 }
-.content { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); }
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
 .primary {
   --button-border: var(--color-primary-border);
   --button-text: var(--color-button-primary-text);
   --button-tint: var(--color-primary-surface);
 }
+
 .secondary {
   --button-border: var(--color-secondary-border);
   --button-text: var(--color-button-secondary-text);
   --button-tint: var(--color-secondary-surface);
 }
+
 .danger {
   --button-border: var(--color-danger);
   --button-text: var(--color-danger);
@@ -73,18 +96,22 @@
   --button-hover-opacity: var(--button-danger-tint-hover-opacity);
   --button-pressed-opacity: var(--button-danger-tint-pressed-opacity);
 }
+
 .button:is(:hover, :focus-visible):not(:disabled) {
   --button-stroke: var(--border-control-hover);
   --button-fill-opacity: var(--button-hover-opacity);
 }
+
 .button:active:not(:disabled) {
   --button-stroke: var(--border-control-pressed);
   --button-fill-opacity: var(--button-pressed-opacity);
 }
+
 .quiet:not(:hover, :focus-visible, :active, :disabled) {
   --button-border: transparent;
   --button-fill-opacity: 0;
 }
+
 .button:disabled {
   --button-border: var(--color-divider);
   --button-text: var(--color-text-muted);
@@ -92,9 +119,26 @@
   --button-fill-opacity: var(--button-tint-disabled-opacity);
   cursor: not-allowed;
 }
+
 @media (forced-colors: active) {
-  .button { outline: var(--button-stroke) solid ButtonText; outline-offset: calc(-1 * var(--button-stroke)); color: ButtonText; }
-  .button:focus-visible { outline: var(--focus-width) solid Highlight; outline-offset: var(--focus-offset); }
-  .button::before, .button::after { display: none; }
-  .button:disabled { color: GrayText; outline-color: GrayText; }
+  .button {
+    outline: var(--button-stroke) solid ButtonText;
+    outline-offset: calc(-1 * var(--button-stroke));
+    color: ButtonText;
+  }
+
+  .button:focus-visible {
+    outline: var(--focus-width) solid Highlight;
+    outline-offset: var(--focus-offset);
+  }
+
+  .button::before,
+  .button::after {
+    display: none;
+  }
+
+  .button:disabled {
+    color: GrayText;
+    outline-color: GrayText;
+  }
 }

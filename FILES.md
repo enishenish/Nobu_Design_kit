@@ -1,8 +1,8 @@
 # 同梱ファイル一覧
 
-Design v0.3 / handoff-01 / 2026-12-24
+Design v0.3 / handoff-01 / 2026-12-25
 
-現在は資料・ソース・設定・検証画像の全146ファイルです。.git、node_modules、dist、.work等の生成物を除きます。初回引き渡しは23ファイル、goal image追加後は24ファイル、実装準備時は26ファイル、P0/P1初版時は61ファイル、構造整理時は102ファイル、P2計画時は99ファイル、第1回実装時は126ファイル、チャンネル表示・区切り線整理後は137ファイルでした。P2は第2回の統合検証および構造整理マージまで完了し、実機受入のみ残ありです。
+P3（ログ・グラフ）の実装・検証ファイルおよびスクリーンショットを追加しました。.git、node_modules、dist、.work等の生成物を除きます。P2は第2回の統合検証および構造整理マージまで完了し、P3も内蔵ブラウザー検証まで完了（実機受入残あり）です。
 
 ## 資料と参考画像
 
@@ -130,5 +130,19 @@ Design v0.3 / handoff-01 / 2026-12-24
 | [Dark](handoff/screenshots/refactor-dark-desktop.png) / [Light](handoff/screenshots/refactor-light-desktop.png) / [Dark focus](handoff/screenshots/refactor-dark-focus.png) / [Dark 320](handoff/screenshots/refactor-dark-320.png) | 構造整理時の両テーマ・Tabフォーカス・狭幅の実画面確認 |
 | [P2第2回の実施記録](handoff/p2-round2-2026-12-24.md) | フォーカス回復、URL境界テスト追加、統合経路検証の結果と残件 |
 | [押下Dark](handoff/screenshots/p2-active-dark-2026-12-24.png) / [押下Light](handoff/screenshots/p2-active-light-2026-12-24.png) | 1440×900のPrimaryボタン押下継続状態（4px輪郭・22%着色） |
+
+## P3で追加したファイル
+
+| ファイル | 内容 |
+|---|---|
+| [logsTypes.ts](src/features/logs/logsTypes.ts) / [logsContent.ts](src/features/logs/logsContent.ts) / [logsFixtures.ts](src/features/logs/logsFixtures.ts) | P3の型・表示文言・固定サンプルデータ（default / empty / long-content） |
+| [logsState.ts](src/features/logs/logsState.ts) / [logsState.test.mjs](src/features/logs/logsState.test.mjs) | 検索・状態AND絞り込み・系列選択・Y軸スケール・要約ロジックと8テスト |
+| [SeriesChart.tsx](src/features/logs/SeriesChart/SeriesChart.tsx) / [SeriesChart.module.css](src/features/logs/SeriesChart/SeriesChart.module.css) | 3系列チェックボックス・SVG折れ線グラフ・要約・数表 |
+| [LogFilter.tsx](src/features/logs/LogFilter/LogFilter.tsx) / [LogFilter.module.css](src/features/logs/LogFilter/LogFilter.module.css) | ログ検索・状態フィルター・条件リセット・件数内訳バー |
+| [LogTable.tsx](src/features/logs/LogTable/LogTable.tsx) / [LogTable.module.css](src/features/logs/LogTable/LogTable.module.css) | ログ一覧表と空データ / 0件時の区別表示 |
+| [LogsScreen.tsx](src/features/logs/LogsScreen/LogsScreen.tsx) / [LogsScreen.module.css](src/features/logs/LogsScreen/LogsScreen.module.css) | グラフパネルとログパネルの画面構成 |
+| [P3の実施記録](handoff/p3-logs-2026-12-25.md) / [色の検査](handoff/contrast-p3-2026-12-25.md) | P3実装・検証記録と218組のコントラスト検査結果 |
+| [Dark default](handoff/screenshots/p3-logs-dark-default-2026-12-25.png) / [Light default](handoff/screenshots/p3-logs-light-default-2026-12-25.png) | 1440×900のDark通常・Light検索中 |
+| [Dark empty](handoff/screenshots/p3-logs-dark-empty-2026-12-25.png) / [Dark long 320px](handoff/screenshots/p3-logs-dark-long-320-2026-12-25.png) | empty表示と幅320px長文折返し確認 |
 
 SHA256SUMSは初回引き渡し時点の22ファイルを対象とする履歴で、今回更新しません。goal imageとその後のレポート・実装は対象外です。初回ZIPはdesign-kit-dev/から始まる相対パスで構成されていました。現在の作業フォルダーについてZIPの再作成・再検査はしていません。テキストの文字コードはUTF-8です。

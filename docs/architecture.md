@@ -1,6 +1,6 @@
 # アーキテクチャ案
 
-単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。P0/P1のapp / styles / ui / previewと、P2第1回のfeatures/chatを実装済みです。features/logs、features/portfolio、public/fontsは未作成です。
+単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。P0/P1のapp / styles / ui / preview、P2のfeatures/chat、P3のfeatures/logsを実装済みです。features/portfolio、public/fontsは未作成です。
 
 ## 技術と依存
 
@@ -38,7 +38,7 @@ UIライブラリ、Tailwind等のCSSフレームワーク、Sass、CSS-in-JS、
 
 ## 依存方向
 
-appはfeatureの公開画面とpreviewを組み立てます。previewはuiとfeatureの公開されたシナリオ入口を使います。featureはuiを利用します。uiはfeature、app、previewを参照しません。feature同士は互いの内部部品・状態を直接参照しません。
+appはfeatureの公開画面とpreviewを組み立てます。previewはuiとfeatureの公開されたシナリオ入口を使います。featureはuiを利用します。uiはfeature、app、previewを参照しません。feature同士は互いの内部部品・状態を直接参照しません。この依存方向は `eslint.config.js` の `no-restricted-imports` でも検査しています。
 
 プレビュー操作はfeatureの内部stateを直接書き換えず、scenarioやreset key等の小さな入口で制御します。外部公開用の汎用プラグイン機構は作りません。また、URL解析では要求された画面（`requestedScreen`）とフォールバック解決済みの描画画面（`activeScreen`）を分離し、再マウント用 `key` には `activeScreen` を使用します。
 
@@ -79,4 +79,4 @@ Appは[ChatScreen](../src/features/chat/ChatScreen/ChatScreen.tsx)へscenario / 
 
 初期の主確認環境はローカルの現行Chromium系、補助で使用可能なFirefoxまたはSafari。実際のOS・ブラウザー版を実施記録に残します。特定ブラウザーだけで「全環境検証済み」としません。
 
-チャットは700px以下でチャンネル一覧を上部の標準selectへ切り替えます。独自モーダルやフォーカストラップは使いません。チャット、部品一覧はページ全体の横スクロールを避けます。200%拡大や支援設定等の未確認は実施記録に残します。
+チャットは720px以下でチャンネル一覧を上部の標準selectへ切り替えます。独自モーダルやフォーカストラップは使いません。チャット、部品一覧はページ全体の横スクロールを避けます。200%拡大や支援設定等の未確認は実施記録に残します。

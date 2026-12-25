@@ -1,6 +1,6 @@
 # 実装計画と進捗
 
-更新日: 2026-12-24 / design v0.3 / handoff-01
+更新日: 2026-12-25 / design v0.3 / handoff-01
 
 ## 現在地
 
@@ -10,7 +10,7 @@ P0/P1を実装済みです。現行の外形はボタン左上4px・右下12px�
 
 [構造点検](../handoff/structure-review-2026-09-17.md) のS1（スキップリンクによる入力初期化）とS2（Lightの同値トークン2件）は修正済みです（[修正記録](../handoff/structure-fixes-2026-12-24.md) / [構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md)）。共通UI/CSS規約の明文化・`strictTypeChecked` 導入も統合し、P2第1回・第2回を通じ、3チャンネル、4シナリオ、下書き・未読、送信・失敗・再試行・編集・遅延結果の破棄、URL履歴全経路、履歴遷移時のフォーカス回復を実装・統合検証しました。P3/P4は未着手です。
 
-P2第2回では履歴後のフォーカス回復を追加し、`npm run test:chat` を23件へ拡張、型・`strictTypeChecked` lint・build・色200組・Orca内蔵ブラウザーでの統合経路（`C03` / `C09` / `C11` / `C14` / `X01`–`X05` / `X07` / `X08` `reduced-motion` / `U02` 押下状態）を確認しました。詳細は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) にあります。実機IME（`C05`）、200%拡大（`X06`）、Windows `forced-colors`（`X08`）、スクリーンリーダー（`X09`）等の実機受入のみ残っています。
+P2第2回では履歴後のフォーカス回復を追加し、`npm run test:chat` を23件へ拡張、型・`strictTypeChecked` lint・build・色200組・Orca内蔵ブラウザーでの統合経路を確認しました。さらにP3（ログ検索・状態フィルター・小規模SVGグラフ）を実装し、`test:logs` 8件・`test:chat` 24件・色218組・Orca内蔵ブラウザーでの `L01`–`L05` / `X01`–`X05` / `X07` / `X08` `reduced-motion` を確認済みです。詳細は [P3の記録](../handoff/p3-logs-2026-12-25.md)（P2は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）にあります。P4は未着手、実機IME（`C05`）、200%拡大（`X06`）、Windows `forced-colors`（`X08`）、スクリーンリーダー（`X09`）等の実機受入は残っています。
 
 ## 変更の履歴
 
@@ -50,7 +50,7 @@ P2第2回では履歴後のフォーカス回復を追加し、`npm run test:cha
 | P0 | 環境、Vite基盤、指示書取り込み、トークン、最小テーマ | B01–B06 | 実装・確認済み。lockを含め06aaec1でGit登録 |
 | P1 | Button/Panel/Field/Status、部品一覧、テーマと確認設定 | U01–U08、関係するX項目 | 実装済み（S1/S2解消、共通UI/CSS規約・strictTypeChecked・U02押下状態・X03動的切替・X08 reduced-motion確認済み）。X06/X08 forced-colors/X09等は実機確認待ち |
 | P2 | チャット、固定データ、送信/失敗/再試行、シナリオ | C01–C14、関係するX項目 | 実装・統合検証済み・実機受入のみ残あり（`C05` / `X06` / `X08` `forced-colors` / `X09` 等）。[第2回の記録](../handoff/p2-round2-2026-12-24.md) |
-| P3 | ログ検索・状態フィルター・SVGグラフ | L01–L05、関係するX項目 | 未着手 |
+| P3 | ログ検索・状態フィルター・SVGグラフ | L01–L05、関係するX項目 | 実装・検証済み・実機受入残あり（`X06` / `X08` `forced-colors` / `X09` 等）。[P3の記録](../handoff/p3-logs-2026-12-25.md) |
 | P4 | プロフィール・作品表示 | P01–P03、関係するX項目 | 未着手 |
 
 P0/P1の実装タスクとP2の計画・第1回実装を区切りました。今回も依存追加・commit / push・後続タスク作成は行っていません。次は第2回で、P1の未確認も引き継ぎます。

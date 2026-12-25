@@ -1,8 +1,8 @@
-import { createPreviewUrl, isTheme, readPreviewLocation } from './previewLocation'
-import type { PreviewChange, ThemePreference } from './previewLocation'
+import { createPreviewUrl, isPreviewScreen, isTheme, readPreviewLocation } from './previewLocation'
+import type { PreviewChange, PreviewScreen, ThemePreference } from './previewLocation'
 
-export { isTheme, readPreviewLocation }
-export type { ThemePreference }
+export { isPreviewScreen, isTheme, readPreviewLocation }
+export type { PreviewScreen, ThemePreference }
 export const themeStorageKey = 'design-kit.theme'
 const locationEvent = 'design-kit:location'
 
@@ -29,7 +29,7 @@ export function changePreviewUrl(change: PreviewChange) {
   if (change.type === 'channel' && current.channelId === change.value) return
   if (change.type === 'scenario' && current.scenario === change.value) return
   if (change.type === 'screen' && current.activeScreen === change.value) return
-  const href = createPreviewUrl(window.location.href, change)
+  const href = createPreviewUrl(window.location.href, change, current)
   if (href === window.location.href) return
   if (change.type === 'theme' || change.type === 'reset') window.history.replaceState(null, '', href)
   else window.history.pushState(null, '', href)

@@ -58,7 +58,7 @@ P2第1回でChatScreen / ChannelList / MessageList / MessageComposerを[src/feat
 
 チャットの見出し下線と列間（狭幅では上下）の区切りはPanelの枠までつなぎます。内容の余白は共有panel-paddingで保持します。
 
-LogFilter / LogTable / SeriesChartと作品カードはP3/P4の計画です。見た目が似ているだけでuiへ移しません。
+LogsScreen / LogFilter / LogTable / SeriesChartはP3で[src/features/logs](../src/features/logs/LogsScreen/LogsScreen.tsx)へ実装しました。作品カードはP4の計画です。見た目が似ているだけでuiへ移しません。
 
 ## 部品一覧で確認するもの
 

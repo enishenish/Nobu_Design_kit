@@ -25,6 +25,9 @@
   --color-focus: #76cfdf;
   --color-info: #76cfdf;
   --color-field-disabled-surface: #283a40;
+  --chart-series-1: #5ec9d6;
+  --chart-series-2: #e6b35c;
+  --chart-series-3: #b39ddb;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -81,6 +84,9 @@
   --color-focus: #116c7c;
   --color-info: #116c7c;
   --color-field-disabled-surface: #d5dee5;
+  --chart-series-1: #0e6b78;
+  --chart-series-2: #8f5314;
+  --chart-series-3: #5a43a8;
 }
 
 @media (prefers-reduced-motion: reduce) {

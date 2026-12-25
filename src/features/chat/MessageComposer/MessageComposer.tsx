@@ -16,6 +16,7 @@ export function MessageComposer({ channel, channelName, scenario, onChange, onSu
   const wasPending = useRef(false)
   const pending = channel.send.status === 'pending'
   const failed = channel.send.status === 'failed'
+  const hasDraft = channel.draft.trim().length > 0
 
   useEffect(() => {
     if (!pending) return
@@ -36,16 +37,20 @@ export function MessageComposer({ channel, channelName, scenario, onChange, onSu
   }, [pending])
 
   useLayoutEffect(() => {
-    if (wasPending.current && !pending && restoreFocus.current
-      && (document.activeElement === document.body || form.current?.contains(document.activeElement))) {
-      input.current?.focus({ preventScroll: true })
+    if (wasPending.current && !pending) {
+      if (
+        restoreFocus.current
+        && (document.activeElement === document.body || form.current?.contains(document.activeElement))
+      ) {
+        input.current?.focus({ preventScroll: true })
+      }
       restoreFocus.current = false
     }
     wasPending.current = pending
   }, [pending])
 
   function submit() {
-    if (pending || composing.current || !channel.draft.trim()) return
+    if (pending || composing.current || !hasDraft) return
     restoreFocus.current = form.current?.contains(document.activeElement) ?? false
     onSubmit()
   }
@@ -69,8 +74,16 @@ export function MessageComposer({ channel, channelName, scenario, onChange, onSu
       <p className={styles.announcement} role="status" aria-atomic="true">{pending ? `# ${channelName}へ送信中です。` : ''}</p>
       <div className={styles.actions}>
         <p className={styles.note}>{scenario === 'send-error' ? 'このシナリオでは新規送信が初回に失敗し、再試行で成功します。' : 'サンプルの会話です。入力内容は保存されません。'}</p>
-        <Button type="submit" variant="primary" busy={pending} busyLabel={sendLabels.pending}
-          disabled={!channel.draft.trim()}>{sendLabels[channel.send.status]} <span aria-hidden="true">↗</span></Button>
+        <Button
+          type="submit"
+          variant="primary"
+          busy={pending}
+          busyLabel={sendLabels.pending}
+          disabled={!hasDraft}
+          className={styles.submitButton}
+        >
+          {sendLabels[channel.send.status]} <span aria-hidden="true">↗</span>
+        </Button>
       </div>
     </form>
   )

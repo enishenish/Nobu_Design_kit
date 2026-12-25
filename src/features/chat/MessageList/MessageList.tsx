@@ -8,26 +8,46 @@ type Props = { messages: ChatMessage[]; channelName: string; position?: ScrollPo
 
 export function MessageList({ messages, channelName, position, onPosition }: Props) {
   const list = useRef<HTMLDivElement>(null)
-  const [initialPosition] = useState(position)
+  const [restoredTop] = useState<number | null>(() => (position && !position.atEnd ? position.top : null))
   const [atEnd, setAtEnd] = useState(position?.atEnd ?? true)
   const followEnd = useRef(position?.atEnd ?? true)
+  const latestPosition = useRef<ScrollPosition>(position ?? { top: 0, atEnd: true })
+  const onPositionRef = useRef(onPosition)
   const empty = messages.length === 0
 
-  useLayoutEffect(() => {
-    const element = list.current
-    if (element) element.scrollTop = initialPosition && !initialPosition.atEnd ? initialPosition.top : element.scrollHeight
-  }, [initialPosition])
+  useEffect(() => {
+    onPositionRef.current = onPosition
+  }, [onPosition])
+
+  useEffect(() => {
+    return () => {
+      onPositionRef.current(latestPosition.current)
+    }
+  }, [])
 
   useLayoutEffect(() => {
     const element = list.current
-    if (element && followEnd.current) element.scrollTop = element.scrollHeight
+    if (element && restoredTop !== null) {
+      element.scrollTop = restoredTop
+    }
+  }, [restoredTop])
+
+  useLayoutEffect(() => {
+    const element = list.current
+    if (element && followEnd.current) {
+      element.scrollTop = element.scrollHeight
+      latestPosition.current = { top: element.scrollTop, atEnd: true }
+    }
   }, [messages])
 
   useEffect(() => {
     const element = list.current
     if (!element) return
     const observer = new ResizeObserver(() => {
-      if (followEnd.current) element.scrollTop = element.scrollHeight
+      if (followEnd.current) {
+        element.scrollTop = element.scrollHeight
+        latestPosition.current = { top: element.scrollTop, atEnd: true }
+      }
     })
     observer.observe(element)
     if (element.firstElementChild) observer.observe(element.firstElementChild)
@@ -39,8 +59,8 @@ export function MessageList({ messages, channelName, position, onPosition }: Pro
     if (!element) return
     followEnd.current = true
     element.scrollTop = element.scrollHeight
+    latestPosition.current = { top: element.scrollTop, atEnd: true }
     setAtEnd(true)
-    onPosition({ top: element.scrollTop, atEnd: true })
     element.focus({ preventScroll: true })
   }
 
@@ -51,8 +71,8 @@ export function MessageList({ messages, channelName, position, onPosition }: Pro
           const element = event.currentTarget
           const next = element.scrollHeight - element.clientHeight - element.scrollTop < 24
           followEnd.current = next
-          setAtEnd(next)
-          onPosition({ top: element.scrollTop, atEnd: next })
+          latestPosition.current = { top: element.scrollTop, atEnd: next }
+          setAtEnd(current => (current === next ? current : next))
         }}>
         {empty ? (
           <div className={styles.empty}><p>まだメッセージはありません。</p><p>最初のひとことを書いてみましょう。</p></div>
