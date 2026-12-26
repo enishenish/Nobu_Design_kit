@@ -95,6 +95,9 @@ function buildStaticPairs() {
     add(foreground, ['field-disabled-surface'], 4.5, 'Disabled field badge / value')
   }
   add('control-border', ['field-disabled-surface'], 3, 'Disabled field solid boundary (project readability target)')
+  add('control-bracket-subtle', SURFACES, 3, 'Bracket switch active edge')
+  add('control-thumb-off', SURFACES, 3, 'Switch off-state indicator')
+  add('control-mark', SURFACES, 4.5, 'Bracket checkbox mark')
 
   return pairs
 }
@@ -230,6 +233,34 @@ function evaluateChartSeriesPairs(themes, chartThemes) {
   return results
 }
 
+function evaluateControlWashPairs(themes) {
+  const washSpecs = {
+    dark: { tintHex: '#ff9f4f', alpha: 0.10 },
+    light: { tintHex: '#d96c16', alpha: 0.11 },
+  }
+  const results = []
+  for (const [theme, colors] of Object.entries(themes)) {
+    const { tintHex, alpha } = washSpecs[theme]
+    const foregroundHex = requireColor(colors, 'control-mark')
+    for (const background of ['surface', 'surface-raised']) {
+      const composite = compositeRgb(tintHex, requireColor(colors, background), alpha)
+      const ratio = contrast(foregroundHex, composite)
+      results.push({
+        theme,
+        foreground: 'control-mark',
+        foregroundHex,
+        background: `${background} + wash × ${alpha}`,
+        backgroundHex: toHex(composite),
+        usage: 'Bracket checkbox mark on wash',
+        ratio,
+        threshold: 4.5,
+        pass: ratio >= 4.5,
+      })
+    }
+  }
+  return results
+}
+
 function formatContrastReport(results) {
   const rows = results.map(
     r => `| ${r.theme} | ${r.tokenPrefix ?? '--color-'}${r.foreground} ${r.foregroundHex} | --color-${r.background} ${r.backgroundHex} | ${r.usage} | ${r.ratio.toFixed(4)} | ${r.threshold}:1 | ${r.pass ? 'PASS' : 'FAIL'} |`,
@@ -271,6 +302,7 @@ const results = [
   ...evaluateButtonPairs(themes, opacities),
   ...evaluateChannelPairs(themes, opacities),
   ...evaluateChartSeriesPairs(themes, chartThemes),
+  ...evaluateControlWashPairs(themes),
 ]
 
 const failed = results.filter(result => !result.pass)

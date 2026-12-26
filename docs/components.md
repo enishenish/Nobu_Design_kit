@@ -52,6 +52,10 @@ P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソ�
 
 P2第1回でChatScreen / ChannelList / MessageList / MessageComposerを[src/features/chat](../src/features/chat/ChatScreen/ChatScreen.tsx)に実装しました。ChatScreenは状態と配置、ChannelListは選択・未読・送信状態、MessageListは本文とスクロール、MessageComposerは入力・送信・IME抑止・条件付きフォーカス復帰を担当します。本文を1件ずつPanelで囲みません。
 
+## 括弧と光のライン部品（Bracket / Checkbox / Radio / Switch / Slider / Progress）
+
+D40により `src/ui/` へ追加した操作・進捗部品群です。左右の括弧（`Bracket`）を共通装飾層とし、Checkbox（選択・`indeterminate`・`disabled`）、Radio（行全体と補助値の括弧囲み）、Switch（`role="switch"`・`locked` 鍵表示）、Slider（5%刻み目盛り・縦線つまみ）、Progress（先端ハイライト・完了時 `complete` 成功色）を提供します。すべて標準HTML要素と `ComponentProps` を基盤とし、`forced-colors`・`reduced-motion`（`--motion-control: 0ms`）に対応します。
+
 狭幅のチャンネル選択は標準selectです。MessageComposerはFieldのtextareaとref、Buttonのbusy、Statusの失敗表示を使います。送信中だけ入力をdisabledにし、通信失敗を入力不正としてaria-invalidにしません。失敗説明はaria-describedbyで接続し、動的な通知はchat側で管理します。読み上げの実機受入は残っています。
 
 追加調整で、チャンネル見出しの下線と本文との中立色の単線を設けました。選択中はButtonと同じオレンジの4/12pxカット枠。未読ありはSecondaryの基調色を参照する `› 未読 2 ‹` のバッジで件数を太くし、記号だけを読み上げから外します。狭幅はselectの上へ合計未読数を表示します。バッジは非操作要素で、独立ボタンとして扱いません。

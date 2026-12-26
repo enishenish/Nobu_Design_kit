@@ -168,6 +168,13 @@
 - 作品への主要操作（P02）は、ハッシュ `#portfolio` を壊さずに作品一覧セクションへスクロール＋フォーカス移動する主要リンクに加え、モーダルを使わないインライン詳細展開とタグ絞り込みを採用しました。外部リンク未設定時は架空 URL へ飛ばさず「リンク準備中（サンプル）」を通常テキスト表示し、`resolveWorkLink` で不正スキームを拒否します。
 - 既存の 218 組検証済みトークンのみを使用し、新規色トークンや外部依存は追加していません。`P01`–`P03`、`X01`–`X05`、`X07`、`X08` `reduced-motion` を Orca 内蔵ブラウザーで確認し、200%拡大・`forced-colors`・スクリーンリーダーは実機残件として保持しています（[P4の記録](../handoff/p4-portfolio-2026-12-25.md)）。
 
+## 2026-12-26：D40 「括弧と光のライン」共通 UI 部品の取り込みと Light テーマ生成
+
+- ユーザーの提供案（`temp/bracket-ui-source/bracket-ui/`）を基に、`src/ui/` へ `Bracket` / `Checkbox` / `Radio` / `Switch` / `Slider` / `Progress` の 6 部品を追加しました。
+- 従来の「常時発光禁止」ルールを見直し、**パネル外枠やボタン等の常時装飾発光は引き続き禁止しつつ、括弧UI（Checkbox / Radio / Switch / Slider / Progress）の選択中・現在値インジケーターに限って控えめな光彩（`--control-glow` / `--control-complete-glow`）と内光グラデーション（`--control-wash`）を許可**するルールへ更新しました。
+- `temp/` に含まれていなかった Light テーマ用の配色（`--color-control-bracket-subtle: #b56522`, `--color-control-mark: #96500b`, `--color-control-thumb-off: #4a5c6d` 等）を新規生成し、`scripts/check-contrast.mjs` で 22 組を追加した計 240 組すべてのコントラスト基準達成を確認しました（[240組の検証](../handoff/contrast-controls-2026-12-26.md)）。
+- 部品一覧に `07 Controls`（サウンド設定見本）を追加し、P3 `SeriesChart` のチェックボックスを新 `Checkbox` 部品へ統合しました（[実施記録](../handoff/controls-bracket-2026-12-26.md)）。
+
 ## 以後の記録形式
 
 日付、変更する判断ID、以前の内容、新しい内容、理由、影響するファイル/受入ID、実画面での確認結果を短く追記します。初期値の調整とデザイン方針の変更は区別します。

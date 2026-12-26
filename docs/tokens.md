@@ -69,7 +69,7 @@ Secondaryは操作の役割、Neutralは色の基調を表します。副操作�
 
 不透明なsRGBの候補90組を計算し、89組が用途別の基準を満たし、1組が未達でした。Darkのdanger文字 #FF7585 をpressed-neutral #354354へ載せると3.9069:1で、通常文字の4.5:1を満たしません。この組み合わせは採用せず、P1でdangerの押下面を調整しました。装飾区切りは今回の計算対象外です。
 
-初期値の [予備計算](../handoff/token-preflight-2026-09-17.md)、初版70組の [検証](../handoff/contrast-p1-2026-09-17.md)、透明な輪郭ボタン62組の [検証](../handoff/contrast-outline-2026-09-17.md)、半透明着色176組の [検証](../handoff/contrast-tint-2026-09-17.md)、Light改善182組の [検証](../handoff/contrast-light-clarity-2026-09-17.md) は履歴です。フォーム変更後の182組、Secondary整理後の188組、P2チャンネル調整時の200組も履歴として保持します。現在はP3のグラフ3系列（両テーマ×3系列×3背景=18組）を加えた [218組の検証](../handoff/contrast-p3-2026-12-25.md) を参照してください。`npm run check:contrast` でCSSから再検査し、保存する場合は `-- --report handoff/contrast-new.md` で新しい出力先を指定します。既存ファイルは上書きしません。無効フィールドの基準はプロジェクトの読みやすさの目標です。装飾の記号・区切り、forced colors環境、WCAG全項目を合格とする結果ではありません。
+初期値の [予備計算](../handoff/token-preflight-2026-09-17.md)、初版70組の [検証](../handoff/contrast-p1-2026-09-17.md)、透明な輪郭ボタン62組の [検証](../handoff/contrast-outline-2026-09-17.md)、半透明着色176組の [検証](../handoff/contrast-tint-2026-09-17.md)、Light改善182組の [検証](../handoff/contrast-light-clarity-2026-09-17.md) は履歴です。フォーム変更後の182組、Secondary整理後の188組、P2チャンネル調整時の200組も履歴として保持します。現在はP3のグラフ3系列（18組）とP4/共通制御部品の22組を加えた [240組の検証](../handoff/contrast-controls-2026-12-26.md) を参照してください。`npm run check:contrast` でCSSから再検査し、保存する場合は `-- --report handoff/contrast-new.md` で新しい出力先を指定します。既存ファイルは上書きしません。無効フィールドの基準はプロジェクトの読みやすさの目標です。装飾の記号・区切り、forced colors環境、WCAG全項目を合格とする結果ではありません。
 
 ## 色以外の初期値
 

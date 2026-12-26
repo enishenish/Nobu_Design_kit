@@ -159,4 +159,19 @@ P3（ログ・グラフ）およびP4（自己紹介・作品表示）の実装�
 | [Dark default](handoff/screenshots/p4-portfolio-dark-default-2026-12-25.png) / [Light default](handoff/screenshots/p4-portfolio-light-default-2026-12-25.png) | 1440×900のDark通常・Light絞り込み＆詳細展開 |
 | [Dark empty](handoff/screenshots/p4-portfolio-dark-empty-2026-12-25.png) / [Dark long 320px](handoff/screenshots/p4-portfolio-dark-long-320-2026-12-25.png) | empty表示と幅320px長文折返し確認 |
 
+## 括弧と光のライン（共通UI拡張）で追加したファイル
+
+| ファイル | 内容 |
+|---|---|
+| [Bracket.tsx](src/ui/Bracket/Bracket.tsx) / [Bracket.module.css](src/ui/Bracket/Bracket.module.css) | 左右括弧の共通装飾部品 |
+| [Checkbox.tsx](src/ui/Checkbox/Checkbox.tsx) / [Checkbox.module.css](src/ui/Checkbox/Checkbox.module.css) | チェックボックス（`indeterminate`・`disabled` 対応） |
+| [Radio.tsx](src/ui/Radio/Radio.tsx) / [Radio.module.css](src/ui/Radio/Radio.module.css) | ラジオボタン（行＋補助値の括弧囲み） |
+| [Switch.tsx](src/ui/Switch/Switch.tsx) / [Switch.module.css](src/ui/Switch/Switch.module.css) | トグルスイッチ（`role="switch"`・`locked` 対応） |
+| [Slider.tsx](src/ui/Slider/Slider.tsx) / [Slider.module.css](src/ui/Slider/Slider.module.css) | スライダー（5%刻み目盛り・縦線つまみ） |
+| [Progress.tsx](src/ui/Progress/Progress.tsx) / [Progress.module.css](src/ui/Progress/Progress.module.css) | 進捗バー（先端ハイライト・完了状態対応） |
+| [ControlLab.tsx](src/preview/ControlLab/ControlLab.tsx) / [ControlLab.module.css](src/preview/ControlLab/ControlLab.module.css) | 部品一覧 `07 Controls` サウンド設定見本 |
+| [実装記録](handoff/controls-bracket-2026-12-26.md) / [色の検査](handoff/contrast-controls-2026-12-26.md) | 実装・検証記録と240組のコントラスト検査結果 |
+| [Dark](handoff/screenshots/controls-dark-2026-12-26.png) / [Light](handoff/screenshots/controls-light-2026-12-26.png) | 1440×900のDark・Light `07 Controls` |
+| [Dark 320px](handoff/screenshots/controls-dark-320-2026-12-26.png) / [Logs Checkbox](handoff/screenshots/controls-logs-checkbox-2026-12-26.png) | 幅320px確認とP3 `SeriesChart` 適用確認 |
+
 SHA256SUMSは初回引き渡し時点の22ファイルを対象とする履歴で、今回更新しません。goal imageとその後のレポート・実装は対象外です。初回ZIPはdesign-kit-dev/から始まる相対パスで構成されていました。現在の作業フォルダーについてZIPの再作成・再検査はしていません。テキストの文字コードはUTF-8です。

@@ -51,29 +51,22 @@
   gap: var(--space-4) var(--space-6);
 }
 
-.checkboxLabel {
+.seriesCheckbox {
+  align-items: flex-start;
+  padding: var(--space-1) 0;
+}
+
+.checkboxLabelContent {
   display: inline-flex;
   align-items: flex-start;
   gap: var(--space-2);
-  min-height: var(--control-height);
-  padding: var(--space-2) 0;
-  cursor: pointer;
   min-width: 0;
   max-width: 100%;
 }
 
-.checkboxInput {
-  width: 1.125rem;
-  height: 1.125rem;
-  margin: 0.25rem 0 0;
-  flex: none;
-  accent-color: var(--color-primary);
-  cursor: pointer;
-}
-
 .legendSwatch {
   flex: none;
-  margin-top: 0.3rem;
+  margin-top: 0.2rem;
 }
 
 .checkboxText {

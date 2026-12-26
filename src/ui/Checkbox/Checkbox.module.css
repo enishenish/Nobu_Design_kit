@@ -1,0 +1,125 @@
+.row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  max-width: 100%;
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  color: var(--color-text);
+  user-select: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.row[data-disabled='true'] {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 23px;
+  height: 18px;
+  --bracket-leg: 5px;
+  --bracket-edge: var(--color-control-border);
+  transition: transform var(--motion-control) cubic-bezier(0.22, 0.75, 0.27, 1);
+}
+
+.mark {
+  width: 6px;
+  height: 11px;
+  border-style: solid;
+  border-color: var(--color-control-mark);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg) scale(0.4);
+  filter: drop-shadow(0 0 3px var(--control-glow));
+  opacity: 0;
+  transition:
+    opacity var(--motion-short) ease,
+    transform var(--motion-control) cubic-bezier(0.22, 0.75, 0.27, 1);
+}
+
+.input:is(:checked, :indeterminate):not(:disabled) + .box {
+  --bracket-edge: var(--color-primary-border);
+  --bracket-shine: var(--control-glow);
+  background: linear-gradient(90deg, var(--control-wash), transparent 50%, var(--control-wash));
+}
+
+.input:checked + .box .mark {
+  opacity: 1;
+  transform: translateY(-1px) rotate(45deg) scale(1);
+}
+
+.input:indeterminate + .box .mark {
+  opacity: 1;
+  transform: none;
+  width: 9px;
+  height: 2px;
+  border: 0;
+  background: var(--color-control-mark);
+}
+
+.input:enabled:active + .box {
+  transform: scale(0.93);
+}
+
+.input:enabled:not(:checked):not(:indeterminate):hover + .box {
+  --bracket-edge: var(--color-text);
+}
+
+.input:disabled + .box {
+  --bracket-edge: var(--color-control-border);
+  --bracket-shine: transparent;
+  background: var(--color-field-disabled-surface);
+}
+
+.input:disabled + .box .mark {
+  border-color: var(--color-text-muted);
+  filter: none;
+}
+
+.input:disabled:indeterminate + .box .mark {
+  background: var(--color-text-muted);
+}
+
+.input:focus-visible + .box {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .input:checked + .box .mark {
+    border-color: Highlight;
+    filter: none;
+  }
+
+  .input:indeterminate + .box .mark {
+    background: Highlight;
+    filter: none;
+  }
+
+  .input:disabled + .box {
+    color: GrayText;
+    background: Canvas;
+  }
+}

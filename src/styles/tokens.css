@@ -25,6 +25,19 @@
   --color-focus: #76cfdf;
   --color-info: #76cfdf;
   --color-field-disabled-surface: #283a40;
+  --color-control-bracket-subtle: #c28c62;
+  --color-control-mark: #ffe2bb;
+  --color-control-thumb-off: #d3e1ea;
+  --color-control-rail: #4b6270;
+  --color-control-tick: #536e79;
+  --color-control-tick-major: #91a9b4;
+  --color-control-beam-edge: var(--color-primary-border);
+  --color-control-beam-core: #ffe2bb;
+  --color-control-progress-tip: #ffe2bb;
+  --control-glow: rgba(255, 148, 63, 0.42);
+  --control-complete-glow: rgba(143, 223, 172, 0.33);
+  --control-wash: rgba(255, 159, 79, 0.10);
+  --control-beam: linear-gradient(90deg, var(--color-control-beam-edge) 25%, var(--color-control-beam-core) 25% 75%, var(--color-control-beam-edge) 75%);
   --chart-series-1: #5ec9d6;
   --chart-series-2: #e6b35c;
   --chart-series-3: #b39ddb;
@@ -64,6 +77,7 @@
   --line-body: 1.65;
   --line-small: 1.5;
   --motion-short: 120ms;
+  --motion-control: 145ms;
 }
 
 :root[data-theme='light'] {
@@ -84,11 +98,25 @@
   --color-focus: #116c7c;
   --color-info: #116c7c;
   --color-field-disabled-surface: #d5dee5;
+  --color-control-bracket-subtle: #b56522;
+  --color-control-mark: #96500b;
+  --color-control-thumb-off: #4a5c6d;
+  --color-control-rail: #9fb0be;
+  --color-control-tick: #a8b7c4;
+  --color-control-tick-major: #5c6f80;
+  --color-control-beam-core: #ff9b4f;
+  --color-control-progress-tip: #ffaa66;
+  --control-glow: rgba(217, 108, 22, 0.36);
+  --control-complete-glow: rgba(50, 102, 78, 0.28);
+  --control-wash: rgba(217, 108, 22, 0.11);
   --chart-series-1: #0e6b78;
   --chart-series-2: #8f5314;
   --chart-series-3: #5a43a8;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-short: 0ms; }
+  :root {
+    --motion-short: 0ms;
+    --motion-control: 0ms;
+  }
 }

@@ -1,0 +1,147 @@
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  color: var(--color-text);
+  user-select: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.switch[data-disabled='true'] {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lockIcon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.state {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+}
+
+.stateOff {
+  color: var(--color-text-muted);
+}
+
+.stateOn {
+  display: none;
+  color: var(--color-primary);
+}
+
+.input:checked ~ .state .stateOn {
+  display: inline;
+}
+
+.input:checked ~ .state .stateOff {
+  display: none;
+}
+
+.wire {
+  --wire-size: 52px;
+  --rail-color: var(--color-control-rail);
+  --bracket-leg: 4px;
+  --bracket-edge: var(--color-control-border);
+  flex: none;
+  width: var(--wire-size);
+  height: 12px;
+  background: linear-gradient(var(--rail-color), var(--rail-color)) no-repeat center / calc(100% - 10px) 2px;
+}
+
+.thumb {
+  position: absolute;
+  top: -3px;
+  left: 6px;
+  width: 4px;
+  height: 18px;
+  background: var(--color-control-thumb-off);
+  box-shadow: 0 0 0 2px var(--color-surface);
+  transition:
+    transform var(--motion-control) cubic-bezier(0.22, 0.75, 0.27, 1),
+    box-shadow var(--motion-control) cubic-bezier(0.22, 0.75, 0.27, 1);
+}
+
+.input:checked:not(:disabled) ~ .wire {
+  --rail-color: var(--color-primary-border);
+  --bracket-edge: var(--color-control-bracket-subtle);
+}
+
+.input:checked:not(:disabled) ~ .wire .thumb {
+  transform: translateX(calc(var(--wire-size) - 16px));
+  background: var(--control-beam);
+  box-shadow: 0 0 7px 1px var(--control-glow);
+}
+
+.input:enabled:hover ~ .wire {
+  --bracket-edge: var(--color-text);
+}
+
+.input:disabled ~ .wire {
+  --bracket-edge: var(--color-control-border);
+  --rail-color: var(--color-control-rail);
+}
+
+.input:disabled ~ .wire .thumb {
+  background: var(--color-text-muted);
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
+.input:disabled:checked ~ .wire .thumb {
+  transform: translateX(calc(var(--wire-size) - 16px));
+}
+
+.input:disabled ~ .state .stateOn {
+  color: var(--color-text-muted);
+}
+
+.input:focus-visible ~ .wire {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+@media (forced-colors: active) {
+  .wire {
+    background: linear-gradient(currentColor, currentColor) no-repeat center / calc(100% - 10px) 2px;
+  }
+
+  .thumb {
+    background: ButtonText;
+    box-shadow: none;
+  }
+
+  .input:checked ~ .wire .thumb {
+    background: Highlight;
+    box-shadow: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { Checkbox } from '../../../ui/Checkbox/Checkbox'
 import { Panel } from '../../../ui/Panel/Panel'
 import { chartIndependenceNote, seriesDefinitions } from '../logsContent'
 import { computeYAxisScale, layoutEndLabels, summarizeSeries } from '../logsState'
@@ -93,36 +94,38 @@ export function SeriesChart({
               const checked = selectedSeries.includes(id)
               const color = `var(${def.tokenVar})`
               return (
-                <label key={id} className={styles.checkboxLabel}>
-                  <input
-                    type="checkbox"
-                    className={styles.checkboxInput}
-                    checked={checked}
-                    onChange={() => onToggleSeries(id)}
-                  />
-                  <svg
-                    className={styles.legendSwatch}
-                    width="32"
-                    height="14"
-                    viewBox="0 0 32 14"
-                    aria-hidden="true"
-                  >
-                    <line
-                      x1="2"
-                      y1="7"
-                      x2="30"
-                      y2="7"
-                      stroke={color}
-                      strokeWidth="2"
-                      strokeDasharray={def.dashArray || undefined}
-                    />
-                    {renderMarker(def.marker, 16, 7, color, 3.5)}
-                  </svg>
-                  <span className={styles.checkboxText}>
-                    <span className={styles.seriesName}>{item.label}</span>
-                    <span className={styles.seriesPattern}>（{def.lineStyleLabel}・{def.markerLabel}）</span>
-                  </span>
-                </label>
+                <Checkbox
+                  key={id}
+                  className={styles.seriesCheckbox}
+                  checked={checked}
+                  onChange={() => onToggleSeries(id)}
+                  label={
+                    <span className={styles.checkboxLabelContent}>
+                      <svg
+                        className={styles.legendSwatch}
+                        width="32"
+                        height="14"
+                        viewBox="0 0 32 14"
+                        aria-hidden="true"
+                      >
+                        <line
+                          x1="2"
+                          y1="7"
+                          x2="30"
+                          y2="7"
+                          stroke={color}
+                          strokeWidth="2"
+                          strokeDasharray={def.dashArray || undefined}
+                        />
+                        {renderMarker(def.marker, 16, 7, color, 3.5)}
+                      </svg>
+                      <span className={styles.checkboxText}>
+                        <span className={styles.seriesName}>{item.label}</span>
+                        <span className={styles.seriesPattern}>（{def.lineStyleLabel}・{def.markerLabel}）</span>
+                      </span>
+                    </span>
+                  }
+                />
               )
             })}
           </div>

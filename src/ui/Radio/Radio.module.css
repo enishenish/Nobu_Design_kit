@@ -1,0 +1,116 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  color: var(--color-text);
+  user-select: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.row[data-disabled='true'] {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 26px;
+  padding: 0 var(--space-4);
+  --bracket-edge: var(--color-control-border);
+  --bracket-height: 10px;
+  --bracket-leg: 0px;
+}
+
+.radio::before,
+.radio::after {
+  border-block-width: 0;
+}
+
+.input:enabled:hover:not(:checked) + .radio {
+  --bracket-edge: var(--color-text);
+  --bracket-height: 16px;
+}
+
+.input:checked:not(:disabled) + .radio {
+  --bracket-height: 26px;
+  --bracket-leg: 6px;
+  --bracket-side: 2px;
+  --bracket-edge: var(--color-primary-border);
+  --bracket-shine: var(--control-glow);
+  background: linear-gradient(90deg, var(--control-wash), transparent 50%, var(--control-wash));
+  color: var(--color-text);
+}
+
+.input:checked:not(:disabled) + .radio::before,
+.input:checked:not(:disabled) + .radio::after {
+  border-block-width: 1px;
+}
+
+.input:checked:not(:disabled) + .radio .label {
+  font-weight: 600;
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: 1;
+  flex: none;
+}
+
+.input:checked:not(:disabled) + .radio .detail {
+  color: var(--color-primary);
+}
+
+.input:disabled + .radio {
+  --bracket-edge: var(--color-control-border);
+  --bracket-shine: transparent;
+}
+
+.input:disabled:checked + .radio {
+  --bracket-height: 26px;
+  --bracket-leg: 6px;
+  --bracket-side: 2px;
+  background: var(--color-field-disabled-surface);
+}
+
+.input:disabled:checked + .radio::before,
+.input:disabled:checked + .radio::after {
+  border-block-width: 1px;
+}
+
+.input:focus-visible + .radio {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+@media (forced-colors: active) {
+  .input:checked + .radio {
+    outline: var(--border-control) solid Highlight;
+    outline-offset: -2px;
+  }
+}

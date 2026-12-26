@@ -1,0 +1,45 @@
+.bracket {
+  position: relative;
+  --bracket-edge: var(--color-neutral-accent);
+  --bracket-side: 1px;
+  --bracket-leg: 5px;
+  --bracket-height: 100%;
+  --bracket-shine: transparent;
+}
+
+.bracket::before,
+.bracket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: var(--bracket-leg);
+  height: var(--bracket-height);
+  pointer-events: none;
+  border-style: solid;
+  border-color: var(--bracket-edge);
+  border-width: 1px 0 1px var(--bracket-side);
+  filter: drop-shadow(0 0 3px var(--bracket-shine));
+  transform: translateY(-50%);
+  transition:
+    height var(--motion-control) cubic-bezier(0.22, 0.75, 0.27, 1),
+    width var(--motion-control) cubic-bezier(0.22, 0.75, 0.27, 1),
+    border-color var(--motion-control) cubic-bezier(0.22, 0.75, 0.27, 1),
+    filter var(--motion-control) cubic-bezier(0.22, 0.75, 0.27, 1);
+}
+
+.bracket::before {
+  left: 0;
+}
+
+.bracket::after {
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+@media (forced-colors: active) {
+  .bracket::before,
+  .bracket::after {
+    filter: none;
+    border-color: currentColor;
+  }
+}

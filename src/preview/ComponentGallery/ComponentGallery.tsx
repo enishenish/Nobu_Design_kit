@@ -3,6 +3,7 @@ import { Button } from '../../ui/Button/Button'
 import { Field } from '../../ui/Field/Field'
 import { Panel } from '../../ui/Panel/Panel'
 import { Status } from '../../ui/Status/Status'
+import { ControlLab } from '../ControlLab/ControlLab'
 import { buttonColors, initialFields, palette, resultViews, statusSamples } from './galleryContent'
 import { useGalleryDemo } from './useGalleryDemo'
 import styles from './ComponentGallery.module.css'
@@ -199,6 +200,8 @@ export function ComponentGallery() {
           </ul>
         </Panel>
       </div>
+
+      <ControlLab />
     </div>
   )
 }
