@@ -42,7 +42,7 @@
 | U05 / U06 | `/?theme=light&scenario=default#chat` | PASS | `ワークスペースID` が `disabled: true`・`aria-describedby` 接続済み。`変更を保存` で `保存中…` / `aria-busy="true"` / `disabled: true` 後に `サンプルを保存しました。` を確認 |
 | X02 / X03 / X04 | `#chat` で表示名へ `入力保持チェック` 入力 → スキップリンク Enter → テーマ `light` 切替 → `データをリセット` | PASS | S1解消確認（`activeElement.id === "components"`, `hash === "#chat"`, 入力保持）。テーマ切替後も入力保持。リセットで `?theme=light&scenario=default#components` へ正規化し `Mizuki / ミズキ` へ初期化 |
 | X05 | `/?theme=dark#components` / 768×1024・390×844・320×640 | PASS | すべて `scrollWidth <= innerWidth`（横スクロールなし）、パネル間隔 `24px`、768px 2列・390px 1列・320px パレット2列を確認 |
-| X06 / X08 / X09 | 200%拡大 / forced colors / reduced motion / スクリーンリーダー | 未確認 | CLI 自動操作では OS 機能・ブラウザー実UI倍率・音声読上げを検証できないため未確認。手動確認手順は [structure-review-2026-09-17.md](structure-review-2026-09-17.md) に準拠 |
+| X06 / X08 / X09 | 200%拡大 / forced colors / reduced motion / スクリーンリーダー | 未確認 | CLI 自動操作では OS 機能・ブラウザー実UI倍率・音声読上げを検証できないため未確認。手動確認手順は [structure-review-2026-09-17.md](archive/structure-review-2026-09-17.md) に準拠 |
 
 ## 実画面
 

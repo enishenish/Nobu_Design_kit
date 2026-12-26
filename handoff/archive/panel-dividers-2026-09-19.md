@@ -9,8 +9,8 @@
 
 ## 変更内容
 
-- [ChatScreenの配置](../src/features/chat/ChatScreen/ChatScreen.module.css)をPanelの内側全面へ広げ、本文の余白は列側に保持。縦区切りを外枠まで延ばした。
-- [ChannelList](../src/features/chat/ChannelList/ChannelList.module.css)と本文見出しの下線を左右の枠・区切りまで延ばした。狭幅の上下区切りも同じ扱い。
+- [ChatScreenの配置](../../src/features/chat/ChatScreen/ChatScreen.module.css)をPanelの内側全面へ広げ、本文の余白は列側に保持。縦区切りを外枠まで延ばした。
+- [ChannelList](../../src/features/chat/ChannelList/ChannelList.module.css)と本文見出しの下線を左右の枠・区切りまで延ばした。狭幅の上下区切りも同じ扱い。
 - 既存の共有トークン`--panel-padding`を参照。Panel共通実装、色、未読・送信の状態処理は変更なし。
 
 ## コマンド
@@ -40,9 +40,9 @@
 
 | 画像 | テーマ・シナリオ | viewport・倍率 | ブラウザー・書体 |
 |---|---|---|---|
-| [Dark](screenshots/panel-dividers-dark-2026-09-19.png) | Dark / 標準 | 1280×720、倍率未操作 | 上記環境 |
-| [Light](screenshots/panel-dividers-light-2026-09-19.png) | Light / 標準、focus | 1280×720、倍率未操作 | 上記環境 |
-| [狭幅](screenshots/panel-dividers-mobile-2026-09-19.png) | Light / 標準、会話focus | 320×900、倍率未操作 | 上記環境 |
+| [Dark](../screenshots/panel-dividers-dark-2026-09-19.png) | Dark / 標準 | 1280×720、倍率未操作 | 上記環境 |
+| [Light](../screenshots/panel-dividers-light-2026-09-19.png) | Light / 標準、focus | 1280×720、倍率未操作 | 上記環境 |
+| [狭幅](../screenshots/panel-dividers-mobile-2026-09-19.png) | Light / 標準、会話focus | 320×900、倍率未操作 | 上記環境 |
 
 ## 判断と残件
 

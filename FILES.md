@@ -1,10 +1,10 @@
 # 同梱ファイル一覧
 
-Design v0.3 / handoff-01 / 2026-12-25
+Design v0.3 / handoff-01 / 2026-12-26
 
-P3（ログ・グラフ）およびP4（自己紹介・作品表示）の実装・検証ファイルおよびスクリーンショットを追加しました。.git、node_modules、dist、.work等の生成物を除きます。P1–P4すべて内蔵ブラウザー検証まで完了（実機受入残あり）です。
+P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実装・検証ファイルを反映し、現行仕様（`docs/`）・現行マイルストーン記録（`handoff/`）・過去の履歴アーカイブ（`handoff/archive/`）を整理しました。`.git`、`node_modules`、`dist`、`.work` 等の生成物を除きます。P1–P4および括弧UI拡張はすべて内蔵ブラウザー検証まで完了（実機受入残あり）です。
 
-## 資料と参考画像
+## 現行の仕様・案内資料と参考画像
 
 | ファイル | 内容 |
 |---|---|
@@ -13,25 +13,18 @@ P3（ログ・グラフ）およびP4（自己紹介・作品表示）の実装�
 | [README.md](README.md) | 入口・読む順序・現在地 |
 | [SHA256SUMS](SHA256SUMS) | 引き渡し時点の各ファイルのハッシュ |
 | [docs/acceptance.md](docs/acceptance.md) | 45項目の受入条件 |
-| [docs/architecture.md](docs/architecture.md) | 配置・依存・責務 |
+| [docs/architecture.md](docs/architecture.md) | 配置・依存・責務・共通UI/CSS規約 |
 | [docs/components.md](docs/components.md) | 共通部品の最小契約 |
-| [docs/decisions.md](docs/decisions.md) | 判断とその理由 |
+| [docs/decisions.md](docs/decisions.md) | 判断とその理由（D01–D41） |
 | [docs/design.md](docs/design.md) | v0.3のデザイン規則 |
 | [docs/fixtures.md](docs/fixtures.md) | 固定データとシナリオ |
-| [docs/interactions.md](docs/interactions.md) | チャットと各用途の動作 |
+| [docs/interactions.md](docs/interactions.md) | チャット・各用途・括弧UI部品の動作 |
 | [docs/local-setup.md](docs/local-setup.md) | ローカル開始・安全な初期化・コマンド |
 | [docs/plan.md](docs/plan.md) | 実装順序・進捗・保留事項 |
-| [docs/p2-plan.md](docs/p2-plan.md) | P2チャットの実装前計画、2回の実装・検証範囲、状態/URL境界、受入方法 |
 | [docs/preview.md](docs/preview.md) | 確認用画面・URL・テーマ・リセット |
-| [docs/source-status.md](docs/source-status.md) | 原本の有無・継承と提案の区別 |
-| [docs/sources.md](docs/sources.md) | 公式資料と参照した要点 |
-| [docs/tokens.md](docs/tokens.md) | トークンの意味とP1採用値 |
+| [docs/source-status.md](docs/source-status.md) | 原本の有無・継承と提案の区別・公式資料一覧 |
+| [docs/tokens.md](docs/tokens.md) | トークンの意味と採用値 |
 | [docs/visual-reference.md](docs/visual-reference.md) | 参考画像の用途・観察した差分 |
-| [handoff/implementation-report-template.md](handoff/implementation-report-template.md) | 実装後の検査・変更報告の空様式 |
-| [handoff/local-codex-first-task.md](handoff/local-codex-first-task.md) | 実施済みのP0/P1初回依頼文の履歴 |
-| [handoff/package-check.md](handoff/package-check.md) | 今回の引き渡し検査記録 |
-| [handoff/preparation-report-2026-09-17.md](handoff/preparation-report-2026-09-17.md) | 資料・画像・環境・Skillの実装前点検 |
-| [handoff/token-preflight-2026-09-17.md](handoff/token-preflight-2026-09-17.md) | 初期色90組の予備計算・基準未達 |
 | [references/image-generation-prompt.txt](references/image-generation-prompt.txt) | 新規生成画像のプロンプト全文 |
 | [references/images/goal-concept.png](references/images/goal-concept.png) | 最終イメージ画像 |
 | [references/images/chat-themes-v0.3-concept.png](references/images/chat-themes-v0.3-concept.png) | 新規生成したライト/ダークの参考画像 |
@@ -58,45 +51,26 @@ P3（ログ・グラフ）およびP4（自己紹介・作品表示）の実装�
 | [Field.tsx](src/ui/Field/Field.tsx) / [Field.module.css](src/ui/Field/Field.module.css) | 標準入力と説明・エラー関連付け |
 | [ControlFrame.tsx](src/ui/ControlFrame/ControlFrame.tsx) / [ControlFrame.module.css](src/ui/ControlFrame/ControlFrame.module.css) | ネイティブフォームの四隅カット・状態面・実線枠 |
 | [Status.tsx](src/ui/Status/Status.tsx) / [Status.module.css](src/ui/Status/Status.module.css) | 記号・文言を持つ状態表示 |
-| [check-contrast.mjs](scripts/check-contrast.mjs) | CSSトークンから現在の200組を検査 |
-| [初版の実施記録](handoff/implementation-report-2026-09-17.md) / [色の検査結果](handoff/contrast-p1-2026-09-17.md) | 変更、コマンド、受入結果、未確認と次の範囲 |
+| [check-contrast.mjs](scripts/check-contrast.mjs) | CSSトークンから現在の240組を検査 |
 | [Dark desktop](handoff/screenshots/p1-dark-desktop.png) / [Light desktop](handoff/screenshots/p1-light-desktop.png) | 1440×900 CSS pxの初版 |
 | [Dark components](handoff/screenshots/p1-dark-components.png) / [Dark 768](handoff/screenshots/p1-dark-768-buttons.png) | ボタン・入力・パネルとフォーカス |
 | [Dark 320](handoff/screenshots/p1-dark-320-top.png) / [Light 320](handoff/screenshots/p1-light-320-buttons.png) | 幅320 CSS pxの初版 |
-| [輪郭調整の実施記録](handoff/outline-revision-2026-09-17.md) / [色の再検査](handoff/contrast-outline-2026-09-17.md) | ユーザーの追加指定と62組の結果 |
 | [調整後Dark](handoff/screenshots/outline-dark-desktop.png) / [調整後Light](handoff/screenshots/outline-light-desktop.png) | 透明な太枠ボタンと四隅カット |
 | [調整後Dark 320](handoff/screenshots/outline-dark-320.png) / [調整後Light 320](handoff/screenshots/outline-light-320.png) | 狭幅の折返し・focus |
-| [着色の実施記録](handoff/tint-revision-2026-09-17.md) / [合成色の検査](handoff/contrast-tint-2026-09-17.md) | 半透明着色とDark背景、176組の検査 |
 | [着色Dark通常](handoff/screenshots/tint-dark-default.png) / [着色Dark focus](handoff/screenshots/tint-dark-focus.png) | 通常の薄い色とハイライト |
 | [着色Light focus](handoff/screenshots/tint-light-focus.png) / [着色Dark 320](handoff/screenshots/tint-dark-320.png) | Lightと狭幅での着色・focus |
-| [Light改善の実施記録](handoff/light-clarity-review-2026-09-17.md) / [色の検査](handoff/contrast-light-clarity-2026-09-17.md) | カット整合点検、主ボタン・変更不可の識別、182組 |
 | [Light改善](handoff/screenshots/light-clarity-desktop.png) / [Dark確認](handoff/screenshots/light-clarity-dark.png) | 両テーマ1440×900 CSS pxの比較 |
 | [Light改善320](handoff/screenshots/light-clarity-320.png) | 幅320 CSS pxの変更不可表示・折返し |
-| [フォームと間隔の実施記録](handoff/form-spacing-revision-2026-09-17.md) / [色の検査](handoff/contrast-form-spacing-2026-09-17.md) | 四隅4px・変更不可の実線化・24px間隔、182組 |
 | [フォームLight390](handoff/screenshots/form-light-390.png) / [フォームDark](handoff/screenshots/form-dark-desktop.png) | フォームのカット・focus・変更不可 |
 | [パネル間隔320](handoff/screenshots/form-gaps-320.png) | 縦並びでも24pxのパネル間隔 |
-| [コード品質レビュー](handoff/code-quality-review-2026-09-17.md) | 変更前の評価と改善点。対応済みの内容は次の実施記録を参照 |
-| [Secondary設計・整理の実施記録](handoff/secondary-cleanup-2026-09-17.md) / [色の検査](handoff/contrast-secondary-cleanup-2026-09-17.md) | 役割トークン・状態分離・品質整理、188組 |
 | [Secondary Dark](handoff/screenshots/secondary-dark-desktop.png) / [Secondary Light](handoff/screenshots/secondary-light-desktop.png) | 両テーマの配色見本とボタン |
 | [Secondary Dark 320](handoff/screenshots/secondary-dark-320.png) / [Secondary Light 320](handoff/screenshots/secondary-light-320.png) | 狭幅のパレット・副操作focus |
-| [構造の再点検](handoff/structure-review-2026-09-17.md) | 整理後の構造・参照・不要コードの検査と未修正の指摘 |
-| [文書整合性の点検](handoff/document-consistency-review-2026-09-17.md) | 実装を基準にした仕様・現状・履歴の照合と更新候補 |
-| [文書更新と検査の記録](handoff/document-update-2026-09-17.md) | T1–T3の対応・検査結果・コミット範囲 |
-| [構造整理の実施記録](handoff/refactoring-conventions-2026-12-24.md) | S1/S2解消・共通UI契約/CSS規約統一・strictTypeChecked・実画面再確認 |
-| [整理後Dark](handoff/screenshots/refactor-dark-desktop.png) / [整理後Light](handoff/screenshots/refactor-light-desktop.png) | 1440×900 両テーマ実画面 |
-| [整理後フォーカス](handoff/screenshots/refactor-dark-focus.png) / [整理後320](handoff/screenshots/refactor-dark-320.png) | Tabフォーカス・幅320 CSS px実画面 |
 
-## P2計画で追加した記録
+## P2（チャット）で追加したファイル
 
 | ファイル | 内容 |
 |---|---|
-| [計画作成の記録](handoff/p2-planning-2026-09-17.md) | 4f4d7deの確認、計画と索引の更新、検査結果、実装・実機確認の未着手 |
-
-## P2第1回で追加したファイル
-
-| ファイル | 内容 |
-|---|---|
-| [previewLocation.ts](src/app/previewLocation.ts) / [previewLocation.test.mjs](src/app/previewLocation.test.mjs) | 純粋なURL解釈・生成と3テスト |
+| [previewLocation.ts](src/app/previewLocation.ts) / [previewLocation.test.mjs](src/app/previewLocation.test.mjs) | 純粋なURL解釈・生成と8テスト |
 | [chatTypes.ts](src/features/chat/chatTypes.ts) / [chatFixtures.ts](src/features/chat/chatFixtures.ts) / [chatContent.ts](src/features/chat/chatContent.ts) | 型・固定データ・表示文言 |
 | [chatState.ts](src/features/chat/chatState.ts) / [chatState.test.mjs](src/features/chat/chatState.test.mjs) | 純粋な状態遷移と重要経路テスト |
 | [mockSend.ts](src/features/chat/mockSend.ts) / [mockSend.test.mjs](src/features/chat/mockSend.test.mjs) / [useChat.ts](src/features/chat/useChat.ts) | 600msモック・取消・reducerとの接続 |
@@ -104,34 +78,24 @@ P3（ログ・グラフ）およびP4（自己紹介・作品表示）の実装�
 | [ChannelList.tsx](src/features/chat/ChannelList/ChannelList.tsx) / [ChannelList.module.css](src/features/chat/ChannelList/ChannelList.module.css) | チャンネル・未読・狭幅select |
 | [MessageList.tsx](src/features/chat/MessageList/MessageList.tsx) / [MessageList.module.css](src/features/chat/MessageList/MessageList.module.css) | 本文・UTC時刻・スクロール位置 |
 | [MessageComposer.tsx](src/features/chat/MessageComposer/MessageComposer.tsx) / [MessageComposer.module.css](src/features/chat/MessageComposer/MessageComposer.module.css) | 入力・送信・失敗・再試行・フォーカス |
-| [第1回の実施記録](handoff/p2-core-2026-09-17.md) | 変更・検査・C/Xの実施範囲・未確認と第2回への手順 |
 | [通常Dark](handoff/screenshots/p2-core-dark-default.png) / [通常Light](handoff/screenshots/p2-core-light-default.png) | 1440×900の通常画面 |
 | [失敗Dark](handoff/screenshots/p2-core-dark-error.png) / [失敗Light](handoff/screenshots/p2-core-light-error.png) | 1440×900の初期失敗・本文保持・再試行 |
 | [狭幅Dark](handoff/screenshots/p2-core-dark-320.png) / [狭幅失敗Light](handoff/screenshots/p2-core-light-error-320.png) | 幅320pxの設定・select・入力 |
 | [長文Light390](handoff/screenshots/p2-core-light-long-390.png) / [長文Dark768](handoff/screenshots/p2-core-dark-long-768.png) | 長文の折返しと会話領域のfocus |
+| [選択枠Dark](handoff/screenshots/channel-revision-dark.png) / [選択枠Light](handoff/screenshots/channel-revision-light.png) | 選択枠・未読バッジ・focus |
+| [選択枠Light 768](handoff/screenshots/channel-revision-light-768.png) / [選択枠Dark 320](handoff/screenshots/channel-revision-dark-320.png) | 中間幅の失敗状態と狭幅の合計未読 |
+| [区切り線Dark](handoff/screenshots/panel-dividers-dark-2026-09-19.png) / [区切り線Light](handoff/screenshots/panel-dividers-light-2026-09-19.png) / [区切り線狭幅](handoff/screenshots/panel-dividers-mobile-2026-09-19.png) | 接続部分とfocusの確認 |
 
-## チャンネル表示の追加調整
-
-| ファイル | 内容 |
-|---|---|
-| [実施記録](handoff/channel-revision-2026-09-17.md) / [色の検査](handoff/contrast-channel-revision-2026-09-17.md) | 選択枠・区切り・未読表示、200組の検査と残件 |
-| [Dark](handoff/screenshots/channel-revision-dark.png) / [Light](handoff/screenshots/channel-revision-light.png) | 選択枠・未読バッジ・focus |
-| [Light 768](handoff/screenshots/channel-revision-light-768.png) / [Dark 320](handoff/screenshots/channel-revision-dark-320.png) | 中間幅の失敗状態と狭幅の合計未読 |
-| [区切り線の実施記録](handoff/panel-dividers-2026-09-19.md) | Panelの枠へ内部区切りを接続 |
-| [コミット前点検](handoff/precommit-check-2026-09-20.md) | 一覧・リンク・自動検査の再確認 |
-| [Dark](handoff/screenshots/panel-dividers-dark-2026-09-19.png) / [Light](handoff/screenshots/panel-dividers-light-2026-09-19.png) / [狭幅](handoff/screenshots/panel-dividers-mobile-2026-09-19.png) | 接続部分とfocusの確認 |
-
-## P2第2回・S1/S2修正記録で追加したファイル
+## P2第2回・構造整理で追加したファイル
 
 | ファイル | 内容 |
 |---|---|
-| [S1・S2の修正記録](handoff/structure-fixes-2026-12-24.md) | `sweeper` でのS1・S2修正およびOrca内蔵ブラウザー検証記録 |
 | [構造整理・実画面再確認の実施記録](handoff/refactoring-conventions-2026-12-24.md) | 共通UI/CSS規約の明文化、`strictTypeChecked` 導入、実画面再確認の記録 |
-| [Dark](handoff/screenshots/refactor-dark-desktop.png) / [Light](handoff/screenshots/refactor-light-desktop.png) / [Dark focus](handoff/screenshots/refactor-dark-focus.png) / [Dark 320](handoff/screenshots/refactor-dark-320.png) | 構造整理時の両テーマ・Tabフォーカス・狭幅の実画面確認 |
+| [整理後Dark](handoff/screenshots/refactor-dark-desktop.png) / [整理後Light](handoff/screenshots/refactor-light-desktop.png) / [Dark focus](handoff/screenshots/refactor-dark-focus.png) / [Dark 320](handoff/screenshots/refactor-dark-320.png) | 構造整理時の両テーマ・Tabフォーカス・狭幅の実画面確認 |
 | [P2第2回の実施記録](handoff/p2-round2-2026-12-24.md) | フォーカス回復、URL境界テスト追加、統合経路検証の結果と残件 |
 | [押下Dark](handoff/screenshots/p2-active-dark-2026-12-24.png) / [押下Light](handoff/screenshots/p2-active-light-2026-12-24.png) | 1440×900のPrimaryボタン押下継続状態（4px輪郭・22%着色） |
 
-## P3で追加したファイル
+## P3（ログ・グラフ）で追加したファイル
 
 | ファイル | 内容 |
 |---|---|
@@ -141,11 +105,11 @@ P3（ログ・グラフ）およびP4（自己紹介・作品表示）の実装�
 | [LogFilter.tsx](src/features/logs/LogFilter/LogFilter.tsx) / [LogFilter.module.css](src/features/logs/LogFilter/LogFilter.module.css) | ログ検索・状態フィルター・条件リセット・件数内訳バー |
 | [LogTable.tsx](src/features/logs/LogTable/LogTable.tsx) / [LogTable.module.css](src/features/logs/LogTable/LogTable.module.css) | ログ一覧表と空データ / 0件時の区別表示 |
 | [LogsScreen.tsx](src/features/logs/LogsScreen/LogsScreen.tsx) / [LogsScreen.module.css](src/features/logs/LogsScreen/LogsScreen.module.css) | グラフパネルとログパネルの画面構成 |
-| [P3の実施記録](handoff/p3-logs-2026-12-25.md) / [色の検査](handoff/contrast-p3-2026-12-25.md) | P3実装・検証記録と218組のコントラスト検査結果 |
+| [P3の実施記録](handoff/p3-logs-2026-12-25.md) | P3実装・検証およびリファクタリング取り込み後の再検証記録 |
 | [Dark default](handoff/screenshots/p3-logs-dark-default-2026-12-25.png) / [Light default](handoff/screenshots/p3-logs-light-default-2026-12-25.png) | 1440×900のDark通常・Light検索中 |
 | [Dark empty](handoff/screenshots/p3-logs-dark-empty-2026-12-25.png) / [Dark long 320px](handoff/screenshots/p3-logs-dark-long-320-2026-12-25.png) | empty表示と幅320px長文折返し確認 |
 
-## P4で追加したファイル
+## P4（自己紹介・作品表示）で追加したファイル
 
 | ファイル | 内容 |
 |---|---|
@@ -173,5 +137,24 @@ P3（ログ・グラフ）およびP4（自己紹介・作品表示）の実装�
 | [実装記録](handoff/controls-bracket-2026-12-26.md) / [色の検査](handoff/contrast-controls-2026-12-26.md) | 実装・検証記録と240組のコントラスト検査結果 |
 | [Dark](handoff/screenshots/controls-dark-2026-12-26.png) / [Light](handoff/screenshots/controls-light-2026-12-26.png) | 1440×900のDark・Light `07 Controls` |
 | [Dark 320px](handoff/screenshots/controls-dark-320-2026-12-26.png) / [Logs Checkbox](handoff/screenshots/controls-logs-checkbox-2026-12-26.png) | 幅320px確認とP3 `SeriesChart` 適用確認 |
+
+## テンプレート・文書監査・履歴アーカイブ（handoff）
+
+| ファイル | 内容 |
+|---|---|
+| [handoff/implementation-report-template.md](handoff/implementation-report-template.md) | 実装後の検査・変更報告の空様式 |
+| [handoff/docs-audit-2026-12-26.md](handoff/docs-audit-2026-12-26.md) | 文書整合性監査・履歴アーカイブ整理の実施記録 |
+| [アーカイブ索引](handoff/archive/README.md) | `handoff/archive/` 内の過去計画・中間記録・旧コントラスト表（29件）の一覧 |
+| [handoff/archive/p2-plan.md](handoff/archive/p2-plan.md) | 完了済みのP2チャット実装前計画 |
+| [handoff/archive/package-check.md](handoff/archive/package-check.md) / [handoff/archive/local-codex-first-task.md](handoff/archive/local-codex-first-task.md) | 初回引き渡し検査・初回タスク履歴 |
+| [handoff/archive/preparation-report-2026-09-17.md](handoff/archive/preparation-report-2026-09-17.md) / [handoff/archive/token-preflight-2026-09-17.md](handoff/archive/token-preflight-2026-09-17.md) | 実装前点検・初期色90組の予備計算 |
+| [handoff/archive/implementation-report-2026-09-17.md](handoff/archive/implementation-report-2026-09-17.md) / [handoff/archive/outline-revision-2026-09-17.md](handoff/archive/outline-revision-2026-09-17.md) / [handoff/archive/tint-revision-2026-09-17.md](handoff/archive/tint-revision-2026-09-17.md) | P0/P1初版・輪郭調整・半透明着色調整の履歴 |
+| [handoff/archive/light-clarity-review-2026-09-17.md](handoff/archive/light-clarity-review-2026-09-17.md) / [handoff/archive/form-spacing-revision-2026-09-17.md](handoff/archive/form-spacing-revision-2026-09-17.md) | Light改善・フォーム四隅4px・間隔調整の履歴 |
+| [handoff/archive/code-quality-review-2026-09-17.md](handoff/archive/code-quality-review-2026-09-17.md) / [handoff/archive/secondary-cleanup-2026-09-17.md](handoff/archive/secondary-cleanup-2026-09-17.md) | 品質レビュー・Secondary整理の履歴 |
+| [handoff/archive/structure-review-2026-09-17.md](handoff/archive/structure-review-2026-09-17.md) / [handoff/archive/document-consistency-review-2026-09-17.md](handoff/archive/document-consistency-review-2026-09-17.md) / [handoff/archive/document-update-2026-09-17.md](handoff/archive/document-update-2026-09-17.md) | 構造再点検・文書整合性点検・T1–T3更新記録 |
+| [handoff/archive/p2-planning-2026-09-17.md](handoff/archive/p2-planning-2026-09-17.md) / [handoff/archive/p2-core-2026-09-17.md](handoff/archive/p2-core-2026-09-17.md) / [handoff/archive/channel-revision-2026-09-17.md](handoff/archive/channel-revision-2026-09-17.md) | P2計画・P2第1回・チャンネル表示調整の履歴 |
+| [handoff/archive/panel-dividers-2026-09-19.md](handoff/archive/panel-dividers-2026-09-19.md) / [handoff/archive/precommit-check-2026-09-20.md](handoff/archive/precommit-check-2026-09-20.md) / [handoff/archive/structure-fixes-2026-12-24.md](handoff/archive/structure-fixes-2026-12-24.md) | 区切り線接続・コミット前点検・S1/S2修正記録 |
+| [handoff/archive/contrast-p1-2026-09-17.md](handoff/archive/contrast-p1-2026-09-17.md) / [handoff/archive/contrast-outline-2026-09-17.md](handoff/archive/contrast-outline-2026-09-17.md) / [handoff/archive/contrast-tint-2026-09-17.md](handoff/archive/contrast-tint-2026-09-17.md) / [handoff/archive/contrast-light-clarity-2026-09-17.md](handoff/archive/contrast-light-clarity-2026-09-17.md) | 過去コントラスト検査（70組 / 62組 / 176組 / 182組） |
+| [handoff/archive/contrast-form-spacing-2026-09-17.md](handoff/archive/contrast-form-spacing-2026-09-17.md) / [handoff/archive/contrast-secondary-cleanup-2026-09-17.md](handoff/archive/contrast-secondary-cleanup-2026-09-17.md) / [handoff/archive/contrast-channel-revision-2026-09-17.md](handoff/archive/contrast-channel-revision-2026-09-17.md) / [handoff/archive/contrast-p3-2026-12-25.md](handoff/archive/contrast-p3-2026-12-25.md) | 過去コントラスト検査（182組 / 188組 / 200組 / 218組） |
 
 SHA256SUMSは初回引き渡し時点の22ファイルを対象とする履歴で、今回更新しません。goal imageとその後のレポート・実装は対象外です。初回ZIPはdesign-kit-dev/から始まる相対パスで構成されていました。現在の作業フォルダーについてZIPの再作成・再検査はしていません。テキストの文字コードはUTF-8です。

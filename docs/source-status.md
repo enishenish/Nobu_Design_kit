@@ -1,6 +1,6 @@
 # 引き継ぎ状況と資料の出所
 
-基準日: 2026-09-17 / design v0.3 / handoff-01
+基準日: 2026-09-17 / 更新日: 2026-12-26 / design v0.3 / handoff-01
 
 ## この一式が成立する根拠
 
@@ -42,26 +42,49 @@
 
 ## 実装・検査の現在地
 
-P0/P1とP2第1回のチャット基本画面を実装済みです。P2は固定データ、状態遷移、600msの送信・失敗・再試行、URLと確認用設定への最小接続までを含み、全受入完了ではありません。副操作はSecondary専用の面・輪郭・文字トークンを使います。ボタンは半透明、カットは4 / 6 / 12px、フォームは四隅4px、変更不可は中立面と実線、パネル間隔は24pxです。元のv0.3 CSS / JSONを復元したものではありません。
+P0（開発基盤）、P1（両テーマ・共通UI・部品一覧）、P2（チャット）、P3（ログ・SVGグラフ）、P4（自己紹介・作品表示）、およびD40の共通括弧UI部品（`07 Controls`・`SeriesChart` 統合）まで実装とOrca内蔵ブラウザー検証を完了しています。副操作はSecondary専用の面・輪郭・文字トークンを使い、ボタンは半透明、カットは4 / 6 / 12px、フォームは四隅4px、変更不可は中立面と実線、パネル間隔は24pxです。元のv0.3 CSS / JSONを復元したものではありません。
 
-P1の色188組・実画面確認は [Secondary整理時の記録](../handoff/secondary-cleanup-2026-09-17.md)、文書整合性への対応は [文書更新](../handoff/document-update-2026-09-17.md) に残しています。[構造点検](../handoff/structure-review-2026-09-17.md) のS1/S2解消、共通UI/CSS規約の明文化、`typescript-eslint` strictTypeChecked 導入、および実画面再確認は [構造整理・実画面再確認の記録](../handoff/refactoring-conventions-2026-12-24.md) と [S1・S2修正記録](../handoff/structure-fixes-2026-12-24.md) に記載しています。P2第1回/第2回の変更と統合検証は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)（第1回は [P2第1回の記録](../handoff/p2-core-2026-09-17.md)）を正とし、P3/P4の残件は [plan.md](plan.md) を参照してください。
+現在の自動検査は、`typecheck`、`lint`、`build`、`test:chat`（25件）、`test:logs`（8件）、`test:portfolio`（6件）、`check:contrast`（240組）のすべてに合格しています。詳細は [括弧UIの記録](../handoff/controls-bracket-2026-12-26.md) / [P4の記録](../handoff/p4-portfolio-2026-12-25.md) / [P3の記録](../handoff/p3-logs-2026-12-25.md) / [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) / [構造整理の記録](../handoff/refactoring-conventions-2026-12-24.md) を参照し、実機残件は [plan.md](plan.md) と [acceptance.md](acceptance.md) を確認してください。
 
 ## 変更時点ごとの検査履歴
 
 | 時点 | 色の検査件数 | 記録 |
 |---|---|---|
-| 実装前の候補 | 90組（1組未達） | [準備レポート](../handoff/preparation-report-2026-09-17.md) |
-| P0/P1初版・06aaec1 | 70組 | [初版](../handoff/implementation-report-2026-09-17.md) |
-| 透明な輪郭ボタン | 62組 | [輪郭調整](../handoff/outline-revision-2026-09-17.md) |
-| 半透明着色・Dark背景 | 176組 | [着色調整](../handoff/tint-revision-2026-09-17.md) |
-| Light主操作色・変更不可識別 | 182組 | [Light改善](../handoff/light-clarity-review-2026-09-17.md) |
-| フォーム四隅4px・実線化・間隔 | 182組 | [フォームと間隔](../handoff/form-spacing-revision-2026-09-17.md) |
-| Secondaryの役割定義 | 188組 | [Secondary整理](../handoff/secondary-cleanup-2026-09-17.md) |
-| チャンネル選択・未読表示 | 200組 | [追加調整](../handoff/channel-revision-2026-09-17.md) / [コミット前の再検査](../handoff/precommit-check-2026-09-20.md) |
+| 実装前の候補 | 90組（1組未達） | [準備レポート](../handoff/archive/preparation-report-2026-09-17.md) |
+| P0/P1初版・06aaec1 | 70組 | [初版](../handoff/archive/implementation-report-2026-09-17.md) |
+| 透明な輪郭ボタン | 62組 | [輪郭調整](../handoff/archive/outline-revision-2026-09-17.md) |
+| 半透明着色・Dark背景 | 176組 | [着色調整](../handoff/archive/tint-revision-2026-09-17.md) |
+| Light主操作色・変更不可識別 | 182組 | [Light改善](../handoff/archive/light-clarity-review-2026-09-17.md) |
+| フォーム四隅4px・実線化・間隔 | 182組 | [フォームと間隔](../handoff/archive/form-spacing-revision-2026-09-17.md) |
+| Secondaryの役割定義 | 188組 | [Secondary整理](../handoff/archive/secondary-cleanup-2026-09-17.md) |
+| チャンネル選択・未読表示 | 200組 | [追加調整](../handoff/archive/channel-revision-2026-09-17.md) / [コミット前の再検査](../handoff/archive/precommit-check-2026-09-20.md) |
 | 構造整理・規約統一・P2第2回統合検証 | 200組 | [構造整理](../handoff/refactoring-conventions-2026-12-24.md) / [P2第2回](../handoff/p2-round2-2026-12-24.md) |
+| P3 ログ・SVGグラフ実装（3系列追加） | 218組 | [P3](../handoff/p3-logs-2026-12-25.md) / [218組](../handoff/archive/contrast-p3-2026-12-25.md) |
+| P4 自己紹介・作品表示実装 | 218組 | [P4](../handoff/p4-portfolio-2026-12-25.md) |
+| 括弧UI部品追加・`07 Controls`・`SeriesChart` 統合 | 240組 | [括弧UI](../handoff/controls-bracket-2026-12-26.md) / [240組](../handoff/contrast-controls-2026-12-26.md) |
 
 件数は対象の組合せが異なるため、同じ検査の増減として比較しません。初版では型・lint・build、別の空ディレクトリでのnpm ciとbuild、両テーマ・主要操作・狭幅を確認しました。画像・コマンド・未確認事項は各時点の記録を正とします。
 
-初回引き渡し時点の検査は [package-check.md](../handoff/package-check.md) を参照してください。そこに記載されたファイル数・ハッシュは移行時の記録で、現在のリポジトリの再検査結果とは区別します。
+初回引き渡し時点の検査は [package-check.md](../handoff/archive/package-check.md) を参照してください。そこに記載されたファイル数・ハッシュは移行時の記録で、現在のリポジトリの再検査結果とは区別します。
 
 デザインの非類似性や、画面全体のWCAG適合を保証する資料ではありません。既存画面と比較する場合は、形・配置・色の役割・文字組み・素材と変更理由を記録します。
+
+## 参照した公式資料
+
+確認日: 2026-09-17（旧 `docs/sources.md` から統合）。実装や依存更新時には互換性や必要な版を再確認してください。公式資料は技術上の判断を支えるもので、今回の配色・形・余白を公式推奨だと示すものではありません。
+
+| 対象 | 公式資料 | この資料へ反映した要点 |
+|---|---|---|
+| Viteの開始 | [Getting Started](https://vite.dev/guide/) | react-ts、テンプレート生成、Nodeの必要条件の確認 |
+| CSS Modules / TypeScript | [Vite Features](https://vite.dev/guide/features) | CSS Modulesを標準で扱い、型検査を別に行う |
+| Reactのstate | [Choosing the State Structure](https://react.dev/learn/choosing-the-state-structure) | 重複・矛盾する状態を減らす |
+| Codexの作業規約 | [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | プロジェクトの指示と参照先を明示する |
+| Codexへの依頼 | [Prompting](https://learn.chatgpt.com/docs/prompting) | CLIの開始、ファイル指定、画像と制約を併せて伝える |
+| npmの再現 | [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/) | ロックファイルから依存を再現する |
+| カット処理 | [MDN clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path) | クリップ領域外への影響を考慮する |
+| 状態の伝達 | [W3C Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | 色以外の文言や記号を併用する |
+| 本文の可読性 | [W3C Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | 背景との文字のコントラストを検査する |
+| 操作の識別 | [W3C Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | 機能上必要な輪郭等と隣接色を確認する |
+| 狭い画面 | [W3C Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) | 狭幅で本文・操作が利用できるよう確認する |
+
+この表とは別に、デザインの一次資料は本会話に提示されたv0.3の説明です。

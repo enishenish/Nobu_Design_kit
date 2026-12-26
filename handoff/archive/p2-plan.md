@@ -4,7 +4,7 @@
 
 **計画1セッション＋実装・検証2セッションを推奨する。** 第1回で送信・失敗・再試行・編集・破棄までを一体として実装し、第2回でURL・確認用設定との統合、表示・操作検証を完了させる。この文書は実装前の提案であり、P2の実装・受入合格を示すものではない。
 
-**実施状況（2026-09-17追記）:** ユーザーの第一弾実装依頼により、第1回を実施した。S1/S2修正、基本画面・4シナリオ・状態/モック/最小URL接続と20テストを追加し、両テーマ・主要操作・各幅を確認。第2回の統合と実機受入は残っている。[第1回の実施記録](../handoff/p2-core-2026-09-17.md)と[現在の進捗](plan.md)を正とし、以下の「現在」「今回」「未実装」は計画作成時点の記述として保持する。D31の推奨事項を採用した実装判断は[decisions.md](decisions.md)のD32に記録した。
+**実施状況（2026-09-17追記）:** ユーザーの第一弾実装依頼により、第1回を実施した。S1/S2修正、基本画面・4シナリオ・状態/モック/最小URL接続と20テストを追加し、両テーマ・主要操作・各幅を確認。第2回の統合と実機受入は残っている。[第1回の実施記録](p2-core-2026-09-17.md)と[現在の進捗](../../docs/plan.md)を正とし、以下の「現在」「今回」「未実装」は計画作成時点の記述として保持する。D31の推奨事項を採用した実装判断は[decisions.md](../../docs/decisions.md)のD32に記録した。
 
 ## 1. 出発点と対象
 
@@ -12,15 +12,15 @@
 
 | 根拠 | 現状と計画への影響 |
 |---|---|
-| [App.tsx](../src/app/App.tsx) | 部品一覧だけを描画。スキップリンクの通常ハッシュ遷移と、未正規化のscreen/scenarioを含むkeyがS1の原因。P2では実効画面とfeatureの寿命を明示する |
-| [previewState.ts](../src/app/previewState.ts) | theme、URL購読、保存設定、OS設定、replaceStateが実装済み。chatの表示・channelの適用・pushStateは未実装 |
-| [useGalleryDemo.ts](../src/preview/ComponentGallery/useGalleryDemo.ts) | P1の600ms保存処理・重複開始抑止・タイマー破棄。チャットの複数チャンネルと再試行を扱う共通hookにはしない |
-| [Field](../src/ui/Field/Field.tsx) / [Button](../src/ui/Button/Button.tsx) | textareaの標準イベント、disabled、busyを利用できる。Fieldは現在ネイティブ入力のrefを公開していないため、フォーカス制御に必要な最小拡張を検討する |
-| [package.json](../package.json) / [main.tsx](../src/main.tsx) | 実行時依存はReact / React DOMのみ。自動テストのスクリプトは未整備。開発時のStrictModeを前提に副作用を確認する |
-| [直近の文書更新記録](../handoff/document-update-2026-09-17.md) | 当時のtypecheck / lint / build成功、色188組合格、文書とCSSの44件一致。今回の再検査結果と区別する |
-| [構造点検](../handoff/structure-review-2026-09-17.md) | S1はURL拡張前の修正必須、S2は併せて整理できる。ともに現時点では未修正 |
+| [App.tsx](../../src/app/App.tsx) | 部品一覧だけを描画。スキップリンクの通常ハッシュ遷移と、未正規化のscreen/scenarioを含むkeyがS1の原因。P2では実効画面とfeatureの寿命を明示する |
+| [previewState.ts](../../src/app/previewState.ts) | theme、URL購読、保存設定、OS設定、replaceStateが実装済み。chatの表示・channelの適用・pushStateは未実装 |
+| [useGalleryDemo.ts](../../src/preview/ComponentGallery/useGalleryDemo.ts) | P1の600ms保存処理・重複開始抑止・タイマー破棄。チャットの複数チャンネルと再試行を扱う共通hookにはしない |
+| [Field](../../src/ui/Field/Field.tsx) / [Button](../../src/ui/Button/Button.tsx) | textareaの標準イベント、disabled、busyを利用できる。Fieldは現在ネイティブ入力のrefを公開していないため、フォーカス制御に必要な最小拡張を検討する |
+| [package.json](../../package.json) / [main.tsx](../../src/main.tsx) | 実行時依存はReact / React DOMのみ。自動テストのスクリプトは未整備。開発時のStrictModeを前提に副作用を確認する |
+| [直近の文書更新記録](document-update-2026-09-17.md) | 当時のtypecheck / lint / build成功、色188組合格、文書とCSSの44件一致。今回の再検査結果と区別する |
+| [構造点検](structure-review-2026-09-17.md) | S1はURL拡張前の修正必須、S2は併せて整理できる。ともに現時点では未修正 |
 
-現在の値は[tokens.css](../src/styles/tokens.css)を管理元とし、[design.md](design.md)、[tokens.md](tokens.md)、[visual-reference.md](visual-reference.md)を参照する。過去の8pxカット、完全透明ボタン、変更不可の破線などへ戻さない。P1の未確認項目は第9節へ引き継ぐ。
+現在の値は[tokens.css](../../src/styles/tokens.css)を管理元とし、[design.md](../../docs/design.md)、[tokens.md](../../docs/tokens.md)、[visual-reference.md](../../docs/visual-reference.md)を参照する。過去の8pxカット、完全透明ボタン、変更不可の破線などへ戻さない。P1の未確認項目は第9節へ引き継ぐ。
 
 **対象:** general / design / release、チャンネル別下書き・未読・送信状態、600msのモック送信、二重送信防止、失敗・再試行・失敗後編集、古い完了の排除、4シナリオ、テーマを変えたときの入力保持、URL直開き・戻る/進む。
 
@@ -37,7 +37,7 @@
 
 ### 今回: 計画
 
-- 成果物はこの計画、[全体進捗](plan.md)、[同梱一覧](../FILES.md)、[判断記録](decisions.md)、[計画作成の記録](../handoff/p2-planning-2026-09-17.md)。アプリのソース・依存定義は変更しない。
+- 成果物はこの計画、[全体進捗](../../docs/plan.md)、[同梱一覧](../../FILES.md)、[判断記録](../../docs/decisions.md)、[計画作成の記録](p2-planning-2026-09-17.md)。アプリのソース・依存定義は変更しない。
 - 終了条件: 基点確認、実装との照合、状態・責務・分割・受入手順・残件の記述、相対リンクと同梱件数の一致。
 - 確認できる画面: 現行のP1部品一覧のみ。新しいチャット画面やスクリーンショットは作らない。
 - 将来コミットする場合の区切り案: `docs: plan P2 chat implementation`。今回はcommit / pushを行わない。
@@ -150,7 +150,7 @@ StrictModeのeffect再実行でも二重タイマー・二重追加がないこ�
 
 ## 5. 固定データ
 
-[fixtures.md](fixtures.md)の本文を実データとして転記し、JSXから分離する。初期選択はdesign。defaultの会話数はgeneral=2、design=2、release=1、初期未読は2 / 0 / 1。general等へのURL直開きでは、そのチャンネルを開いた時点で当該未読を0にする。
+[fixtures.md](../../docs/fixtures.md)の本文を実データとして転記し、JSXから分離する。初期選択はdesign。defaultの会話数はgeneral=2、design=2、release=1、初期未読は2 / 0 / 1。general等へのURL直開きでは、そのチャンネルを開いた時点で当該未読を0にする。
 
 | シナリオ | 初期条件と確認内容 |
 |---|---|
@@ -222,7 +222,7 @@ URLの読み取りは`raw指定 / 実効screen・scenario・channel / 説明`を
 
 ## 8. 受入確認と自動テスト
 
-以下は**これから行う確認**であり、現時点のP2はすべて未実装。基準は[acceptance.md](acceptance.md)のC01–C14と関連X項目。
+以下は**これから行う確認**であり、現時点のP2はすべて未実装。基準は[acceptance.md](../../docs/acceptance.md)のC01–C14と関連X項目。
 
 | ID | 確認方法・期待結果 | 主な回 |
 |---|---|---|
@@ -288,7 +288,7 @@ hookのマウント/cleanup、ネイティブdisabled、キーボード、IME、
 
 **現時点でユーザーの回答が必須な判断事項はない。** 既存方針の中で実装可能な案を示した。後続で実機・ブラウザーの利用可否や別の操作希望が判明した場合は、その検査範囲/希望だけを確認する。正式名称、フォント配布、公開先、実データは今回の開始条件にしない。
 
-P1からの未確認は[文書更新記録](../handoff/document-update-2026-09-17.md)と[Secondary整理記録](../handoff/secondary-cleanup-2026-09-17.md)を正とする。
+P1からの未確認は[文書更新記録](document-update-2026-09-17.md)と[Secondary整理記録](secondary-cleanup-2026-09-17.md)を正とする。
 
 | 未確認 | 再現・確認方法 |
 |---|---|
@@ -305,8 +305,8 @@ P1の残りの実機確認は第1回から可能なものを補い、第2回の�
 
 ## 10. 後続の開始・終了時に読むもの
 
-開始時は[AGENTS.md](../AGENTS.md)と[README](../README.md)、[source-status](source-status.md)、現行のdesign/tokens、[architecture](architecture.md)、[plan](plan.md)、この計画を読む。仕様は[components](components.md)、[interactions](interactions.md)、[fixtures](fixtures.md)、[preview](preview.md)、[acceptance](acceptance.md)を実装と照合する。第2回は第1回の実施記録とコミット差分も確認する。
+開始時は[AGENTS.md](../../AGENTS.md)と[README](../../README.md)、[source-status](../../docs/source-status.md)、現行のdesign/tokens、[architecture](../../docs/architecture.md)、[plan](../../docs/plan.md)、この計画を読む。仕様は[components](../../docs/components.md)、[interactions](../../docs/interactions.md)、[fixtures](../../docs/fixtures.md)、[preview](../../docs/preview.md)、[acceptance](../../docs/acceptance.md)を実装と照合する。第2回は第1回の実施記録とコミット差分も確認する。
 
-各回の終了時には[実装報告テンプレート](../handoff/implementation-report-template.md)に沿って「変更・確認結果・未確認・次の範囲」を記録する。typecheck / lint / build、絞った自動テスト、必要な色検査と実画面は別欄で結果を残す。資料のリンクとFILESの件数も更新する。会話の自動引き継ぎを前提にせず、未確認の手順をファイルに残す。
+各回の終了時には[実装報告テンプレート](../implementation-report-template.md)に沿って「変更・確認結果・未確認・次の範囲」を記録する。typecheck / lint / build、絞った自動テスト、必要な色検査と実画面は別欄で結果を残す。資料のリンクとFILESの件数も更新する。会話の自動引き継ぎを前提にせず、未確認の手順をファイルに残す。
 
-今回の作成・照合・コマンド結果は[計画作成の記録](../handoff/p2-planning-2026-09-17.md)に記載する。アプリ実装、実画面/実機検証、後続タスク作成、commit / pushは今回の成果に含めない。
+今回の作成・照合・コマンド結果は[計画作成の記録](p2-planning-2026-09-17.md)に記載する。アプリ実装、実画面/実機検証、後続タスク作成、commit / pushは今回の成果に含めない。

@@ -50,10 +50,10 @@ URLは `http://127.0.0.1:4173/?theme=dark#components` とlight。標準シナリ
 
 | 画像 | テーマ・状態 | viewport |
 |---|---|---|
-| [Dark通常](screenshots/tint-dark-default.png) | Dark、通常の着色と背景 | 1440×900 CSS px |
-| [Dark focus](screenshots/tint-dark-focus.png) | Dark、主ボタンのfocus | 1440×900 CSS px |
-| [Light focus](screenshots/tint-light-focus.png) | Light、主ボタンのfocus | 1440×900 CSS px |
-| [Dark 320](screenshots/tint-dark-320.png) | Dark、長いラベルとfocus | 320×844 CSS px |
+| [Dark通常](../screenshots/tint-dark-default.png) | Dark、通常の着色と背景 | 1440×900 CSS px |
+| [Dark focus](../screenshots/tint-dark-focus.png) | Dark、主ボタンのfocus | 1440×900 CSS px |
+| [Light focus](../screenshots/tint-light-focus.png) | Light、主ボタンのfocus | 1440×900 CSS px |
+| [Dark 320](../screenshots/tint-dark-320.png) | Dark、長いラベルとfocus | 320×844 CSS px |
 
 ## 未確認・次の範囲
 

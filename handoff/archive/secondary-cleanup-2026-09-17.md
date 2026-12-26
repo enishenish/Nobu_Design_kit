@@ -66,10 +66,10 @@ useGalleryDemo.tsは保存開始・待機・完了・結果ID・タイマー破�
 
 | 画像 | テーマ・対象 | viewport / 環境 |
 |---|---|---|
-| [Dark desktop](screenshots/secondary-dark-desktop.png) | 配色見本・ボタン・フォーム | 1440×1000 CSS px / 内蔵ブラウザー |
-| [Light desktop](screenshots/secondary-light-desktop.png) | 配色見本・ボタン・フォーム | 1440×1000 CSS px / 内蔵ブラウザー |
-| [Dark 320](screenshots/secondary-dark-320.png) | Secondary見本、狭幅の2列配置 | 320×1000 CSS px / 内蔵ブラウザー |
-| [Light 320](screenshots/secondary-light-320.png) | 副操作focus・長い名前・結果 | 320×1000 CSS px / 内蔵ブラウザー |
+| [Dark desktop](../screenshots/secondary-dark-desktop.png) | 配色見本・ボタン・フォーム | 1440×1000 CSS px / 内蔵ブラウザー |
+| [Light desktop](../screenshots/secondary-light-desktop.png) | 配色見本・ボタン・フォーム | 1440×1000 CSS px / 内蔵ブラウザー |
+| [Dark 320](../screenshots/secondary-dark-320.png) | Secondary見本、狭幅の2列配置 | 320×1000 CSS px / 内蔵ブラウザー |
+| [Light 320](../screenshots/secondary-light-320.png) | 副操作focus・長い名前・結果 | 320×1000 CSS px / 内蔵ブラウザー |
 
 OSのsans-serif / monospace fallbackを使用。visualViewport.scaleは1でしたが、ブラウザーUIの倍率確認ではありません。1440×900等の寸法検査と上記の証拠画像の高さは別です。
 

@@ -1,6 +1,6 @@
 # ローカルで起動する手順
 
-P0/P1とP2第1回のチャット基本画面を実装済みです。既存資料を保持してViteを取り込み、package-lock.jsonを生成しています。通常の起動でテンプレートを生成し直す必要はありません。
+P0–P4および共通括弧UI部品（`07 Controls`）を実装済みです。既存資料を保持してViteを取り込み、package-lock.jsonを生成しています。通常の起動でテンプレートを生成し直す必要はありません。
 
 ## 1. fnmの環境を使う
 
@@ -27,13 +27,15 @@ npm run dev
 
 初回の依存取得にはネットワークが必要です。モックアプリ自体は外部API・認証・外部フォントを使いません。npm ciは既存のnode_modulesを置き換えます。通常の再起動のたびに実行する必要はありません。
 
-サーバーは127.0.0.1に限定しています。P2第1回の開発サーバーは5173が使用中のため5174です。使用中のポートによって変わるため、実際の端末出力を正とします。
+サーバーは `127.0.0.1` に限定しています。`npm run dev` の既定ポートは `5173`（`http://127.0.0.1:5173/`）ですが、使用中の場合はViteが別ポートへフォールバックします。実際の端末出力のURLを正として、ポート部分を合わせて開いてください。
 
-- 開発版チャット: `http://127.0.0.1:5174/?theme=dark&scenario=default&channel=design#chat`
-- 初期失敗・ライト: `http://127.0.0.1:5174/?theme=light&scenario=send-error&channel=design#chat`
-- 部品一覧: `http://127.0.0.1:5174/?theme=dark#components`
+- 部品一覧: `http://127.0.0.1:5173/?theme=dark#components`
+- チャット（通常・ダーク）: `http://127.0.0.1:5173/?theme=dark&scenario=default&channel=design#chat`
+- チャット（初期失敗・ライト）: `http://127.0.0.1:5173/?theme=light&scenario=send-error&channel=design#chat`
+- ログ・グラフ: `http://127.0.0.1:5173/?theme=dark&scenario=default#logs`
+- プロフィール・作品: `http://127.0.0.1:5173/?theme=dark&scenario=default#portfolio`
 
-ビルド版は`npm run build`の後に`npm run preview`を実行し、その出力URLを使います。P2第1回は4173が使用中のため`http://127.0.0.1:4174/`で表示と送信を確認しました。P0/P1で確認した5173 / 4173は当時の履歴です。
+ビルド版は `npm run build` の後に `npm run preview` を実行し、出力されたURL（既定は `http://127.0.0.1:4173/`、使用中時は別ポート）を使います。
 
 ## 3. 検査とビルド
 
@@ -41,6 +43,8 @@ npm run dev
 npm run typecheck
 npm run lint
 npm run test:chat
+npm run test:logs
+npm run test:portfolio
 npm run check:contrast
 npm run build
 npm run preview
@@ -50,14 +54,16 @@ npm run preview
 |---|---|
 | npm run dev | Vite開発サーバー |
 | npm run typecheck | tsc -bでアプリ・Vite設定を検査 |
-| npm run lint | ESLint（typescript-eslint strictTypeChecked 含む）。警告も失敗扱い |
-| npm run test:chat | Node標準node:testで状態・モック17件とURL6件を検査。TypeScriptを直接読み、追加ライブラリは不要 |
-| npm run check:contrast | CSSから色・参照トークン・opacityを読み、Secondary・合成色・変更不可フィールド・未読バッジを含む現在の200組を検査 |
+| npm run lint | ESLint（`typescript-eslint` `strictTypeChecked`・依存境界ルール含む）。警告も失敗扱い |
+| npm run test:chat | Node標準 `node:test` でチャット状態・モック17件とURL境界8件（計25件）を検査。追加ライブラリ不要 |
+| npm run test:logs | Node標準 `node:test` でログ検索・絞り込み・グラフ状態8件を検査 |
+| npm run test:portfolio | Node標準 `node:test` でタグ絞り込み・詳細開閉・安全リンク解決6件を検査 |
+| npm run check:contrast | CSSから色・参照トークン・opacityを読み、Secondary・合成色・変更不可フィールド・未読バッジ・P3グラフ3系列・D40括弧UIを含む現在の240組を検査 |
 | npm run check:contrast -- --report handoff/contrast-new.md | 上記の検査と指定した新規ファイルへの保存。既存ファイルは上書きせず失敗する。引数なしではファイルを生成しない |
 | npm run build | typecheck成功後にViteでdistを生成 |
 | npm run preview | distのローカル確認用サーバー |
 
-P0/P1初版時に別の空ディレクトリへソースと設定をコピーし、ロックと取得済みキャッシュから `npm ci --offline --no-audit --no-fund`、続いてbuildが成功しました。これは当時の依存展開の確認で、P2での再実施結果ではありません。[初版の記録](../handoff/implementation-report-2026-09-17.md) と [P2第1回の記録](../handoff/p2-core-2026-09-17.md) を区別してください。
+P0/P1初版時に別の空ディレクトリへソースと設定をコピーし、ロックと取得済みキャッシュから `npm ci --offline --no-audit --no-fund`、続いてbuildが成功しました。これは当時の依存展開の確認で、P2での再実施結果ではありません。[初版の記録](../handoff/archive/implementation-report-2026-09-17.md) と [P2第1回の記録](../handoff/archive/p2-core-2026-09-17.md) を区別してください。
 
 ## 4. 初期取り込みの履歴
 
@@ -73,6 +79,6 @@ P0/P1初版時に別の空ディレクトリへソースと設定をコピーし
 | npm / fnmが見つからない | シェルの初期化とfnmの選択先を確認。別のNodeを追加インストールしない |
 | npm ciが失敗する | lockとpackage.jsonの整合、Node/npm、ネットワーク・キャッシュ。lockを安易に削除しない |
 | 画面が開かない | dev / previewが稼働中か、出力されたポートか。previewの前にbuildを実行 |
-| chatのURLで部品一覧が表示される | P2第1回を含むソース・起動先か、ハッシュが#chatかを確認。logs / portfolioは未実装のため説明付きで部品一覧を表示 |
+| 指定した画面のURLで部品一覧が表示される | 有効なハッシュは `#components` / `#chat` / `#logs` / `#portfolio`。未知のハッシュは説明付きで `#components` へフォールバックする |
 | 色やフォントが参考画像と違う | visual-referenceの採用範囲、OS書体、テーマURL、tokensを確認 |
 | 方針が引き継がれない | AGENTS.md、README、docs/plan.md、最新の実施記録を読む |

@@ -50,9 +50,9 @@ ControlFrameを追加し、input / textarea / ネイティブselectの背景と�
 
 | 画像 | テーマ・状態 | viewport | ブラウザー・書体 |
 |---|---|---|---|
-| [フォームLight](screenshots/form-light-390.png) | Light、textareaのfocus・変更不可・四隅4px | 390×844 CSS px | Codex内蔵、OS標準sans-serif |
-| [フォームDark](screenshots/form-dark-desktop.png) | Dark、inputのfocus・変更不可 | 1440×900 CSS px | 同上 |
-| [パネル間隔](screenshots/form-gaps-320.png) | Dark、Panel見本とStatusの縦並び | 320×900 CSS px | 同上 |
+| [フォームLight](../screenshots/form-light-390.png) | Light、textareaのfocus・変更不可・四隅4px | 390×844 CSS px | Codex内蔵、OS標準sans-serif |
+| [フォームDark](../screenshots/form-dark-desktop.png) | Dark、inputのfocus・変更不可 | 1440×900 CSS px | 同上 |
+| [パネル間隔](../screenshots/form-gaps-320.png) | Dark、Panel見本とStatusの縦並び | 320×900 CSS px | 同上 |
 
 ## 未確認・次の範囲
 

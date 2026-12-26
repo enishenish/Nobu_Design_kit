@@ -16,7 +16,7 @@
 
 ### R1: secondaryが未定義のCSSクラスを出力する（軽微）
 
-[Button.tsx](../src/ui/Button/Button.tsx) の15行で `styles[variant]` を参照しますが、[Button.module.css](../src/ui/Button/Button.module.css) にsecondaryクラスがありません。副操作の見た目はbuttonクラスの既定値で成立している一方、リセット・プレビュー・disabled・busy等の6個のボタンに、文字列 `undefined` がclassとして出力されていました。ブラウザーDOMで再現確認済みです。
+[Button.tsx](../../src/ui/Button/Button.tsx) の15行で `styles[variant]` を参照しますが、[Button.module.css](../../src/ui/Button/Button.module.css) にsecondaryクラスがありません。副操作の見た目はbuttonクラスの既定値で成立している一方、リセット・プレビュー・disabled・busy等の6個のボタンに、文字列 `undefined` がclassとして出力されていました。ブラウザーDOMで再現確認済みです。
 
 現在の表示崩れはなく、緊急度は低い不備です。secondaryでは追加クラスを参照しない条件分岐にして、空の値を連結しない形へ整理できます。空のCSS規則やクラス結合ライブラリの追加は不要です。ViteのCSS Module型が文字列インデックスを許すため、今回のtypecheck・lintでは検出されません。
 
@@ -24,7 +24,7 @@
 
 ### R2: 状態の意味と表示文言を分ける（優先度: 中）
 
-[ComponentGallery.tsx](../src/preview/ComponentGallery/ComponentGallery.tsx) の25–38行で保存状態と結果文言を管理し、75行で `action === 'サンプルを保存しました。'` によって成功色を決定しています。文言を変更した際に比較側の更新を忘れると、成功表示が中立色へ変わります。文言と状態の二重管理が、UIとロジックの結び付きになっています。
+[ComponentGallery.tsx](../../src/preview/ComponentGallery/ComponentGallery.tsx) の25–38行で保存状態と結果文言を管理し、75行で `action === 'サンプルを保存しました。'` によって成功色を決定しています。文言を変更した際に比較側の更新を忘れると、成功表示が中立色へ変わります。文言と状態の二重管理が、UIとロジックの結び付きになっています。
 
 結果は `kind: 'idle' | 'saving' | 'saved' | ...` のような明示的な状態で持ち、文言とtoneはその状態から求める形を推奨します。600msの保存処理・二重実行防止・タイマー破棄と結果状態だけを、preview内の小さなフックへ移せば、表示部分が追いやすくなります。入力値まで一律にフック化する必要はありません。初期入力値やデモ文言はpreview内の小さな定義へまとめる候補です。未実装のfeaturesへ移す必要はありません。
 
@@ -32,21 +32,21 @@
 
 ### R3: JSXの階層が見える整形に揃える（優先度: 中）
 
-[ComponentGallery.tsx](../src/preview/ComponentGallery/ComponentGallery.tsx) の18・94・95行や、[App.tsx](../src/app/App.tsx) の51・74–76行は、複数の要素・props・イベント処理が1行へ集中しています。内容やアクセシビリティ属性の変更時に差分の範囲が広くなり、要素の対応を追いにくい書き方です。
+[ComponentGallery.tsx](../../src/preview/ComponentGallery/ComponentGallery.tsx) の18・94・95行や、[App.tsx](../../src/app/App.tsx) の51・74–76行は、複数の要素・props・イベント処理が1行へ集中しています。内容やアクセシビリティ属性の変更時に差分の範囲が広くなり、要素の対応を追いにくい書き方です。
 
 複数要素を持つJSXは改行・字下げを揃え、長いイベント処理は名前付き関数へ分ける程度で改善できます。表示だけの各段落を別コンポーネントにする必要はありません。共通UIに機能データを持たせず、同じファイル内の小さな表示関数も選択肢にします。整形のために新しい依存を追加するかは、このレビューでは決めていません。
 
 ### R4: 未使用の出力と同一指定を取り除く（優先度: 低）
 
-- [Field.tsx](../src/ui/Field/Field.tsx) の25・28行にあるdata-controlは、現行リポジトリ内で参照箇所がありません。asをDOMへ渡さないための分割代入は必要ですが、参照されない属性出力は省けます。
-- [ComponentGallery.module.css](../src/preview/ComponentGallery/ComponentGallery.module.css) の63行のbuttonRowのgapは33行と同じです。56行のflex-wrapも5行と重複しています。変更のない再指定は削除候補です。
-- [base.css](../src/styles/base.css) の9・10行は同じセレクターで、1つの規則へまとめられます。
+- [Field.tsx](../../src/ui/Field/Field.tsx) の25・28行にあるdata-controlは、現行リポジトリ内で参照箇所がありません。asをDOMへ渡さないための分割代入は必要ですが、参照されない属性出力は省けます。
+- [ComponentGallery.module.css](../../src/preview/ComponentGallery/ComponentGallery.module.css) の63行のbuttonRowのgapは33行と同じです。56行のflex-wrapも5行と重複しています。変更のない再指定は削除候補です。
+- [base.css](../../src/styles/base.css) の9・10行は同じセレクターで、1つの規則へまとめられます。
 
 これらは現在の動作不良ではなく、小さな整理です。未使用に見えるデザイントークンは将来の配置先の検査にも使っているため、機械的に削除しません。
 
 ### R5: 検査処理から履歴ファイル名を分離する（優先度: 低）
 
-[check-contrast.mjs](../scripts/check-contrast.mjs) の82・89行に、個別の改修名と日付付き出力先が固定されています。今後 `--report` を実行すると、この改修の履歴ファイルを現在の色で上書きします。改修のたびに検査ロジックのファイル名部分を編集する必要もあります。
+[check-contrast.mjs](../../scripts/check-contrast.mjs) の82・89行に、個別の改修名と日付付き出力先が固定されています。今後 `--report` を実行すると、この改修の履歴ファイルを現在の色で上書きします。改修のたびに検査ロジックのファイル名部分を編集する必要もあります。
 
 計算処理を維持し、出力先を引数で指定できるようにするか、固定の最新レポートと保存済み履歴を区別する小さな変更を推奨します。汎用CSSパーサーや報告フレームワークは不要です。現在の182組は列挙したトークン対の検査で、CSS側の参照ミスや画面全体の適合を検出するものではありません。R1が検査を通ったことからも、実際の部品表示の確認は引き続き必要です。
 

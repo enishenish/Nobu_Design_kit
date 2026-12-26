@@ -77,16 +77,16 @@ CSSの書体スタックはSegoe UI / Yu Gothic UI / Hiragino Kaku Gothic ProN /
 
 | 画像 | テーマ・状態 | viewport | URL・ブラウザー |
 |---|---|---|---|
-| [Dark desktop](screenshots/p1-dark-desktop.png) | Dark・標準・上部 | 1440×900 | preview / 内蔵ブラウザー |
-| [Light desktop](screenshots/p1-light-desktop.png) | Light・標準・上部 | 1440×900 | preview / 内蔵ブラウザー |
-| [Dark components](screenshots/p1-dark-components.png) | Dark・ボタン/入力/パネル/状態 | 1440×900 | preview / 内蔵ブラウザー |
-| [Dark 768](screenshots/p1-dark-768-buttons.png) | Dark・キーボードフォーカス | 768×1024 | dev / 内蔵ブラウザー |
-| [Dark 320](screenshots/p1-dark-320-top.png) | Dark・狭幅の上部 | 320×844 | dev / 内蔵ブラウザー |
-| [Light 320](screenshots/p1-light-320-buttons.png) | Light・狭幅のボタン | 320×844 | dev / 内蔵ブラウザー |
+| [Dark desktop](../screenshots/p1-dark-desktop.png) | Dark・標準・上部 | 1440×900 | preview / 内蔵ブラウザー |
+| [Light desktop](../screenshots/p1-light-desktop.png) | Light・標準・上部 | 1440×900 | preview / 内蔵ブラウザー |
+| [Dark components](../screenshots/p1-dark-components.png) | Dark・ボタン/入力/パネル/状態 | 1440×900 | preview / 内蔵ブラウザー |
+| [Dark 768](../screenshots/p1-dark-768-buttons.png) | Dark・キーボードフォーカス | 768×1024 | dev / 内蔵ブラウザー |
+| [Dark 320](../screenshots/p1-dark-320-top.png) | Dark・狭幅の上部 | 320×844 | dev / 内蔵ブラウザー |
+| [Light 320](../screenshots/p1-light-320-buttons.png) | Light・狭幅のボタン | 320×844 | dev / 内蔵ブラウザー |
 
 ## 判断と残件
 
-判断は [D20–D25](../docs/decisions.md) に記録しました。初版を確認するためのSkill追加は不要でした。将来、反復するブラウザー検証が増えた時点でPlaywrightを再検討します。
+判断は [D20–D25](../../docs/decisions.md) に記録しました。初版を確認するためのSkill追加は不要でした。将来、反復するブラウザー検証が増えた時点でPlaywrightを再検討します。
 
 未確認項目を補う際はpreviewを起動して次を実施します。
 

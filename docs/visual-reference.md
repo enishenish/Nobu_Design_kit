@@ -22,7 +22,7 @@
 | オレンジの入力フォーカス | 採用しない。フォーカスは独立した青緑の外枠で位置を示す |
 | NEXUS、都市背景、顔写真、Inter/Noto Sans JP表記 | 正式な名称・素材・配布書体とは扱わない。初期はOS標準書体と架空データ |
 | チャット添付、Agents、検索、スライダー、バーグラフ等 | 画像は用途のイメージ。P0–P4の機能を増やす根拠にはしない |
-| チャット・ログと同じサイドバーを持つ作品画面 | 用途間で配色・部品規則を共有。作品画面の構成はP4で独自に決める |
+| チャット・ログと同じサイドバーを持つ作品画面 | 用途間で配色・部品規則を共有。作品画面はP4で独自構成（広い余白・作品カード）として実装済み |
 
 ## チャット比較：本文と配置の補助資料
 
@@ -61,19 +61,19 @@
 
 ## 実装結果の画像
 
-現行P1の配色・Secondary見本・半透明ボタン・フォームは、[Dark](../handoff/screenshots/refactor-dark-desktop.png) / [Light](../handoff/screenshots/refactor-light-desktop.png) / [Dark focus](../handoff/screenshots/refactor-dark-focus.png) / [Dark 320](../handoff/screenshots/refactor-dark-320.png) を参照してください。撮影条件・操作確認・未確認事項は [構造整理・実画面再確認の記録](../handoff/refactoring-conventions-2026-12-24.md) にあります。
+現行P1の配色・Secondary見本・半透明ボタン・フォームは、[Dark](../handoff/screenshots/refactor-dark-desktop.png) / [Light](../handoff/screenshots/refactor-light-desktop.png) / [Dark focus](../handoff/screenshots/refactor-dark-focus.png) / [Dark 320](../handoff/screenshots/refactor-dark-320.png)（[構造整理の記録](../handoff/refactoring-conventions-2026-12-24.md)）を、`07 Controls` および `SeriesChart` 統合は [Dark](../handoff/screenshots/controls-dark-2026-12-26.png) / [Light](../handoff/screenshots/controls-light-2026-12-26.png) / [Dark 320](../handoff/screenshots/controls-dark-320-2026-12-26.png) / [Logs Checkbox](../handoff/screenshots/controls-logs-checkbox-2026-12-26.png)（[括弧UIの記録](../handoff/controls-bracket-2026-12-26.md)）を参照してください。P2・P3・P4の実画面は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)・[P3の記録](../handoff/p3-logs-2026-12-25.md)・[P4の記録](../handoff/p4-portfolio-2026-12-25.md) にあります。
 
 以下は変更時点ごとの履歴です。古いボタン面・フォーム形状・パレット表記を現在の仕様として採用しません。
 
 | 変更時点 | 画像・記録 |
 |---|---|
-| Secondary設計・コード整理 | [Dark](../handoff/screenshots/secondary-dark-desktop.png) / [Light](../handoff/screenshots/secondary-light-desktop.png) / [Dark 320](../handoff/screenshots/secondary-dark-320.png) / [Light 320](../handoff/screenshots/secondary-light-320.png)、[記録](../handoff/secondary-cleanup-2026-09-17.md) |
-| フォーム四隅4px・変更不可の実線化・24px間隔 | [Light 390](../handoff/screenshots/form-light-390.png) / [Dark](../handoff/screenshots/form-dark-desktop.png) / [320](../handoff/screenshots/form-gaps-320.png)、[記録](../handoff/form-spacing-revision-2026-09-17.md) |
-| Lightの主操作色・変更不可識別 | [Light](../handoff/screenshots/light-clarity-desktop.png) / [Dark](../handoff/screenshots/light-clarity-dark.png) / [Light 320](../handoff/screenshots/light-clarity-320.png)、[記録](../handoff/light-clarity-review-2026-09-17.md) |
-| 半透明着色・Dark背景 | [Dark通常](../handoff/screenshots/tint-dark-default.png) / [Dark focus](../handoff/screenshots/tint-dark-focus.png) / [Light focus](../handoff/screenshots/tint-light-focus.png)、[記録](../handoff/tint-revision-2026-09-17.md) |
-| 透明な太枠・非対称カット | [Dark](../handoff/screenshots/outline-dark-desktop.png) / [Light](../handoff/screenshots/outline-light-desktop.png)、[記録](../handoff/outline-revision-2026-09-17.md) |
-| P0/P1初版 | [Dark](../handoff/screenshots/p1-dark-desktop.png) / [Light](../handoff/screenshots/p1-light-desktop.png)、[記録](../handoff/implementation-report-2026-09-17.md) |
+| Secondary設計・コード整理 | [Dark](../handoff/screenshots/secondary-dark-desktop.png) / [Light](../handoff/screenshots/secondary-light-desktop.png) / [Dark 320](../handoff/screenshots/secondary-dark-320.png) / [Light 320](../handoff/screenshots/secondary-light-320.png)、[記録](../handoff/archive/secondary-cleanup-2026-09-17.md) |
+| フォーム四隅4px・変更不可の実線化・24px間隔 | [Light 390](../handoff/screenshots/form-light-390.png) / [Dark](../handoff/screenshots/form-dark-desktop.png) / [320](../handoff/screenshots/form-gaps-320.png)、[記録](../handoff/archive/form-spacing-revision-2026-09-17.md) |
+| Lightの主操作色・変更不可識別 | [Light](../handoff/screenshots/light-clarity-desktop.png) / [Dark](../handoff/screenshots/light-clarity-dark.png) / [Light 320](../handoff/screenshots/light-clarity-320.png)、[記録](../handoff/archive/light-clarity-review-2026-09-17.md) |
+| 半透明着色・Dark背景 | [Dark通常](../handoff/screenshots/tint-dark-default.png) / [Dark focus](../handoff/screenshots/tint-dark-focus.png) / [Light focus](../handoff/screenshots/tint-light-focus.png)、[記録](../handoff/archive/tint-revision-2026-09-17.md) |
+| 透明な太枠・非対称カット | [Dark](../handoff/screenshots/outline-dark-desktop.png) / [Light](../handoff/screenshots/outline-light-desktop.png)、[記録](../handoff/archive/outline-revision-2026-09-17.md) |
+| P0/P1初版 | [Dark](../handoff/screenshots/p1-dark-desktop.png) / [Light](../handoff/screenshots/p1-light-desktop.png)、[記録](../handoff/archive/implementation-report-2026-09-17.md) |
 
-生成画像や過去の検査画像は上書きしていません。P2ではチャット通常/失敗の実際の画面を追加する計画です。
+生成画像や過去の検査画像は上書きしていません。
 
 見た目に関する判断は実装結果から更新し、生成画像だけを見てコントラストやキーボード操作を検証済みにしません。
