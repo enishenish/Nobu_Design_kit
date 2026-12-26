@@ -1,6 +1,6 @@
 # アーキテクチャ案
 
-単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。P0/P1のapp / styles / ui / preview、P2のfeatures/chat、P3のfeatures/logsを実装済みです。features/portfolio、public/fontsは未作成です。
+単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。P0/P1のapp / styles / ui / preview、P2のfeatures/chat、P3のfeatures/logs、P4のfeatures/portfolioを実装済みです。public/fontsは未作成です。
 
 ## 技術と依存
 

@@ -2,13 +2,13 @@
 
 ## 画面
 
-限定的なハッシュ方式を使います。#components・#chat（P2）・#logs（P3）を実装済みです。#portfolioはP4の計画で、外部ルーターや汎用ルーティング機構は追加していません。
+限定的なハッシュ方式を使います。#components・#chat（P2）・#logs（P3）・#portfolio（P4）をすべて実装済みです。外部ルーターや汎用ルーティング機構は追加していません。
 
-未実装のportfolioは選択肢に加えず、直開きされた場合は部品一覧と未実装の説明を表示します。不明なハッシュも説明付きでcomponentsを既定とします。P2第2回でURL履歴・不正URL回復・フォーカス回復を、P3で#logsのURL境界と実画面操作を検証しました。[P2第2回の確認結果](../handoff/p2-round2-2026-12-24.md)・[P3の確認結果](../handoff/p3-logs-2026-12-25.md)を参照してください。
+不明なハッシュが直開きされた場合は説明付きでcomponentsを既定とします。URL履歴・不正URL回復・フォーカス回復・各画面の実画面操作は [P2第2回の確認結果](../handoff/p2-round2-2026-12-24.md)・[P3の確認結果](../handoff/p3-logs-2026-12-25.md)・[P4の確認結果](../handoff/p4-portfolio-2026-12-25.md)を参照してください。
 
 ## URLの書式と実装範囲
 
-クエリーはハッシュより前に置きます。次の相対URLのうちcomponents / chat / logsは実装済み、portfolioは計画です。
+クエリーはハッシュより前に置きます。components / chat / logs / portfolioの4画面すべてを実装済みです。
 
 | 再現する状態 | URL例 |
 |---|---|
@@ -18,15 +18,16 @@
 | チャット・空 | /?theme=light&scenario=empty#chat |
 | 長文 | /?theme=dark&scenario=long-content#chat |
 | ログ・通常 | /?theme=light&scenario=default#logs |
+| プロフィール・作品・通常 | /?theme=dark&scenario=default#portfolio |
 
-screenはハッシュ、theme / scenario / channelはURLSearchParamsで読み取ります。componentsはdefaultだけを表示し、channelを適用しません。chatは4シナリオとgeneral / design / releaseを受け付けます。logsはdefault / empty / long-contentを受け付け、channelを適用しません。themeはdark / light / systemです。URLを開いただけでは書き換えず、不正値の説明を表示します。
+screenはハッシュ、theme / scenario / channelはURLSearchParamsで読み取ります。componentsはdefaultだけを表示し、channelを適用しません。chatは4シナリオとgeneral / design / releaseを受け付けます。logs / portfolioはdefault / empty / long-contentを受け付け、channelを適用しません。themeはdark / light / systemです。URLを開いただけでは書き換えず、不正値の説明を表示します。
 
 | 画面 | シナリオ | 実装状況 |
 |---|---|---|
 | components | default（各状態を一覧で表示） | P1実装済み |
 | chat | default / empty / send-error / long-content | P2実装・統合検証済み（実機受入残あり） |
 | logs | default / empty / long-content | P3実装・検証済み（実機受入残あり） |
-| portfolio | default / empty / long-content | P4計画・未実装 |
+| portfolio | default / empty / long-content | P4実装・検証済み（実機受入残あり） |
 
 対象画面の未対応シナリオはdefault、chatの不明なchannelはdesignとして表示します。theme操作はthemeだけを変更し、その他の元指定を保持します。画面・シナリオ・チャンネルの明示変更では実効値からURLを組み立て、resetではreplaceStateで正規化します。同じ実効選択を選び直した場合は履歴を増やさず、URLも変更しません。この境界を含む不正値・履歴の全経路の確認は第2回の対象です。
 
@@ -62,7 +63,7 @@ hashchange / popstateと、アプリ内の履歴更新通知を購読してい�
 
 ## プレビュー操作の置き場所
 
-「確認用設定」に画面・テーマ・リセットを置き、chatとlogsではシナリオselectも表示します。チャンネル選択はチャット内に置きます。すべて名称付きの標準selectやbuttonを使い、メッセージ操作や検索操作と確認設定を分けます。
+「確認用設定」に画面・テーマ・リセットを置き、chat / logs / portfolioではシナリオselectも表示します。チャンネル選択はチャット内に置きます。すべて名称付きの標準selectやbuttonを使い、メッセージ操作や検索操作と確認設定を分けます。
 
 確認用設定自体も幅320pxで操作できるように折り返します。初期のスクリーンショットには設定が写っていてかまいません。設定を隠す機能は必要になってから追加します。
 

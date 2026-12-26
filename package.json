@@ -13,7 +13,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "check:contrast": "node scripts/check-contrast.mjs",
     "test:chat": "node --test src/features/chat/*.test.mjs src/app/previewLocation.test.mjs",
-    "test:logs": "node --test src/features/logs/*.test.mjs"
+    "test:logs": "node --test src/features/logs/*.test.mjs",
+    "test:portfolio": "node --test src/features/portfolio/*.test.mjs"
   },
   "dependencies": { "react": "19.2.8", "react-dom": "19.2.8" },
   "devDependencies": {

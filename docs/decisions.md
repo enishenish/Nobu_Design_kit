@@ -162,6 +162,12 @@
   - `eslint.config.js` に `no-restricted-imports` を追加し、`app/preview -> features -> ui` および feature 間の依存境界を機械的に保護。
 - 取り込み後に CLI 全検査（`typecheck` / `lint` / `test:chat` 24件 / `test:logs` 8件 / `check:contrast` 218組 / `build`）、`jscpd --health`（`75 B`、duplication 90 / dead-code 56 / complexity 84）、および Orca 内蔵ブラウザーでの P3・P2（スクロール復元と 720px 狭幅切替）・P1 回帰確認を実施し、全件 PASS を確認しました（[P3の記録](../handoff/p3-logs-2026-12-25.md)）。
 
+## 2026-12-25：D39 P4（自己紹介・作品表示）の実装
+
+- `src/features/portfolio/` に固定サンプル（`default` / `empty` / `long-content`）、純粋ロジック（`portfolioState.ts` + `portfolioState.test.mjs` 6件）、広い余白の `ProfileHero`、四隅 6px パネルの `WorkCard`、タグ絞り込み・空状態を備えた `WorksSection`、`PortfolioScreen` を実装し、`src/app/` へ `#portfolio` 画面・URL境界テスト（`test:chat` 計 25 件）と ESLint 境界ルールを統合しました。
+- 作品への主要操作（P02）は、ハッシュ `#portfolio` を壊さずに作品一覧セクションへスクロール＋フォーカス移動する主要リンクに加え、モーダルを使わないインライン詳細展開とタグ絞り込みを採用しました。外部リンク未設定時は架空 URL へ飛ばさず「リンク準備中（サンプル）」を通常テキスト表示し、`resolveWorkLink` で不正スキームを拒否します。
+- 既存の 218 組検証済みトークンのみを使用し、新規色トークンや外部依存は追加していません。`P01`–`P03`、`X01`–`X05`、`X07`、`X08` `reduced-motion` を Orca 内蔵ブラウザーで確認し、200%拡大・`forced-colors`・スクリーンリーダーは実機残件として保持しています（[P4の記録](../handoff/p4-portfolio-2026-12-25.md)）。
+
 ## 以後の記録形式
 
 日付、変更する判断ID、以前の内容、新しい内容、理由、影響するファイル/受入ID、実画面での確認結果を短く追記します。初期値の調整とデザイン方針の変更は区別します。

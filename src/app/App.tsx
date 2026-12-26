@@ -8,6 +8,9 @@ import { scenarioLabels } from '../features/chat/chatContent'
 import { LogsScreen } from '../features/logs/LogsScreen/LogsScreen'
 import { logsScenarios, isLogsScenario } from '../features/logs/logsTypes'
 import { logsScenarioLabels } from '../features/logs/logsContent'
+import { PortfolioScreen } from '../features/portfolio/PortfolioScreen/PortfolioScreen'
+import { portfolioScenarios, isPortfolioScenario } from '../features/portfolio/portfolioTypes'
+import { portfolioScenarioLabels } from '../features/portfolio/portfolioContent'
 import {
   isPreviewScreen,
   isTheme,
@@ -28,6 +31,7 @@ const screenLabels: Record<PreviewScreen, string> = {
   components: '部品一覧',
   chat: 'チャット',
   logs: 'ログ・グラフ',
+  portfolio: 'プロフィール・作品',
 }
 
 export function App() {
@@ -76,9 +80,12 @@ export function App() {
 
   const chatScenario = isChatScenario(location.scenario) ? location.scenario : 'default'
   const logsScenario = isLogsScenario(location.scenario) ? location.scenario : 'default'
+  const portfolioScenario = isPortfolioScenario(location.scenario) ? location.scenario : 'default'
   const activeScenarioLabel = location.activeScreen === 'logs'
     ? logsScenarioLabels[logsScenario]
-    : scenarioLabels[chatScenario]
+    : location.activeScreen === 'portfolio'
+      ? portfolioScenarioLabels[portfolioScenario]
+      : scenarioLabels[chatScenario]
 
   return (
     <div className={styles.app}>
@@ -123,7 +130,7 @@ export function App() {
             </div>
             <p>独立したサンプルログと時系列データで、検索・絞り込み・グラフを確認。</p>
           </div>
-        ) : (
+        ) : location.activeScreen === 'portfolio' ? null : (
           <div className={styles.intro}>
             <div>
               <p className={styles.eyebrow}>FOUNDATIONS / COMPONENT LIBRARY</p>
@@ -164,19 +171,29 @@ export function App() {
                   <option value="components">部品一覧</option>
                   <option value="chat">チャット</option>
                   <option value="logs">ログ・グラフ</option>
+                  <option value="portfolio">プロフィール・作品</option>
                 </select>
               </ControlFrame>
             </div>
-            {(location.activeScreen === 'chat' || location.activeScreen === 'logs') && (
+            {location.activeScreen !== 'components' && (
               <div className={styles.themeControl}>
                 <label htmlFor="scenario-select">シナリオ</label>
                 <ControlFrame className={styles.themeSelectFrame}>
                   <select
                     id="scenario-select"
-                    value={location.activeScreen === 'logs' ? logsScenario : chatScenario}
+                    value={
+                      location.activeScreen === 'logs'
+                        ? logsScenario
+                        : location.activeScreen === 'portfolio'
+                          ? portfolioScenario
+                          : chatScenario
+                    }
                     onChange={event => {
                       const value = event.target.value
                       if (location.activeScreen === 'logs' && isLogsScenario(value)) {
+                        changePreviewUrl({ type: 'scenario', value })
+                        setNotice('')
+                      } else if (location.activeScreen === 'portfolio' && isPortfolioScenario(value)) {
                         changePreviewUrl({ type: 'scenario', value })
                         setNotice('')
                       } else if (location.activeScreen === 'chat' && isChatScenario(value)) {
@@ -189,9 +206,13 @@ export function App() {
                       ? logsScenarios.map(scenario => (
                         <option key={scenario} value={scenario}>{logsScenarioLabels[scenario]}</option>
                       ))
-                      : chatScenarios.map(scenario => (
-                        <option key={scenario} value={scenario}>{scenarioLabels[scenario]}</option>
-                      ))}
+                      : location.activeScreen === 'portfolio'
+                        ? portfolioScenarios.map(scenario => (
+                          <option key={scenario} value={scenario}>{portfolioScenarioLabels[scenario]}</option>
+                        ))
+                        : chatScenarios.map(scenario => (
+                          <option key={scenario} value={scenario}>{scenarioLabels[scenario]}</option>
+                        ))}
                   </select>
                 </ControlFrame>
               </div>
@@ -223,7 +244,9 @@ export function App() {
             ? 'テーマを変えても下書きは保持されます。シナリオ変更やリセットで会話を初期化します。'
             : location.activeScreen === 'logs'
               ? 'テーマを変えても検索・絞り込み・系列選択は保持されます。シナリオ変更やリセットで初期化します。'
-              : '各部品は実際に操作できます。テーマを切り替えて比較してください。')}
+              : location.activeScreen === 'portfolio'
+                ? 'テーマを変えてもタグ選択や詳細の開閉状態は保持されます。シナリオ変更やリセットで初期化します。'
+                : '各部品は実際に操作できます。テーマを切り替えて比較してください。')}
         </p>
         {location.messages.length > 0 && (
           <div className={styles.urlNotice} role="status">
@@ -242,7 +265,9 @@ export function App() {
           )
           : location.activeScreen === 'logs'
             ? <LogsScreen key={`logs/${logsScenario}/${String(resetKey)}`} scenario={logsScenario} />
-            : <ComponentGallery key={`components/${String(resetKey)}`} />}
+            : location.activeScreen === 'portfolio'
+              ? <PortfolioScreen key={`portfolio/${portfolioScenario}/${String(resetKey)}`} scenario={portfolioScenario} />
+              : <ComponentGallery key={`components/${String(resetKey)}`} />}
         <footer className={styles.footer}>
           <span>DESIGN KIT <span className={styles.footerDivider}>/</span> 小さな規則で、つながる体験。</span>
           <span>ローカルのデザイン・操作サンプル</span>

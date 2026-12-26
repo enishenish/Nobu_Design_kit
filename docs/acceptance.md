@@ -1,6 +1,6 @@
 # 受入条件
 
-P2は第1回・第2回を実施し、構造整理（`strictTypeChecked`・共通UI/CSS規約統一）を統合しました。P3（ログ検索・状態フィルター・SVG折れ線グラフ）も実装し、`test:logs` 8件・`test:chat` 24件・色218組・Orca内蔵ブラウザーでの `L01`–`L05` / `X01`–`X05` / `X07` / `X08` `reduced-motion` を確認済みです。確認結果・環境・未確認は [P3の記録](../handoff/p3-logs-2026-12-25.md)（P2は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)、構造整理は [構造整理の実施記録](../handoff/refactoring-conventions-2026-12-24.md)）を参照してください。純粋関数テストの合格を、実機受入完了と混同しません。
+P2（チャット）・P3（ログ・グラフ）・P4（自己紹介・作品表示）を実装し、`test:chat` 25件・`test:logs` 8件・`test:portfolio` 6件・色218組・Orca内蔵ブラウザーでの主要操作と4幅×両テーマを確認済みです。確認結果・環境・未確認は [P4の記録](../handoff/p4-portfolio-2026-12-25.md)（P3は [P3の記録](../handoff/p3-logs-2026-12-25.md)、P2は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）を参照してください。純粋関数テストの合格を、実機受入完了と混同しません。
 
 P1の見た目・主要操作・188組の色検査は [Secondary整理時の実施記録](../handoff/secondary-cleanup-2026-09-17.md)、当時の文書更新とコマンド再検査は [文書更新の記録](../handoff/document-update-2026-09-17.md) に残しています。`U02` 押下状態・`X03` OS動的切替・`X05` 4幅×両テーマ・`X08` `reduced-motion` も [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) で確認済みです。実機IME（`C05`）、200%拡大（`X06`）、`forced-colors`（`X08`）、スクリーンリーダー（`X09`）等は実機確認待ちとして引き継ぎます。
 

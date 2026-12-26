@@ -2,7 +2,7 @@
 
 Design v0.3 / handoff-01 / 2026-12-25
 
-P3（ログ・グラフ）の実装・検証ファイルおよびスクリーンショットを追加しました。.git、node_modules、dist、.work等の生成物を除きます。P2は第2回の統合検証および構造整理マージまで完了し、P3も内蔵ブラウザー検証まで完了（実機受入残あり）です。
+P3（ログ・グラフ）およびP4（自己紹介・作品表示）の実装・検証ファイルおよびスクリーンショットを追加しました。.git、node_modules、dist、.work等の生成物を除きます。P1–P4すべて内蔵ブラウザー検証まで完了（実機受入残あり）です。
 
 ## 資料と参考画像
 
@@ -144,5 +144,19 @@ P3（ログ・グラフ）の実装・検証ファイルおよびスクリーン
 | [P3の実施記録](handoff/p3-logs-2026-12-25.md) / [色の検査](handoff/contrast-p3-2026-12-25.md) | P3実装・検証記録と218組のコントラスト検査結果 |
 | [Dark default](handoff/screenshots/p3-logs-dark-default-2026-12-25.png) / [Light default](handoff/screenshots/p3-logs-light-default-2026-12-25.png) | 1440×900のDark通常・Light検索中 |
 | [Dark empty](handoff/screenshots/p3-logs-dark-empty-2026-12-25.png) / [Dark long 320px](handoff/screenshots/p3-logs-dark-long-320-2026-12-25.png) | empty表示と幅320px長文折返し確認 |
+
+## P4で追加したファイル
+
+| ファイル | 内容 |
+|---|---|
+| [portfolioTypes.ts](src/features/portfolio/portfolioTypes.ts) / [portfolioContent.ts](src/features/portfolio/portfolioContent.ts) / [portfolioFixtures.ts](src/features/portfolio/portfolioFixtures.ts) | P4の型・表示文言・固定サンプルデータ（default / empty / long-content） |
+| [portfolioState.ts](src/features/portfolio/portfolioState.ts) / [portfolioState.test.mjs](src/features/portfolio/portfolioState.test.mjs) | タグ収集・絞り込み・詳細開閉・安全なリンク解決と6テスト |
+| [ProfileHero.tsx](src/features/portfolio/ProfileHero/ProfileHero.tsx) / [ProfileHero.module.css](src/features/portfolio/ProfileHero/ProfileHero.module.css) | 広い余白の紹介帯・主要リンク・活動サマリー |
+| [WorkCard.tsx](src/features/portfolio/WorkCard/WorkCard.tsx) / [WorkCard.module.css](src/features/portfolio/WorkCard/WorkCard.module.css) | 四隅6pxの作品カード・インライン詳細・リンク準備中表示 |
+| [WorksSection.tsx](src/features/portfolio/WorksSection/WorksSection.tsx) / [WorksSection.module.css](src/features/portfolio/WorksSection/WorksSection.module.css) | タグ絞り込み・空状態/0件表示・作品グリッド |
+| [PortfolioScreen.tsx](src/features/portfolio/PortfolioScreen/PortfolioScreen.tsx) / [PortfolioScreen.module.css](src/features/portfolio/PortfolioScreen/PortfolioScreen.module.css) | 自己紹介と作品一覧の画面構成 |
+| [P4の実施記録](handoff/p4-portfolio-2026-12-25.md) | P4実装・検証記録 |
+| [Dark default](handoff/screenshots/p4-portfolio-dark-default-2026-12-25.png) / [Light default](handoff/screenshots/p4-portfolio-light-default-2026-12-25.png) | 1440×900のDark通常・Light絞り込み＆詳細展開 |
+| [Dark empty](handoff/screenshots/p4-portfolio-dark-empty-2026-12-25.png) / [Dark long 320px](handoff/screenshots/p4-portfolio-dark-long-320-2026-12-25.png) | empty表示と幅320px長文折返し確認 |
 
 SHA256SUMSは初回引き渡し時点の22ファイルを対象とする履歴で、今回更新しません。goal imageとその後のレポート・実装は対象外です。初回ZIPはdesign-kit-dev/から始まる相対パスで構成されていました。現在の作業フォルダーについてZIPの再作成・再検査はしていません。テキストの文字コードはUTF-8です。

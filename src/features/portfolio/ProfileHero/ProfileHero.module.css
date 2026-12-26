@@ -1,0 +1,232 @@
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-8) 0 var(--space-12);
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  letter-spacing: 0.08em;
+}
+
+.headingBlock {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  color: var(--color-text-muted);
+  font-size: var(--text-title);
+  line-height: var(--line-small);
+  font-weight: 500;
+}
+
+.bio {
+  max-width: 44rem;
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+  overflow-wrap: anywhere;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+}
+
+.sampleNotice {
+  max-width: 44rem;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-divider);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.primaryLink {
+  --button-stroke: var(--border-control);
+  --button-fill-opacity: var(--button-tint-opacity);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-6);
+  color: var(--color-button-primary-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: var(--line-small);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.primaryLink::before,
+.primaryLink::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.primaryLink::before {
+  inset: 0;
+  background: var(--color-primary-border);
+  --diagonal-inset: calc(var(--button-stroke) * (1 - var(--cut-inset-ratio)));
+  --inner-start: calc(var(--cut-control-start) + var(--diagonal-inset));
+  --inner-end: calc(var(--cut-control-end) + var(--diagonal-inset));
+  clip-path: polygon(
+    evenodd,
+    var(--cut-control-start) 0,
+    100% 0,
+    100% calc(100% - var(--cut-control-end)),
+    calc(100% - var(--cut-control-end)) 100%,
+    0 100%,
+    0 var(--cut-control-start),
+    var(--cut-control-start) 0,
+    var(--inner-start) var(--button-stroke),
+    var(--button-stroke) var(--inner-start),
+    var(--button-stroke) calc(100% - var(--button-stroke)),
+    calc(100% - var(--inner-end)) calc(100% - var(--button-stroke)),
+    calc(100% - var(--button-stroke)) calc(100% - var(--inner-end)),
+    calc(100% - var(--button-stroke)) var(--button-stroke),
+    var(--inner-start) var(--button-stroke)
+  );
+}
+
+.primaryLink::after {
+  inset: var(--button-stroke);
+  background: var(--color-primary-surface);
+  opacity: var(--button-fill-opacity);
+  transition: opacity var(--motion-short) ease;
+  --inner-start: calc(var(--cut-control-start) - var(--button-stroke) * var(--cut-inset-ratio));
+  --inner-end: calc(var(--cut-control-end) - var(--button-stroke) * var(--cut-inset-ratio));
+  clip-path: polygon(
+    var(--inner-start) 0,
+    100% 0,
+    100% calc(100% - var(--inner-end)),
+    calc(100% - var(--inner-end)) 100%,
+    0 100%,
+    0 var(--inner-start)
+  );
+}
+
+.primaryLink:is(:hover, :focus-visible) {
+  --button-stroke: var(--border-control-hover);
+  --button-fill-opacity: var(--button-tint-hover-opacity);
+}
+
+.primaryLink:active {
+  --button-stroke: var(--border-control-pressed);
+  --button-fill-opacity: var(--button-tint-pressed-opacity);
+}
+
+.linkContent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.activities {
+  margin: var(--space-4) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.activityItem {
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-divider);
+  background: var(--color-surface);
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.activityLabel {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  font-weight: 600;
+}
+
+.activityDetail {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1080px) {
+  .activities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: var(--space-6) 0 var(--space-8);
+    gap: var(--space-4);
+  }
+
+  .activities {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
+@media (forced-colors: active) {
+  .primaryLink {
+    outline: var(--button-stroke) solid LinkText;
+    outline-offset: calc(-1 * var(--button-stroke));
+    color: LinkText;
+  }
+
+  .primaryLink:focus-visible {
+    outline: var(--focus-width) solid Highlight;
+    outline-offset: var(--focus-offset);
+  }
+
+  .primaryLink::before,
+  .primaryLink::after {
+    display: none;
+  }
+}

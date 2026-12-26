@@ -17,10 +17,10 @@ test('chat URLs resolve scenarios and channels while invalid values explain thei
   assert.equal(invalid.channelId, 'design')
   assert.equal(invalid.theme, null)
   assert.equal(invalid.messages.length, 3)
-  const portfolioFallback = readPreviewLocation('http://localhost/#portfolio')
-  assert.equal(portfolioFallback.requestedScreen, 'portfolio')
-  assert.equal(portfolioFallback.activeScreen, 'components')
-  assert.equal(portfolioFallback.messages.length, 1)
+  const unknownFallback = readPreviewLocation('http://localhost/#unknown')
+  assert.equal(unknownFallback.requestedScreen, 'unknown')
+  assert.equal(unknownFallback.activeScreen, 'components')
+  assert.equal(unknownFallback.messages.length, 1)
 })
 
 test('channel and theme changes preserve the scenario; reset preserves theme and scenario', () => {
@@ -67,7 +67,7 @@ test('theme change preserves raw invalid URL parameters while reset normalizes t
 
 test('reset from unimplemented or unknown hashes normalizes to components with no channel', () => {
   for (const rawUrl of [
-    'http://localhost/?theme=bad&scenario=bad&channel=general#portfolio',
+    'http://localhost/?theme=bad&scenario=bad&channel=general#legacy',
     'http://localhost/?scenario=send-error&channel=release#unknown',
   ]) {
     const resetHref = createPreviewUrl(rawUrl, { type: 'reset', theme: 'light' })
@@ -128,4 +128,28 @@ test('logs URLs resolve supported scenarios, warn on send-error or channel, and 
   assert.equal(switchToLogs.hash, '#logs')
   assert.equal(switchToLogs.searchParams.get('scenario'), 'default')
   assert.equal(switchToLogs.searchParams.has('channel'), false)
+})
+
+test('portfolio URLs resolve supported scenarios, warn on send-error or channel, and strip channel on reset', () => {
+  const validPortfolio = readPreviewLocation('http://localhost/?theme=dark&scenario=empty#portfolio')
+  assert.equal(validPortfolio.requestedScreen, 'portfolio')
+  assert.equal(validPortfolio.activeScreen, 'portfolio')
+  assert.equal(validPortfolio.scenario, 'empty')
+  assert.equal(validPortfolio.theme, 'dark')
+  assert.deepEqual(validPortfolio.messages, [])
+
+  const invalidPortfolio = readPreviewLocation('http://localhost/?theme=light&scenario=send-error&channel=general#portfolio')
+  assert.equal(invalidPortfolio.activeScreen, 'portfolio')
+  assert.equal(invalidPortfolio.scenario, 'default')
+  assert.equal(invalidPortfolio.messages.length, 2)
+
+  const resetPortfolio = createPreviewUrl(
+    'http://localhost/?theme=light&scenario=send-error&channel=general#portfolio',
+    { type: 'reset', theme: 'light' },
+  )
+  const resetUrl = new URL(resetPortfolio)
+  assert.equal(resetUrl.hash, '#portfolio')
+  assert.equal(resetUrl.searchParams.get('scenario'), 'default')
+  assert.equal(resetUrl.searchParams.has('channel'), false)
+  assert.deepEqual(readPreviewLocation(resetPortfolio).messages, [])
 })

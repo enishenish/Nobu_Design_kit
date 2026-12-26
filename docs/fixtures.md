@@ -2,7 +2,7 @@
 
 P1の部品一覧は実装済みです。初期入力、配色見本、操作結果の文言、状態見本は [galleryContent.ts](../src/preview/ComponentGallery/galleryContent.ts)、保存デモは [useGalleryDemo.ts](../src/preview/ComponentGallery/useGalleryDemo.ts) にあります。実在ユーザーのデータは含めません。
 
-チャットの固定データはP2第1回で[chatFixtures.ts](../src/features/chat/chatFixtures.ts)へ、ログ・グラフの固定データはP3で[logsFixtures.ts](../src/features/logs/logsFixtures.ts)へ実装しました。作品はP4の計画です。初期化ごとに独立した配列・オブジェクトを作り、操作で原本を書き換えません。
+チャットの固定データはP2第1回で[chatFixtures.ts](../src/features/chat/chatFixtures.ts)へ、ログ・グラフの固定データはP3で[logsFixtures.ts](../src/features/logs/logsFixtures.ts)へ、自己紹介・作品の固定データはP4で[portfolioFixtures.ts](../src/features/portfolio/portfolioFixtures.ts)へ実装しました。初期化ごとに独立した配列・オブジェクトを作り、操作で原本を書き換えません。
 
 ## チャット共通（P2第1回実装）
 
@@ -43,8 +43,8 @@ long-contentの追加素材:
 
 グラフは3系列（`series-a` / `series-b` / `series-c`、表示名「系列A / B / C」、単位「件」、X軸は `2026-09-01 UTC` の `09:00`〜`20:00` の12点）で、Y軸は0起点です。`long-content` では長い系列ラベルを使い、凡例・要約・数表・グラフ直接ラベルでの折返し・非重なりを確認します。ログと時系列値は独立した固定サンプルであり、画面上で実測の集計ではない旨を明記しています。
 
-## 自己紹介の初期データ（P4案）
+## 自己紹介の初期データ（P4実装）
 
-名前は「サンプルプロフィール」。説明は「ここに自己紹介を配置します。」。作品は「サンプル作品01 / 02 / 03」、各説明とタグを持つ。外部リンクは未設定。画像はなくても成立するようにする。emptyでは作品0件、long-contentでは長いタイトル・説明を入れる。
+名前は「サンプルプロフィール」、説明に「ここに自己紹介を配置します。」を含み、サンプルである旨を画面上で明記しています。`default` は「サンプル作品 01 / 02 / 03」（各概要・詳細・担当・期間・タグを持ち、外部リンクは `null` で「リンク準備中（サンプル）」表示）、`empty` は作品 0 件、`long-content` は長文タイトル・長いタグ・`<script>alert('portfolio-sample')</script>`（テキスト表示確認）を含む 5 件です。
 
 個人情報、実際のチャット履歴、架空の受賞歴、第三者のロゴや作品を初期データへ入れません。

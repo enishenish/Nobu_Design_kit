@@ -2,8 +2,9 @@ import { isChannelId, isChatScenario } from '../features/chat/chatTypes.ts'
 import type { ChannelId, ChatScenario } from '../features/chat/chatTypes.ts'
 import { isLogsScenario } from '../features/logs/logsTypes.ts'
 import type { LogsScenario } from '../features/logs/logsTypes.ts'
+import { isPortfolioScenario } from '../features/portfolio/portfolioTypes.ts'
 
-export const previewScreens = ['components', 'chat', 'logs'] as const
+export const previewScreens = ['components', 'chat', 'logs', 'portfolio'] as const
 export type ThemePreference = 'dark' | 'light' | 'system'
 export type PreviewScreen = typeof previewScreens[number]
 export type PreviewChange =
@@ -27,23 +28,19 @@ export function readPreviewLocation(href: string) {
   const rawScenario = url.searchParams.get('scenario') ?? 'default'
   const rawChannel = url.searchParams.get('channel') ?? 'design'
   const rawTheme = url.searchParams.get('theme')
-  const activeScreen: PreviewScreen = requestedScreen === 'chat'
-    ? 'chat'
-    : requestedScreen === 'logs'
-      ? 'logs'
-      : 'components'
+  const activeScreen: PreviewScreen = isPreviewScreen(requestedScreen) ? requestedScreen : 'components'
   const scenario: ChatScenario | LogsScenario = activeScreen === 'chat' && isChatScenario(rawScenario)
     ? rawScenario
     : activeScreen === 'logs' && isLogsScenario(rawScenario)
       ? rawScenario
-      : 'default'
+      : activeScreen === 'portfolio' && isPortfolioScenario(rawScenario)
+        ? rawScenario
+        : 'default'
   const validChannel = isChannelId(rawChannel)
   const validTheme = isTheme(rawTheme)
   const channelId: ChannelId = validChannel ? rawChannel : 'design'
   const messages: string[] = []
-  if (requestedScreen === 'portfolio') {
-    messages.push('この画面は未実装です。部品一覧を表示しています。')
-  } else if (requestedScreen !== activeScreen) {
+  if (requestedScreen !== activeScreen) {
     messages.push('画面の指定を確認できないため、部品一覧を表示しています。')
   }
   if (rawScenario !== scenario) messages.push('この画面では標準シナリオを表示します。')
@@ -54,6 +51,8 @@ export function readPreviewLocation(href: string) {
     messages.push('チャンネルの指定は部品一覧には適用されません。')
   } else if (activeScreen === 'logs' && url.searchParams.has('channel')) {
     messages.push('チャンネルの指定はログ・グラフには適用されません。')
+  } else if (activeScreen === 'portfolio' && url.searchParams.has('channel')) {
+    messages.push('チャンネルの指定はプロフィール・作品には適用されません。')
   } else if (activeScreen === 'chat' && !validChannel) {
     messages.push('チャンネルの指定を確認できないため、designを表示しています。')
   }

@@ -55,6 +55,14 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/features/portfolio/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: ['**/app/**', '**/preview/**', '**/features/chat/**', '**/features/logs/**'],
+      }],
+    },
+  },
+  {
     files: ['**/*.{js,mjs}'],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },
