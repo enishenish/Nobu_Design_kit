@@ -12,13 +12,13 @@
 
 ## 変更
 
-- [ChannelList](../src/features/chat/ChannelList/ChannelList.tsx)は共通Buttonを使い、選択中をprimaryのカット付き枠に変更。左上4px・右下12px、通常2px、半透明面と独立したfocusを共用する。選択切替でbuttonを置き換えずfocusを保つ。
-- [Button](../src/ui/Button/Button.tsx)にappearance=quietを追加。未選択の通常時は輪郭・面を隠し、hover・focus・押下で既存のSecondary表現を出す。既存のButtonはoutlinedのまま。
-- 左の「チャンネル」見出しへ中立色の下線、本文との間へ中立色の単線を追加。狭幅では上下の区切りに変える。[ChannelListのCSS](../src/features/chat/ChannelList/ChannelList.module.css) / [配置](../src/features/chat/ChatScreen/ChatScreen.module.css)
+- [ChannelList](../../src/features/chat/ChannelList/ChannelList.tsx)は共通Buttonを使い、選択中をprimaryのカット付き枠に変更。左上4px・右下12px、通常2px、半透明面と独立したfocusを共用する。選択切替でbuttonを置き換えずfocusを保つ。
+- [Button](../../src/ui/Button/Button.tsx)にappearance=quietを追加。未選択の通常時は輪郭・面を隠し、hover・focus・押下で既存のSecondary表現を出す。既存のButtonはoutlinedのまま。
+- 左の「チャンネル」見出しへ中立色の下線、本文との間へ中立色の単線を追加。狭幅では上下の区切りに変える。[ChannelListのCSS](../../src/features/chat/ChannelList/ChannelList.module.css) / [配置](../../src/features/chat/ChatScreen/ChatScreen.module.css)
 - 未読は `› 未読 2 ‹` のバッジ、件数は太字の等幅数字。背景と記号はSecondary基調、文字は本文色。色だけでなく文言・形・数字で示し、括弧記号だけを読み上げから外す。
 - 狭幅の標準selectは維持し、その上に合計未読数を表示する。開いたチャンネルの未読は0になり、全件読んだらバッジを消す。バッジの消去で行が縮まない最小高さを確保。
-- [tokens.css](../src/styles/tokens.css)へunreadの面・記号・文字という3つの参照トークンを追加。新しいHEXなし。面は既存の16%着色を使用する。
-- [色検査](../scripts/check-contrast.mjs)にバッジ文字と選択項目の補助文字12組を追加。未選択項目のhover/pressed着色に重なるバッジ面も合成して検査する。
+- [tokens.css](../../src/styles/tokens.css)へunreadの面・記号・文字という3つの参照トークンを追加。新しいHEXなし。面は既存の16%着色を使用する。
+- [色検査](../../scripts/check-contrast.mjs)にバッジ文字と選択項目の補助文字12組を追加。未選択項目のhover/pressed着色に重なるバッジ面も合成して検査する。
 
 ## 確認結果
 
@@ -51,13 +51,13 @@
 
 | 画像 | テーマ・シナリオ | viewport |
 |---|---|---|
-| [Dark](screenshots/channel-revision-dark.png) | default / design選択、general未読2・release未読1 | 1440×1000 |
-| [Light](screenshots/channel-revision-light.png) | default / design選択とキーボードfocus | 1440×1000 |
-| [Light 768](screenshots/channel-revision-light-768.png) | send-error / design選択、未読あり | 768×1024 |
-| [Dark 320](screenshots/channel-revision-dark-320.png) | default / 合計未読3、会話focus | 320×844 |
+| [Dark](../screenshots/channel-revision-dark.png) | default / design選択、general未読2・release未読1 | 1440×1000 |
+| [Light](../screenshots/channel-revision-light.png) | default / design選択とキーボードfocus | 1440×1000 |
+| [Light 768](../screenshots/channel-revision-light-768.png) | send-error / design選択、未読あり | 768×1024 |
+| [Dark 320](../screenshots/channel-revision-dark-320.png) | default / 合計未読3、会話focus | 320×844 |
 
 ## 未確認・次の範囲
 
-判断をD33として[decisions.md](../docs/decisions.md)へ記録した。P2第2回のURL・履歴全経路と実機確認は引き続き残る。[第1回の残件と手順](p2-core-2026-09-17.md)を参照。
+判断をD33として[decisions.md](../../docs/decisions.md)へ記録した。P2第2回のURL・履歴全経路と実機確認は引き続き残る。[第1回の残件と手順](p2-core-2026-09-17.md)を参照。
 
 今回の形状変更は、実ブラウザー200%で両テーマの選択枠・未読・selectを確認し、OSのforced colorsで選択/未読/focusの識別を、読み上げでチャンネル名と件数を確認する。必要な環境が使える時点で結果を追記する。

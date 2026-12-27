@@ -14,11 +14,11 @@
 
 | 指摘 | 更新内容 |
 |---|---|
-| T1: 固定データ資料が実装前の説明 | [fixtures.md](../docs/fixtures.md) にP1の実装済みデータと保存デモの配置を記載。P2–P4の計画と分けた |
-| T2: 現行と将来のリセット動作が混在 | [interactions.md](../docs/interactions.md) と [preview.md](../docs/preview.md) にP1の入力・タイマー初期化、components / defaultへの正規化、channel削除、theme維持を記載。P2以降の履歴・リセットは計画と明記した |
-| T3: 過去の画像・件数が現在地と混在 | [README](../README.md)、[plan.md](../docs/plan.md)、[source-status.md](../docs/source-status.md)、[acceptance.md](../docs/acceptance.md)、[visual-reference.md](../docs/visual-reference.md) を現行と履歴に整理。現行のSecondary画像と188組の検査へ案内した |
+| T1: 固定データ資料が実装前の説明 | [fixtures.md](../../docs/fixtures.md) にP1の実装済みデータと保存デモの配置を記載。P2–P4の計画と分けた |
+| T2: 現行と将来のリセット動作が混在 | [interactions.md](../../docs/interactions.md) と [preview.md](../../docs/preview.md) にP1の入力・タイマー初期化、components / defaultへの正規化、channel削除、theme維持を記載。P2以降の履歴・リセットは計画と明記した |
+| T3: 過去の画像・件数が現在地と混在 | [README](../../README.md)、[plan.md](../../docs/plan.md)、[source-status.md](../../docs/source-status.md)、[acceptance.md](../../docs/acceptance.md)、[visual-reference.md](../../docs/visual-reference.md) を現行と履歴に整理。現行のSecondary画像と188組の検査へ案内した |
 
-[decisions.md](../docs/decisions.md) は判断時点の履歴であることを補足しました。新しいデザイン判断はありません。過去の報告・検査結果・画像は保持し、更新前の文書点検には今回の対応記録へのリンクを追加しました。[FILES.md](../FILES.md) も更新しています。
+[decisions.md](../../docs/decisions.md) は判断時点の履歴であることを補足しました。新しいデザイン判断はありません。過去の報告・検査結果・画像は保持し、更新前の文書点検には今回の対応記録へのリンクを追加しました。[FILES.md](../../FILES.md) も更新しています。
 
 コミットには、以前の依頼で実装・検査した半透明ボタン、4 / 6 / 12pxのカット、Dark背景、Lightの識別改善、フォームと24px間隔、Secondaryの役割トークン、UIと状態処理の分離、重複整理、その資料・画像・検査記録を含めます。実装側の詳細と確認範囲は [Secondary整理の記録](secondary-cleanup-2026-09-17.md) および各変更時点の記録にあります。
 
@@ -53,6 +53,6 @@
 ## 判断と残件
 
 - [構造点検](structure-review-2026-09-17.md) のS1（未実装ハッシュからスキップリンクで移動すると入力を失う）とS2（Lightの同値トークン2件）は未修正です。再現手順と修正候補は同記録にあります。
-- 200%のブラウザー拡大、OSのforced colors / reduced motion、スクリーンリーダー、別ブラウザー、押下を保持した状態の見た目、保存失敗・OSテーマの動的変更は未確認です。対応する実機で [acceptance.md](../docs/acceptance.md) と [Secondary整理の記録](secondary-cleanup-2026-09-17.md) の手順に従って確認します。
+- 200%のブラウザー拡大、OSのforced colors / reduced motion、スクリーンリーダー、別ブラウザー、押下を保持した状態の見た目、保存失敗・OSテーマの動的変更は未確認です。対応する実機で [acceptance.md](../../docs/acceptance.md) と [Secondary整理の記録](secondary-cleanup-2026-09-17.md) の手順に従って確認します。
 - 日本語IMEの送信検査はP2実装後に、実機で変換中と確定時のCtrl/Cmd+Enterを確認します。P1のテキスト入力確認を送信検査の代わりにはしません。
 - 次の範囲はS1/S2の修正とP1の残りの実機確認、その後にP2です。今回の文書更新で修正・確認済みとは扱いません。

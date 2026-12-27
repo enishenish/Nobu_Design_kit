@@ -52,10 +52,10 @@
 
 | 画像 | 条件 |
 |---|---|
-| [Dark desktop](screenshots/outline-dark-desktop.png) | 1440×900 CSS px、パネル・タイトル帯・透明ボタン |
-| [Light desktop](screenshots/outline-light-desktop.png) | 1440×900 CSS px、透明ボタン・hover |
-| [Dark 320](screenshots/outline-dark-320.png) | 320×844 CSS px、長いラベルとfocus |
-| [Light 320](screenshots/outline-light-320.png) | 320×844 CSS px、長いラベルとfocus |
+| [Dark desktop](../screenshots/outline-dark-desktop.png) | 1440×900 CSS px、パネル・タイトル帯・透明ボタン |
+| [Light desktop](../screenshots/outline-light-desktop.png) | 1440×900 CSS px、透明ボタン・hover |
+| [Dark 320](../screenshots/outline-dark-320.png) | 320×844 CSS px、長いラベルとfocus |
+| [Light 320](../screenshots/outline-light-320.png) | 320×844 CSS px、長いラベルとfocus |
 
 ## 未確認と次の範囲
 

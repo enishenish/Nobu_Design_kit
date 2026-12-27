@@ -1,6 +1,6 @@
 # 固定データ仕様
 
-P1の部品一覧は実装済みです。初期入力、配色見本、操作結果の文言、状態見本は [galleryContent.ts](../src/preview/ComponentGallery/galleryContent.ts)、保存デモは [useGalleryDemo.ts](../src/preview/ComponentGallery/useGalleryDemo.ts) にあります。実在ユーザーのデータは含めません。
+P1の部品一覧は実装済みです。初期入力、配色見本、操作結果の文言、状態見本は [galleryContent.ts](../src/preview/ComponentGallery/galleryContent.ts)、保存デモは [useGalleryDemo.ts](../src/preview/ComponentGallery/useGalleryDemo.ts) にあります。`07 Controls` のサウンド設定見本（ビットレート候補・波形サンプル・書き出し進捗デモの初期値）は [ControlLab.tsx](../src/preview/ControlLab/ControlLab.tsx) 内に保持しています。実在ユーザーのデータは含めません。
 
 チャットの固定データはP2第1回で[chatFixtures.ts](../src/features/chat/chatFixtures.ts)へ、ログ・グラフの固定データはP3で[logsFixtures.ts](../src/features/logs/logsFixtures.ts)へ、自己紹介・作品の固定データはP4で[portfolioFixtures.ts](../src/features/portfolio/portfolioFixtures.ts)へ実装しました。初期化ごとに独立した配列・オブジェクトを作り、操作で原本を書き換えません。
 

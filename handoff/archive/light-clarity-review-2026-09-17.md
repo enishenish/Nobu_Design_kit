@@ -60,9 +60,9 @@ Fieldはdisabled属性に応じて、専用の中立面、破線、ラベル内�
 
 | 画像 | テーマ・状態 | viewport | ブラウザー・書体 |
 |---|---|---|---|
-| [Light改善](screenshots/light-clarity-desktop.png) | Light、通常の主ボタンと変更不可入力 | 1440×900 CSS px | Codex内蔵、OS標準sans-serif |
-| [Dark確認](screenshots/light-clarity-dark.png) | Dark、変更不可入力 | 1440×900 CSS px | 同上 |
-| [Light狭幅](screenshots/light-clarity-320.png) | Light、メッセージのfocusと変更不可表示 | 320×900 CSS px | 同上 |
+| [Light改善](../screenshots/light-clarity-desktop.png) | Light、通常の主ボタンと変更不可入力 | 1440×900 CSS px | Codex内蔵、OS標準sans-serif |
+| [Dark確認](../screenshots/light-clarity-dark.png) | Dark、変更不可入力 | 1440×900 CSS px | 同上 |
+| [Light狭幅](../screenshots/light-clarity-320.png) | Light、メッセージのfocusと変更不可表示 | 320×900 CSS px | 同上 |
 
 ブラウザーUIの倍率は取得できていません。上記はviewport寸法の検証であり、200%拡大の代替ではありません。Dark狭幅も実画面で確認しましたが、追加画像は保存していません。
 

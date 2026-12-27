@@ -12,9 +12,9 @@
 
 ## 変更内容
 
-- [App.tsx](../src/app/App.tsx)（S1修正）: スキップリンク「部品一覧へ移動」の `onClick` で `event.preventDefault()` を呼び、URLハッシュ変更による `ComponentGallery` の再マウントを防ぎつつ、`#components` への `focus()` と `scrollIntoView()` を行うよう修正。
-- [tokens.css](../src/styles/tokens.css)（S2修正）: `:root[data-theme='light']` 内で `:root` と同値重複していた `--color-primary-surface: #ff9b4f;` と `--color-on-primary: #301a0a;` を削除し、`:root` からの継承へ一本化。
-- 文書更新: [README.md](../README.md)、[plan.md](../docs/plan.md)、[preview.md](../docs/preview.md)、[source-status.md](../docs/source-status.md)、[acceptance.md](../docs/acceptance.md) に S1・S2 解消済みの状況を反映（過去の報告ファイルは変更せず保持）。
+- [App.tsx](../../src/app/App.tsx)（S1修正）: スキップリンク「部品一覧へ移動」の `onClick` で `event.preventDefault()` を呼び、URLハッシュ変更による `ComponentGallery` の再マウントを防ぎつつ、`#components` への `focus()` と `scrollIntoView()` を行うよう修正。
+- [tokens.css](../../src/styles/tokens.css)（S2修正）: `:root[data-theme='light']` 内で `:root` と同値重複していた `--color-primary-surface: #ff9b4f;` と `--color-on-primary: #301a0a;` を削除し、`:root` からの継承へ一本化。
+- 文書更新: [README.md](../../README.md)、[plan.md](../../docs/plan.md)、[preview.md](../../docs/preview.md)、[source-status.md](../../docs/source-status.md)、[acceptance.md](../../docs/acceptance.md) に S1・S2 解消済みの状況を反映（過去の報告ファイルは変更せず保持）。
 
 ## コマンド
 

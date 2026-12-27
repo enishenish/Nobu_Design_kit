@@ -1,6 +1,6 @@
 # 共通部品の最小契約
 
-P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソースはsrc/uiとsrc/preview/ComponentGalleryにあります。以下の最小契約を初版に適用しています。
+共通UI部品（Button、Panel、Field、ControlFrame、Status、および括弧UI部品 Bracket / Checkbox / Radio / Switch / Slider / Progress）を実装済みです。ソースは `src/ui/`、見本は `src/preview/ComponentGallery` と `src/preview/ControlLab` にあります。以下の最小契約を適用しています。
 
 ## 共通実装規約
 
@@ -12,10 +12,10 @@ P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソ�
 ## Button
 
 - ネイティブbuttonを使用。既定のtypeはbutton、送信操作で明示的にsubmitを指定する。
-- variantは primary / secondary / danger。面は役割色の半透明着色。primaryはオレンジ、secondaryは中立色、dangerは赤い文字・輪郭。左上4px・右下12pxをカットする。
-- appearanceはoutlined（既定）/ quiet。quietは非操作時の面と輪郭を隠し、hover・キーボードfocus・押下では通常の役割色を表示する。チャンネル一覧の未選択項目に使い、選択項目はprimaryのoutlinedを使う。カット描画をfeatureへ複製しない。
+- variantは primary / secondary / danger。面は役割色の `color-mix()` ベース面と上端3pxシマー・左右4pxリム・右下8px斜辺ハイライトによる多層の外縁リム半透明仕上げ（`disabled` 時は均一な3%中立色面へフォールバック）。primaryはオレンジ、secondaryは中立色、dangerは赤い文字・輪郭。左上4px・右下12pxをカットする。
+- appearanceはoutlined（既定）/ quiet。quietは非操作時の面（ベース・リム・斜辺・シマーすべて0%）と輪郭を隠し、hover・キーボードfocus・押下では外縁リム付きの役割色を表示する。チャンネル一覧の未選択項目に使い、選択項目はprimaryのoutlinedを使う。カット描画をfeatureへ複製しない。
 - primary / secondaryの面・輪郭・文字は別トークン。Lightのprimaryは明るいオレンジの輪郭と本文色の文字、Darkはオレンジの輪郭と文字を使う。secondaryは中立色の着色・輪郭と本文色。Color systemの役割名・用途別見本と対応させる。
-- 通常・hover/focus・押下で着色を濃くし、輪郭も2px / 3px / 4pxにする。両テーマで確認する。focusは独立した青緑の外枠を併用。文字・輪郭は着色と配置先の面を合成した実際の背景に対して検査する。
+- 通常・hover/focus・押下でベース着色と輪郭（2px / 3px / 4px）を変化させ、hover/focus時はリム・シマーを強調し、押下時はベースを深めてリム・シマーを抑える。両テーマで確認する。focusは独立した青緑の外枠を併用、`forced-colors`・`reduced-motion`（`--motion-short: 0ms`）に対応する。文字・輪郭は着色と配置先の面を合成した実際の背景に対して検査する。
 - disabled、busy、標準button属性を受ける。busy時は二重実行を防ぎ「送信中…」等の名前を示す。
 - キーボードフォーカスを外側へ表示する。カットは装飾層で行い、疑似要素でクリックを妨げない。
 - 任意HEX、任意カット量、任意発光等のpropsは公開しない。サイズ分岐は実需要が出てから増やす。
@@ -48,13 +48,20 @@ P1のButton、Panel、Field、Statusと部品一覧を実装済みです。ソ�
 - 通常の結果は穏やかなライブ通知、対応が必要な失敗は明瞭な通知を検討する。再描画で同じ通知を連呼させない。
 - 装飾用アイコンは読み上げから外し、文言だけでも意味が伝わるようにする。
 
+## 括弧と光のライン部品（Bracket / Checkbox / Radio / Switch / Slider / Progress）
+
+D40により `src/ui/` へ追加した操作・進捗部品群です。すべて標準HTML要素と React 19 `ComponentProps` を基盤とし、ルート要素へ `className` を付与して各 `Props` 型をエクスポートします。`forced-colors` および `reduced-motion`（`--motion-control: 0ms`）に対応します。
+
+- **Bracket**: 左右括弧の共通装飾ラッパー（`ComponentProps<'span'>`、`BracketProps`）。
+- **Checkbox**: ネイティブ `input[type="checkbox"]` と `Bracket` によるチェックボックス（`label`、`indeterminate`、`boxClassName`、`disabled`、`CheckboxProps`）。部品一覧 `07 Controls` に加え、P3 `SeriesChart` の系列選択でも共通利用します。
+- **Radio**: ネイティブ `input[type="radio"]` を使い、行全体と補助値（`detail`）を `Bracket` で囲むラジオ選択（`label`、`detail`、`RadioProps`）。
+- **Switch**: `input[type="checkbox"][role="switch"]` によるトグルスイッチ（`label`、`onLabel` / `offLabel`、`locked` 時の鍵アイコン＋`disabled`、`SwitchProps`）。
+- **Slider**: `input[type="range"]` と `<output>` を組み合わせたスライダー（`label`、`value`、`min` / `max` / `step`、`unit`、`showTicks` による5%刻み21目盛り、`tickLabels`、`SliderProps`）。
+- **Progress**: `role="progressbar"` を持つ進捗バー（`value`、`max`、`label`、`statusText`、`complete` 完了時の成功色切替、`showPercent`、`ProgressProps`）。
+
 ## 用途固有として始める部品
 
 P2第1回でChatScreen / ChannelList / MessageList / MessageComposerを[src/features/chat](../src/features/chat/ChatScreen/ChatScreen.tsx)に実装しました。ChatScreenは状態と配置、ChannelListは選択・未読・送信状態、MessageListは本文とスクロール、MessageComposerは入力・送信・IME抑止・条件付きフォーカス復帰を担当します。本文を1件ずつPanelで囲みません。
-
-## 括弧と光のライン部品（Bracket / Checkbox / Radio / Switch / Slider / Progress）
-
-D40により `src/ui/` へ追加した操作・進捗部品群です。左右の括弧（`Bracket`）を共通装飾層とし、Checkbox（選択・`indeterminate`・`disabled`）、Radio（行全体と補助値の括弧囲み）、Switch（`role="switch"`・`locked` 鍵表示）、Slider（5%刻み目盛り・縦線つまみ）、Progress（先端ハイライト・完了時 `complete` 成功色）を提供します。すべて標準HTML要素と `ComponentProps` を基盤とし、`forced-colors`・`reduced-motion`（`--motion-control: 0ms`）に対応します。
 
 狭幅のチャンネル選択は標準selectです。MessageComposerはFieldのtextareaとref、Buttonのbusy、Statusの失敗表示を使います。送信中だけ入力をdisabledにし、通信失敗を入力不正としてaria-invalidにしません。失敗説明はaria-describedbyで接続し、動的な通知はchat側で管理します。読み上げの実機受入は残っています。
 
@@ -62,7 +69,7 @@ D40により `src/ui/` へ追加した操作・進捗部品群です。左右の
 
 チャットの見出し下線と列間（狭幅では上下）の区切りはPanelの枠までつなぎます。内容の余白は共有panel-paddingで保持します。
 
-LogsScreen / LogFilter / LogTable / SeriesChartはP3で[src/features/logs](../src/features/logs/LogsScreen/LogsScreen.tsx)へ、PortfolioScreen / ProfileHero / WorksSection / WorkCardはP4で[src/features/portfolio](../src/features/portfolio/PortfolioScreen/PortfolioScreen.tsx)へ実装しました。見た目が似ているだけでuiへ移しません。
+LogsScreen / LogFilter / LogTable / SeriesChartはP3で[src/features/logs](../src/features/logs/LogsScreen/LogsScreen.tsx)へ（`SeriesChart` の系列選択は共通 `Checkbox` を利用）、PortfolioScreen / ProfileHero / WorksSection / WorkCardはP4で[src/features/portfolio](../src/features/portfolio/PortfolioScreen/PortfolioScreen.tsx)へ実装しました。見た目が似ているだけでuiへ移しません。
 
 ## 部品一覧で確認するもの
 
@@ -72,5 +79,6 @@ LogsScreen / LogFilter / LogTable / SeriesChartはP3で[src/features/logs](../sr
 | Field | 通常、説明付き、エラー、disabled、textarea、長文 | 入力、ラベルの関連、フォーカス |
 | Panel | 16px/24pxの余白、長文、内部に操作を含むもの | カットからのはみ出し、拡大時の欠け |
 | Status | 各状態と文言 | 色を見なくても意味が伝わるか |
+| 07 Controls（Checkbox / Radio / Switch / Slider / Progress） | 親子 `indeterminate`、Radio、Switch（`locked` 含む）、Slider、Progress（再開 / 一時停止 / 完了） | キーボード操作、状態属性、現在値と完了表示の変化 |
 
 すべて両テーマで確認します。見せかけのhoverクラスやフォーカス枠の静止画だけで操作検査を代用しません。

@@ -1,10 +1,10 @@
 # 受入条件
 
-P2（チャット）・P3（ログ・グラフ）・P4（自己紹介・作品表示）を実装し、`test:chat` 25件・`test:logs` 8件・`test:portfolio` 6件・色218組・Orca内蔵ブラウザーでの主要操作と4幅×両テーマを確認済みです。確認結果・環境・未確認は [P4の記録](../handoff/p4-portfolio-2026-12-25.md)（P3は [P3の記録](../handoff/p3-logs-2026-12-25.md)、P2は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）を参照してください。純粋関数テストの合格を、実機受入完了と混同しません。
+P1–P4および共通括弧UI部品（`Bracket` / `Checkbox` / `Radio` / `Switch` / `Slider` / `Progress`）を実装し、`test:chat` 25件・`test:logs` 8件・`test:portfolio` 6件・色240組・Orca内蔵ブラウザーでの主要操作と4幅×両テーマを確認済みです。確認結果・環境・未確認は [括弧UIの記録](../handoff/controls-bracket-2026-12-26.md)（[240組の色検査](../handoff/contrast-controls-2026-12-26.md)、[P4の記録](../handoff/p4-portfolio-2026-12-25.md)、[P3の記録](../handoff/p3-logs-2026-12-25.md)、[P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）を参照してください。純粋関数テストの合格を、実機受入完了と混同しません。
 
-P1の見た目・主要操作・188組の色検査は [Secondary整理時の実施記録](../handoff/secondary-cleanup-2026-09-17.md)、当時の文書更新とコマンド再検査は [文書更新の記録](../handoff/document-update-2026-09-17.md) に残しています。`U02` 押下状態・`X03` OS動的切替・`X05` 4幅×両テーマ・`X08` `reduced-motion` も [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) で確認済みです。実機IME（`C05`）、200%拡大（`X06`）、`forced-colors`（`X08`）、スクリーンリーダー（`X09`）等は実機確認待ちとして引き継ぎます。
+P1の見た目・主要操作・`U02` 押下状態・`X03` OS動的切替・`X05` 4幅×両テーマ・`X08` `reduced-motion` は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) および [構造整理の記録](../handoff/refactoring-conventions-2026-12-24.md) で確認済みです。実機IME（`C05`）、200%拡大（`X06`）、Windows `forced-colors`（`X08`）、スクリーンリーダー（`X09`）、補助ブラウザー（Firefox / Safari）等は実機確認待ちとして引き継ぎます。
 
-変更時点の履歴として、[フォームと間隔](../handoff/form-spacing-revision-2026-09-17.md)、[Light改善](../handoff/light-clarity-review-2026-09-17.md)、[着色と背景](../handoff/tint-revision-2026-09-17.md)、[輪郭](../handoff/outline-revision-2026-09-17.md)、[P0/P1初版](../handoff/implementation-report-2026-09-17.md) の記録を保持しています。過去の画像・件数を現行の基準へ読み替えません。
+過去のP0/P1/P2中間記録および過去時点のコントラスト検査表は [アーカイブ索引](../handoff/archive/README.md) に保管しています。過去の画像・件数を現行の基準へ読み替えません。
 
 以下は受入条件であり、全項目が合格したという記録ではありません。実装段階に該当する項目を検査し、PASS / FAIL / 未確認 / 対象外と根拠を報告します。未実装段階の項目は対象外とし、全段階を毎回テストしません。
 
@@ -23,20 +23,20 @@ P1の見た目・主要操作・188組の色検査は [Secondary整理時の実�
 
 | ID | 確認と完了条件 |
 |---|---|
-| U01 | Button / Panel / Field / Statusを両テーマで表示できる |
+| U01 | Button / Panel / Field / Status および括弧UI部品（Bracket / Checkbox / Radio / Switch / Slider / Progress / `07 Controls`）を両テーマで表示できる |
 | U02 | ボタンは半透明の着色と太めの輪郭。主操作はオレンジ、副操作は中立色のSecondary。Primary / Secondaryの面・輪郭・文字トークンと配色見本が一致する。hover/focus・押下で着色が濃くなる。通常2px / hover・focus 3px / 押下4pxを両テーマで比較し、黄色への変化や発光を使わない |
 | U03 | ボタン左上4px・右下12px、パネル・カード四隅6px、フォーム四隅4pxの輪郭に欠けがない。タイトルは枠内上部。入力本体は切り抜かず、textareaのリサイズに枠が追従する |
 | U04 | Tab順が自然で、各操作のフォーカスが明瞭。カット・overflowで欠けない |
 | U05 | ラベルが入力と関連付けられ、エラーが入力に接続される。変更不可は専用面・補助本文色・実線・鍵付き表示で区別し、理由の説明を関連付ける。破線は使わない |
 | U06 | disabled/busy時の操作を抑止し、ボタンの役割・名前が分かる |
 | U07 | 普通の本文は4.5:1、必要な操作輪郭は3:1を基準に、実際の背景と状態の組合せを記録する。半透明ボタンは配置先と着色を合成した色で文字・輪郭を検査する |
-| U08 | 長い中立線、装飾制限、日英の字間を守り、常時発光や多重フレームがない |
+| U08 | 長い中立線、装飾制限、日英の字間を守り、パネルやボタンの常時発光や多重フレームがない（括弧UI小部品の控えめな光彩はD40参照） |
 
 数値検査の根拠: [文字](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)、[非テキスト](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)。装飾区切りまで一律に3:1を要求するものではありません。
 
 ## P2: チャット
 
-第1回後の選択枠・区切り・未読バッジの追加調整は [チャンネル表示の記録](../handoff/channel-revision-2026-09-17.md) を参照してください。
+第1回後の選択枠・区切り・未読バッジの追加調整は [チャンネル表示の記録](../handoff/archive/channel-revision-2026-09-17.md) を参照してください。
 
 | ID | 手順と期待結果 |
 |---|---|

@@ -20,22 +20,22 @@
 
 ### T1: 固定データ仕様に「ソースコードを含まない」と残っている
 
-[fixtures.md](../docs/fixtures.md) の3行は、引き継ぎ一式にソースコードを含めないと説明しています。現在はP0/P1が実装済みで、[galleryContent.ts](../src/preview/ComponentGallery/galleryContent.ts) に初期入力・配色・結果表示・状態見本があります。
+[fixtures.md](../../docs/fixtures.md) の3行は、引き継ぎ一式にソースコードを含めないと説明しています。現在はP0/P1が実装済みで、[galleryContent.ts](../../src/preview/ComponentGallery/galleryContent.ts) に初期入力・配色・結果表示・状態見本があります。
 
 この文書はP2–P4で使う固定データの計画と明示し、P1のデータ配置を案内するのが実装に合います。「実在ユーザーのデータを含めない」という方針はそのまま維持できます。
 
 ### T2: リセットの説明で、現在の実装と将来案の適用範囲が曖昧
 
-[interactions.md](../docs/interactions.md) の「保存とリセット」は、現在の画面・シナリオを維持すると説明しています。現行P1の [App.tsx](../src/app/App.tsx) はリセット時にreplacePreviewUrl(preference, true)を呼び、[previewState.ts](../src/app/previewState.ts) は#components / scenario=defaultへ正規化し、channelを除去します。themeは維持します。
+[interactions.md](../../docs/interactions.md) の「保存とリセット」は、現在の画面・シナリオを維持すると説明しています。現行P1の [App.tsx](../../src/app/App.tsx) はリセット時にreplacePreviewUrl(preference, true)を呼び、[previewState.ts](../../src/app/previewState.ts) は#components / scenario=defaultへ正規化し、channelを除去します。themeは維持します。
 
-通常のcomponents / defaultでは差は見えませんが、例えば `/?theme=dark&scenario=empty&channel=design#chat` からリセットすると、元の画面・シナリオは維持されません。[preview.md](../docs/preview.md) の「P0/P1で確定した境界」は、この実装と一致しています。
+通常のcomponents / defaultでは差は見えませんが、例えば `/?theme=dark&scenario=empty&channel=design#chat` からリセットすると、元の画面・シナリオは維持されません。[preview.md](../../docs/preview.md) の「P0/P1で確定した境界」は、この実装と一致しています。
 
 interactions.mdの同一シナリオ維持をP2以降の計画として区切り、現在のP1はpreview.mdの正規化動作と明示すれば、両方を矛盾なく残せます。preview.mdのchat / logs / portfolioのシナリオ表も、未実装の計画と表の近くに明示すると読み違いを減らせます。将来仕様を現行実装に合わせて削除する必要はありません。
 
 ### T3: 古い検査・画像を「最新」「現在」と案内する箇所がある
 
-- [source-status.md](../docs/source-status.md) の45・47行は、188組のSecondary整理と、それ以前の182組のフォーム整理の両方を「最新記録」と案内しています。49行ではさらに古い透明ボタンの画像を「現在の検査と画像」としています。
-- [visual-reference.md](../docs/visual-reference.md) の70行は、半透明着色・フォームカット・Secondary整理より前のoutline画像を「最新の形状調整」としています。現行画面の配色見本は [secondary-dark-desktop.png](screenshots/secondary-dark-desktop.png) / [secondary-light-desktop.png](screenshots/secondary-light-desktop.png) にあります。
+- [source-status.md](../../docs/source-status.md) の45・47行は、188組のSecondary整理と、それ以前の182組のフォーム整理の両方を「最新記録」と案内しています。49行ではさらに古い透明ボタンの画像を「現在の検査と画像」としています。
+- [visual-reference.md](../../docs/visual-reference.md) の70行は、半透明着色・フォームカット・Secondary整理より前のoutline画像を「最新の形状調整」としています。現行画面の配色見本は [secondary-dark-desktop.png](../screenshots/secondary-dark-desktop.png) / [secondary-light-desktop.png](../screenshots/secondary-light-desktop.png) にあります。
 - README、plan、acceptanceにも時点を限定しない「最新」の表現が複数あります。数値の履歴自体は誤りではありませんが、現在の基準画像・検査を選ぶ入口として曖昧です。
 
 現在の実装・検査への入口を先に示し、それ以前は「フォーム変更時」「輪郭変更時」「初版」と呼ぶのが適切です。過去の70 / 62 / 176 / 182組や旧HEXを、現在の188組へ書き換えるべきではありません。

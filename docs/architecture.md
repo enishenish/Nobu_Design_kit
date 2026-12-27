@@ -1,6 +1,6 @@
 # アーキテクチャ案
 
-単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。P0/P1のapp / styles / ui / preview、P2のfeatures/chat、P3のfeatures/logs、P4のfeatures/portfolioを実装済みです。public/fontsは未作成です。
+単一Viteプロジェクトに共通UI、用途別モック、確認用画面を置きます。P0/P1のapp / styles / ui / preview、P2のfeatures/chat、P3のfeatures/logs、P4のfeatures/portfolio、およびD40の括弧UI部品・`ControlLab`を実装済みです。public/fontsは未作成です。
 
 ## 技術と依存
 
@@ -26,13 +26,14 @@ UIライブラリ、Tailwind等のCSSフレームワーク、Sass、CSS-in-JS、
 | src/main.tsx | 起動とグローバルスタイルの取り込み |
 | src/app/ | 画面選択、限定的なURL解釈、テーマの適用 |
 | src/styles/ | tokens.css、最小リセット、基本文字組み |
-| src/ui/Button/等 | TSXとCSS Moduleを隣接。機能データを持たない共通部品 |
+| src/ui/Button/等 | TSXとCSS Moduleを隣接。機能データを持たない共通部品（Button / Panel / Field / ControlFrame / Status / Bracket / Checkbox / Radio / Switch / Slider / Progress） |
 | src/features/chat/ | ChatScreen、専用部品、状態、固定データ、モック処理 |
-| src/features/logs/ | ログ・グラフ、検索、絞り込み、固定データ |
+| src/features/logs/ | ログ・グラフ、検索、絞り込み、固定データ（`SeriesChart` は共通 `Checkbox` を利用） |
 | src/features/portfolio/ | 自己紹介、作品、用途固有レイアウト |
-| src/preview/ | ComponentGallery、シナリオ選択、確認用の操作 |
+| src/preview/ | ComponentGallery、`ControlLab`（`07 Controls`）、シナリオ選択、確認用の操作 |
 | public/fonts/ | 採用したときだけフォントとライセンスを置く |
-| docs/ | 規則、構成、受入条件、計画、判断記録 |
+| docs/ | 現行の規則、構成、受入条件、計画、判断記録 |
+| handoff/ | 現行マイルストーンの実施記録・コントラスト結果・テンプレート（`handoff/archive/` は過去の履歴保管先） |
 
 未着手featureの空ディレクトリや大量のbarrelファイルを先に作りません。共通化は同じ責務が複数箇所に現れてから行います。
 
@@ -73,10 +74,10 @@ P2では[chatState.ts](../src/features/chat/chatState.ts)が純粋な遷移、[c
 
 Appは[ChatScreen](../src/features/chat/ChatScreen/ChatScreen.tsx)へscenario / channelId / onChannelChangeを渡し、画面・シナリオ・reset keyでfeatureの寿命を管理します。themeとchannelでは再マウントしません。URLの純粋な読取・生成は[previewLocation.ts](../src/app/previewLocation.ts)、ブラウザー購読・履歴書込・テーマ保存は[previewState.ts](../src/app/previewState.ts)へ分離しています。featureはURLを読み書きしません。
 
-`npm run test:chat`はNode 24.21.0の標準node:testでTypeScriptを直接読み、状態・モック17件とURL3件を検査します。テストライブラリ・実行時依存は追加していません。hookの実際のマウント、フォーカス、IME、通知の読み上げは純粋関数テストだけでは合格にせず、[第1回の記録](../handoff/p2-core-2026-09-17.md)と第2回の実画面・実機確認へ分けます。
+Node 24の標準 `node:test` でTypeScriptを直接読み、追加のテストライブラリ・実行時依存なしで `npm run test:chat`（25件：状態・モック17件 + URL境界8件）、`npm run test:logs`（8件）、`npm run test:portfolio`（6件）を検査し、`npm run check:contrast` で240組の色検査を行います。hookの実際のマウント、フォーカス、実機IME、通知の読み上げは純粋関数テストだけでは合格にせず、各マイルストーンの実施記録（[括弧UIの記録](../handoff/controls-bracket-2026-12-26.md) / [P4の記録](../handoff/p4-portfolio-2026-12-25.md) / [P3の記録](../handoff/p3-logs-2026-12-25.md) / [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）の未確認項目へ記録します。
 
 ## ブラウザーと端末
 
 初期の主確認環境はローカルの現行Chromium系、補助で使用可能なFirefoxまたはSafari。実際のOS・ブラウザー版を実施記録に残します。特定ブラウザーだけで「全環境検証済み」としません。
 
-チャットは720px以下でチャンネル一覧を上部の標準selectへ切り替えます。独自モーダルやフォーカストラップは使いません。チャット、部品一覧はページ全体の横スクロールを避けます。200%拡大や支援設定等の未確認は実施記録に残します。
+チャットは720px以下でチャンネル一覧を上部の標準selectへ切り替えます。独自モーダルやフォーカストラップは使いません。部品一覧、チャット、ログ・グラフ（2次元表は局所スクロール）、自己紹介・作品はページ全体の横スクロールを避けます。200%拡大や支援設定等の未確認は実施記録に残します。

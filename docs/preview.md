@@ -29,7 +29,7 @@ screenはハッシュ、theme / scenario / channelはURLSearchParamsで読み取
 | logs | default / empty / long-content | P3実装・検証済み（実機受入残あり） |
 | portfolio | default / empty / long-content | P4実装・検証済み（実機受入残あり） |
 
-対象画面の未対応シナリオはdefault、chatの不明なchannelはdesignとして表示します。theme操作はthemeだけを変更し、その他の元指定を保持します。画面・シナリオ・チャンネルの明示変更では実効値からURLを組み立て、resetではreplaceStateで正規化します。同じ実効選択を選び直した場合は履歴を増やさず、URLも変更しません。この境界を含む不正値・履歴の全経路の確認は第2回の対象です。
+対象画面の未対応シナリオはdefault、chatの不明なchannelはdesignとして表示します。theme操作はthemeだけを変更し、その他の元指定を保持します。画面・シナリオ・チャンネルの明示変更では実効値からURLを組み立て、resetではreplaceStateで正規化します。同じ実効選択を選び直した場合は履歴を増やさず、URLも変更しません。不正値・履歴の全経路はP2第2回で統合確認済みです。
 
 ## テーマの優先順位
 
@@ -57,7 +57,7 @@ hashchange / popstateと、アプリ内の履歴更新通知を購読してい�
 - 「データをリセット」は現在の画面・シナリオの全データ、下書き、未読、送信状態、カウンター、スクロールを初期化する。chatは初期チャンネルdesignへ戻し、URLも合わせる。テーマと有効なシナリオは維持する。
 - リセットで送信待機中の処理をキャンセル/無効化し、後から古い結果が戻らないようにする。
 
-スキップリンクは既定のハッシュ遷移を止め、現在のmain-contentへfocusとスクロールだけを移します。元のURLやfeatureの世代を変えないため、[構造点検S1](../handoff/structure-review-2026-09-17.md) の入力初期化を解消しています。実効画面がcomponentsのままの不正ハッシュ変更でも、不正な元指定を再マウントkeyへ含めません。
+スキップリンクは既定のハッシュ遷移を止め、現在のmain-contentへfocusとスクロールだけを移します。元のURLやfeatureの世代を変えないため、[構造点検S1](../handoff/archive/structure-review-2026-09-17.md) の入力初期化を解消しています。実効画面がcomponentsのままの不正ハッシュ変更でも、不正な元指定を再マウントkeyへ含めません。
 
 上記は現行実装の契約であり、履歴連続操作・重複通知・不正URL回復・履歴で消えた要素からのフォーカス回復（`#main-content` への回復）まで [P2第2回](../handoff/p2-round2-2026-12-24.md) で統合確認済みです。実機IME・200%拡大・支援環境は実機残件として保持します。
 
@@ -73,13 +73,13 @@ hashchange / popstateと、アプリ内の履歴更新通知を購読してい�
 
 - 不正themeは未指定と同じく、保存済み設定、systemの順へフォールバックし、説明を表示します。不正・未実装URLを開いただけではURLを書き換えず、元の指定を確認できるようにします。
 - テーマ操作はthemeだけをreplaceStateで更新して保存します。URL直開きだけでは保存値を変更しません。
-- 部品一覧のリセット対象は表示名、プロジェクト名、メッセージ、デモの処理中・結果です。固定のdisabled IDと部品見本はそのままです。処理中のタイマーは破棄します。
+- 部品一覧のリセット対象は表示名、プロジェクト名、メッセージ、デモの処理中・結果、および `07 Controls`（`ControlLab`）の各コントロール状態・書き出し進捗デモです。固定のdisabled IDと部品見本はそのままです。処理中のタイマーおよび `requestAnimationFrame` は `resetKey` による再マウントで破棄します。
 - リセット時は#components / scenario=defaultへreplaceStateで正規化し、channelを除き、現在のテーマを維持します。
 - 部品一覧の保存は600msの操作見本です。チャット送信ではなく、Enterはtextarea内の改行として動きます。
 - 保存の状態・操作結果IDとタイマーはuseGalleryDemoが管理し、文言・表示色はgalleryContentで対応させます。保存待機中も他のサンプル操作は試せますが、同じ保存の重複開始は抑止します。完了時には保存結果を表示し、リセット時は待機タイマーを破棄します。
 - componentsは引き続きdefaultだけを表示し、シナリオselectを置きません。画面selectはP2第1回で追加しました。
 
-P0/P1当時はcomponentsのみを実装し、resetもその画面だけを対象としていました。当時のURL、画面画像、検査結果は[初版](../handoff/implementation-report-2026-09-17.md)と[文書更新](../handoff/document-update-2026-09-17.md)の記録です。現在のchatの動作や再検査結果へ読み替えません。
+P0/P1当時はcomponentsのみを実装し、resetもその画面だけを対象としていました。当時のURL、画面画像、検査結果は[初版](../handoff/archive/implementation-report-2026-09-17.md)と[文書更新](../handoff/archive/document-update-2026-09-17.md)の記録です。現在のchatの動作や再検査結果へ読み替えません。
 
 ## 再現条件として記録するもの
 

@@ -57,19 +57,20 @@ Secondaryは操作の役割、Neutralは色の基調を表します。副操作�
 
 未読バッジには--color-unread-surface / --color-unread-marker / --color-unread-textを追加しました。それぞれsecondary-surface / secondary-border / button-secondary-textを参照し、新しいHEXは追加しません。面は既存のbutton-tint-hover-opacity（16%）、記号は不透明、本文と数字は本文色です。通知の役割名を操作のSecondaryから分け、値だけを共有します。
 
-| opacityトークン | 値 |
+| opacity / edgeトークン | 値・用途 |
 |---|---|
-| --button-tint-opacity / --button-tint-hover-opacity / --button-tint-pressed-opacity | 0.08 / 0.16 / 0.22 |
-| --button-danger-tint-opacity / --button-danger-tint-hover-opacity / --button-danger-tint-pressed-opacity | 0.04 / 0.08 / 0.12 |
-| --button-tint-disabled-opacity | 0.03（中立色） |
+| --button-tint-opacity / --button-tint-hover-opacity / --button-tint-pressed-opacity | 0.08 / 0.16 / 0.22（`check-contrast.mjs` の保守的合成境界および `ChannelList` 未読バッジの `--button-tint-hover-opacity` で使用） |
+| --button-danger-tint-opacity / --button-danger-tint-hover-opacity / --button-danger-tint-pressed-opacity | 0.04 / 0.08 / 0.12（`check-contrast.mjs` の保守的合成境界で使用） |
+| --button-tint-disabled-opacity | 0.03（中立色、`Button:disabled::after` の均一フォールバック面） |
+| --button-edge-top / --button-edge-side / --button-edge-chamfer | 3px / 4px / 8px（`Button` 外縁リム仕上げの上端シマー帯・左右リム幅・右下315度斜辺ハイライト幅） |
 
-着色だけを疑似要素で透過させ、文字・輪郭は不透明です。通常からhover・focusへ120msで濃くし、reduced motionでは遷移を止めます。コントラストは各色×opacity＋背景色×(1−opacity)でsRGB合成した色に対して計算します。bg / surface / surface-raisedと各状態を検査し、focusは独立した--color-focusを使います。
+着色だけを疑似要素（`.button::after`）で透過させ、文字・輪郭は不透明です。`Button.module.css` では `color-mix(in srgb, ...)` によるベース面と3層の外縁グラデーション（`--button-sheen` は primary=`--color-control-beam-core`、secondary=`--color-control-thumb-off`、danger=`--color-danger`）を組み合わせます。状態別のベース透過率は primary / secondary が `6% → 13% → 21%`、danger が `3.5% → 7.5% → 12%`、quiet が `0% → 10% → 18%` で、hover / focus 時はリム（`10% → 18%`）・斜辺（`11% → 19%`）・シマー（`15% → 25%`）を強調し、押下時はベースを深めてリム・シマーを抑えます（`--motion-short: 120ms`、reduced motion では遷移を停止）。コントラストは保守的境界として各色×opacity＋背景色×(1−opacity)でsRGB合成した色に対して計算します。bg / surface / surface-raisedと各状態を検査し、focusは独立した--color-focusを使います。
 
 ## 初期値の予備計算とP1検証（2026-09-17）
 
 不透明なsRGBの候補90組を計算し、89組が用途別の基準を満たし、1組が未達でした。Darkのdanger文字 #FF7585 をpressed-neutral #354354へ載せると3.9069:1で、通常文字の4.5:1を満たしません。この組み合わせは採用せず、P1でdangerの押下面を調整しました。装飾区切りは今回の計算対象外です。
 
-初期値の [予備計算](../handoff/token-preflight-2026-09-17.md)、初版70組の [検証](../handoff/contrast-p1-2026-09-17.md)、透明な輪郭ボタン62組の [検証](../handoff/contrast-outline-2026-09-17.md)、半透明着色176組の [検証](../handoff/contrast-tint-2026-09-17.md)、Light改善182組の [検証](../handoff/contrast-light-clarity-2026-09-17.md) は履歴です。フォーム変更後の182組、Secondary整理後の188組、P2チャンネル調整時の200組も履歴として保持します。現在はP3のグラフ3系列（18組）とP4/共通制御部品の22組を加えた [240組の検証](../handoff/contrast-controls-2026-12-26.md) を参照してください。`npm run check:contrast` でCSSから再検査し、保存する場合は `-- --report handoff/contrast-new.md` で新しい出力先を指定します。既存ファイルは上書きしません。無効フィールドの基準はプロジェクトの読みやすさの目標です。装飾の記号・区切り、forced colors環境、WCAG全項目を合格とする結果ではありません。
+初期値の [予備計算](../handoff/archive/token-preflight-2026-09-17.md)、初版70組の [検証](../handoff/archive/contrast-p1-2026-09-17.md)、透明な輪郭ボタン62組の [検証](../handoff/archive/contrast-outline-2026-09-17.md)、半透明着色176組の [検証](../handoff/archive/contrast-tint-2026-09-17.md)、Light改善182組の [検証](../handoff/archive/contrast-light-clarity-2026-09-17.md) は履歴です。フォーム変更後の182組、Secondary整理後の188組、P2チャンネル調整時の200組も履歴として保持します。現在はP3のグラフ3系列（18組）とP4/共通制御部品の22組を加えた [240組の検証](../handoff/contrast-controls-2026-12-26.md) を参照してください。`npm run check:contrast` でCSSから再検査し、保存する場合は `-- --report handoff/contrast-new.md` で新しい出力先を指定します。既存ファイルは上書きしません。無効フィールドの基準はプロジェクトの読みやすさの目標です。装飾の記号・区切り、forced colors環境、WCAG全項目を合格とする結果ではありません。
 
 ## 色以外の初期値
 
@@ -83,7 +84,7 @@ Secondaryは操作の役割、Neutralは色の基調を表します。副操作�
 | small | 0.875rem、行高1.5 | 今回の初期提案 |
 | heading | 1.25 / 1.5 / 2 / 3remから用途で選択 | 今回の初期提案。狭幅で縮小・折返し |
 | control | 最小の高さ2.75rem（基準44px） | P1採用。タッチ・キーボード操作と文字サイズを考慮 |
-| motion | 120ms程度の短い色変化、reduced motionで停止 | 今回の初期提案 |
+| motion | `--motion-short: 120ms`（通常操作）、`--motion-control: 145ms`（括弧UI小部品）。`prefers-reduced-motion: reduce` でいずれも `0ms` | 今回の初期提案＋D40 |
 
 カット量と線幅はCSS px、文字と余白はremを採用しています。斜辺内側の補正比は--cut-inset-ratio: 0.5858で共通化しました。200%ブラウザー拡大の実機確認は残っています。境界用の0や1pxまで無理に余白系列へ合わせません。
 
@@ -99,7 +100,29 @@ P3で `--chart-series-1` / `2` / `3` を他トークンへ参照させず独立�
 | --chart-series-2 | 系列B（series-b） | #E6B35C | #8F5314 | 破線（8 4）・四角 |
 | --chart-series-3 | 系列C（series-c） | #B39DDB | #5A43A8 | 点線（2 4）・ひし形 |
 
-両テーマの bg / surface / surface-raised の全18組について 5.42:1 以上を確認済みです（[218組の検証](../handoff/contrast-p3-2026-12-25.md)）。
+両テーマの bg / surface / surface-raised の全18組について 5.42:1 以上を確認済みです（[240組の検証](../handoff/contrast-controls-2026-12-26.md) に統合。P3時点の記録は [contrast-p3-2026-12-25.md](../handoff/archive/contrast-p3-2026-12-25.md)）。
+
+## 括弧と光のライン部品トークン（D40採用値）
+
+D40で `src/styles/tokens.css` へ追加した `Bracket` / `Checkbox` / `Radio` / `Switch` / `Slider` / `Progress` 向けのトークンです。LightテーマはDarkの対比関係を保ちつつ可読性を満たすよう新規生成しました。
+
+| 変数名 | 役割 | Dark | Light |
+|---|---|---|---|
+| --color-control-bracket-subtle | 括弧スイッチ等の有効縁 | #C28C62 | #B56522 |
+| --color-control-mark | チェック印・選択マーク | #FFE2BB | #96500B |
+| --color-control-thumb-off | スイッチOFF状態インジケーター | #D3E1EA | #4A5C6D |
+| --color-control-rail | スライダー・進捗のレール | #4B6270 | #9FB0BE |
+| --color-control-tick / --color-control-tick-major | 5%刻み目盛り / 25%主目盛り | #536E79 / #91A9B4 | #A8B7C4 / #5C6F80 |
+| --color-control-beam-edge | 光ライン両端色 | var(--color-primary-border) | var(--color-primary-border) |
+| --color-control-beam-core | 光ライン中心ハイライト | #FFE2BB | #FF9B4F |
+| --color-control-progress-tip | 進捗バー先端ハイライト | #FFE2BB | #FFAA66 |
+| --control-glow | 選択・現在値インジケーター光彩 | rgba(255, 148, 63, 0.42) | rgba(217, 108, 22, 0.36) |
+| --control-complete-glow | 進捗完了時の成功光彩 | rgba(143, 223, 172, 0.33) | rgba(50, 102, 78, 0.28) |
+| --control-wash | 選択行・チェック枠の内光グラデーション | rgba(255, 159, 79, 0.10) | rgba(217, 108, 22, 0.11) |
+| --control-beam | 光ラインのグラデーション定義 | `linear-gradient(90deg, ...)` | `:root` 継承 |
+| --motion-control | 括弧UI部品の遷移時間（`reduced-motion` 時 `0ms`） | 145ms | `:root` 継承 |
+
+`scripts/check-contrast.mjs` では、上記のうち `--color-control-bracket-subtle`・`--color-control-thumb-off`（3:1）および `--color-control-mark`（4.5:1）と3背景の18組、さらに `--color-control-mark` を `surface` / `surface-raised`＋`--control-wash` 合成面へ載せた4組（計22組）を追加し、全240組の合格を確認しています（[240組の検証](../handoff/contrast-controls-2026-12-26.md)）。
 
 ## 検証と記録
 
