@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import type { PointerEvent, WheelEvent } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent, PointerEvent } from 'react'
 import { Button } from '../../../ui/Button/Button'
 import { Checkbox } from '../../../ui/Checkbox/Checkbox'
 import { Panel } from '../../../ui/Panel/Panel'
@@ -67,6 +67,7 @@ export function SeriesChart({
   const [windowStart, setWindowStart] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
   const dragStateRef = useRef<{ pointerId: number; lastX: number } | null>(null)
+  const chartScrollRef = useRef<HTMLDivElement | null>(null)
   const wheelAccumRef = useRef(0)
 
   const hasData = timestamps.length > 0
@@ -78,21 +79,72 @@ export function SeriesChart({
   const visibleSeriesList = windowed.seriesList
   const pointCount = visibleTimestamps.length
   const stepSpan = Math.max(1, Math.floor(range.visibleCount / 2))
-  const canSlide = range.maxStartIndex > 0
+  const maxStartIndex = range.maxStartIndex
+  const canSlide = maxStartIndex > 0
 
-  const shiftWindow = (delta: number) => {
+  const shiftWindow = useCallback((delta: number) => {
     setWindowStart(current => {
-      const clamped = Math.max(0, Math.min(range.maxStartIndex, current))
-      return Math.max(0, Math.min(range.maxStartIndex, clamped + delta))
+      const clamped = Math.max(0, Math.min(maxStartIndex, current))
+      return Math.max(0, Math.min(maxStartIndex, clamped + delta))
     })
-  }
+  }, [maxStartIndex])
 
   const handleWindowSizeChange = (nextSize: ChartWindowSize) => {
+    wheelAccumRef.current = 0
     setWindowSize(nextSize)
     setWindowStart(current => {
       const nextRange = computeChartWindow(timestamps.length, nextSize, current)
       return nextRange.startIndex
     })
+  }
+
+  useEffect(() => {
+    wheelAccumRef.current = 0
+    const container = chartScrollRef.current
+    if (!container || !canSlide) {
+      return
+    }
+    const handleNativeWheel = (event: globalThis.WheelEvent) => {
+      const horizontalDelta =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+          ? event.deltaX
+          : event.shiftKey && event.deltaY !== 0
+            ? event.deltaY
+            : 0
+      if (horizontalDelta === 0) {
+        return
+      }
+      event.preventDefault()
+      wheelAccumRef.current += horizontalDelta
+      if (Math.abs(wheelAccumRef.current) >= WHEEL_STEP_PX) {
+        const steps = Math.trunc(wheelAccumRef.current / WHEEL_STEP_PX)
+        wheelAccumRef.current -= steps * WHEEL_STEP_PX
+        shiftWindow(steps)
+      }
+    }
+    container.addEventListener('wheel', handleNativeWheel, { passive: false })
+    return () => {
+      container.removeEventListener('wheel', handleNativeWheel)
+    }
+  }, [canSlide, shiftWindow])
+
+  const handleChartKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!canSlide || event.currentTarget.scrollWidth > event.currentTarget.clientWidth) {
+      return
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      shiftWindow(-1)
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      shiftWindow(1)
+    } else if (event.key === 'Home') {
+      event.preventDefault()
+      setWindowStart(0)
+    } else if (event.key === 'End') {
+      event.preventDefault()
+      setWindowStart(range.maxStartIndex)
+    }
   }
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -127,28 +179,6 @@ export function SeriesChart({
     setIsDragging(false)
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId)
-    }
-  }
-
-  const handleWheel = (event: WheelEvent<HTMLDivElement>) => {
-    if (!canSlide) {
-      return
-    }
-    const horizontalDelta =
-      Math.abs(event.deltaX) > Math.abs(event.deltaY)
-        ? event.deltaX
-        : event.shiftKey && event.deltaY !== 0
-          ? event.deltaY
-          : 0
-    if (horizontalDelta === 0) {
-      return
-    }
-    event.preventDefault()
-    wheelAccumRef.current += horizontalDelta
-    if (Math.abs(wheelAccumRef.current) >= WHEEL_STEP_PX) {
-      const steps = Math.trunc(wheelAccumRef.current / WHEEL_STEP_PX)
-      wheelAccumRef.current -= steps * WHEEL_STEP_PX
-      shiftWindow(steps)
     }
   }
 
@@ -274,7 +304,7 @@ export function SeriesChart({
                     disabled={!canSlide || range.startIndex === 0}
                     onClick={() => shiftWindow(-stepSpan)}
                   >
-                    ← 前へ
+                    <span aria-hidden="true">←</span> 前へ
                   </Button>
                   <Button
                     variant="secondary"
@@ -282,13 +312,14 @@ export function SeriesChart({
                     disabled={!canSlide || range.startIndex >= range.maxStartIndex}
                     onClick={() => shiftWindow(stepSpan)}
                   >
-                    次へ →
+                    次へ <span aria-hidden="true">→</span>
                   </Button>
                 </div>
               </div>
             </div>
 
             <div
+              ref={chartScrollRef}
               className={styles.chartScroll}
               tabIndex={0}
               role="region"
@@ -299,7 +330,7 @@ export function SeriesChart({
               onPointerMove={handlePointerMove}
               onPointerUp={endDrag}
               onPointerCancel={endDrag}
-              onWheel={handleWheel}
+              onKeyDown={handleChartKeyDown}
             >
               <svg
                 className={styles.chartSvg}

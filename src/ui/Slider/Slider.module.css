@@ -34,7 +34,7 @@
 }
 
 .outputUnit {
-  font-size: 1rem;
+  font-size: var(--text-body);
   margin-left: 3px;
 }
 
@@ -187,9 +187,17 @@
 }
 
 @media (forced-colors: active) {
+  .current {
+    background: CanvasText;
+  }
+
   .current::before,
   .grip {
     background: Highlight;
     box-shadow: none;
+  }
+
+  .input:focus-visible + .track .grip {
+    outline-color: Highlight;
   }
 }

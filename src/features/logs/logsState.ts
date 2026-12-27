@@ -194,7 +194,7 @@ export function buildWindowTickLabels(
   maxStartIndex: number,
   tickCount = 5,
 ): string[] {
-  if (timestamps.length === 0 || maxStartIndex <= 0) {
+  if (timestamps.length === 0 || maxStartIndex <= 0 || tickCount <= 0) {
     return []
   }
   const count = Math.min(tickCount, maxStartIndex + 1)

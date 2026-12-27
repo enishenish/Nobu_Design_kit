@@ -113,4 +113,8 @@
     outline: var(--border-control) solid Highlight;
     outline-offset: -2px;
   }
+
+  .input:focus-visible + .radio {
+    outline-color: Highlight;
+  }
 }

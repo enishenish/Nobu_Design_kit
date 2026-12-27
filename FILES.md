@@ -100,7 +100,7 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | ファイル | 内容 |
 |---|---|
 | [logsTypes.ts](src/features/logs/logsTypes.ts) / [logsContent.ts](src/features/logs/logsContent.ts) / [logsFixtures.ts](src/features/logs/logsFixtures.ts) | P3の型・表示文言・固定サンプルデータ（default / empty / long-content） |
-| [logsState.ts](src/features/logs/logsState.ts) / [logsState.test.mjs](src/features/logs/logsState.test.mjs) | 検索・状態AND絞り込み・系列選択・Y軸スケール・要約ロジックと8テスト |
+| [logsState.ts](src/features/logs/logsState.ts) / [logsState.test.mjs](src/features/logs/logsState.test.mjs) | 検索・状態AND絞り込み・系列選択・Y軸スケール・要約・窓スライド・終端ラベル配置ロジックと11テスト |
 | [SeriesChart.tsx](src/features/logs/SeriesChart/SeriesChart.tsx) / [SeriesChart.module.css](src/features/logs/SeriesChart/SeriesChart.module.css) | 3系列チェックボックス・SVG折れ線グラフ・要約・数表 |
 | [LogFilter.tsx](src/features/logs/LogFilter/LogFilter.tsx) / [LogFilter.module.css](src/features/logs/LogFilter/LogFilter.module.css) | ログ検索・状態フィルター・条件リセット・件数内訳バー |
 | [LogTable.tsx](src/features/logs/LogTable/LogTable.tsx) / [LogTable.module.css](src/features/logs/LogTable/LogTable.module.css) | ログ一覧表と空データ / 0件時の区別表示 |

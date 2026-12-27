@@ -1,11 +1,12 @@
-import type { ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 import styles from './ControlFrame.module.css'
 
-export type ControlFrameProps = {
-  className?: string
-  children: ReactNode
-}
+export type ControlFrameProps = ComponentProps<'span'>
 
-export function ControlFrame({ className, children }: ControlFrameProps) {
-  return <span className={[styles.frame, className].filter(Boolean).join(' ')}>{children}</span>
+export function ControlFrame({ className, children, ...props }: ControlFrameProps) {
+  return (
+    <span {...props} className={[styles.frame, className].filter(Boolean).join(' ')}>
+      {children}
+    </span>
+  )
 }

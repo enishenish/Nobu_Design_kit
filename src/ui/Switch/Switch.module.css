@@ -144,4 +144,8 @@
     background: Highlight;
     box-shadow: none;
   }
+
+  .input:focus-visible ~ .wire {
+    outline-color: Highlight;
+  }
 }

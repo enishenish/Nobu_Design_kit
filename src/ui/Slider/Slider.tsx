@@ -30,6 +30,7 @@ export function Slider({
   id,
   disabled = false,
   className,
+  'aria-valuetext': ariaValueText,
   ...props
 }: SliderProps) {
   const generatedId = useId()
@@ -48,11 +49,11 @@ export function Slider({
       <div className={styles.header}>
         <label htmlFor={sliderId} className={styles.label}>{label}</label>
         <output htmlFor={sliderId} className={styles.output} aria-live="off">
-          {valueDisplay ? (
+          {valueDisplay !== undefined ? (
             <span className={styles.outputText}>{valueDisplay}</span>
           ) : (
             <>
-              <span className={styles.outputValue}>{String(value)}</span>
+              <span>{String(value)}</span>
               {unit && <span className={styles.outputUnit}>{unit}</span>}
             </>
           )}
@@ -68,7 +69,7 @@ export function Slider({
           step={step}
           value={value}
           disabled={disabled}
-          aria-valuetext={percentText}
+          aria-valuetext={ariaValueText ?? percentText}
           className={styles.input}
         />
         <Bracket className={styles.track} aria-hidden="true">

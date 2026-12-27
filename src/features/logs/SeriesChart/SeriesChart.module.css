@@ -309,7 +309,7 @@
   top: 0;
   z-index: 1;
   background: var(--color-surface-raised);
-  box-shadow: inset 0 -1px 0 var(--color-divider);
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--color-divider);
   font-weight: 600;
 }
 
@@ -324,8 +324,8 @@
   font-weight: 500;
 }
 
-.numericCol,
-.numericCell {
+.dataTable .numericCol,
+.dataTable .numericCell {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -350,5 +350,17 @@
   .checkboxGrid {
     flex-direction: column;
     gap: var(--space-2);
+  }
+}
+
+@media (forced-colors: active) {
+  .windowButton[aria-pressed='true'] {
+    border-color: Highlight;
+    outline: var(--border-control) solid Highlight;
+    outline-offset: calc(-1 * var(--border-control));
+  }
+
+  .dataTable thead th {
+    background: Canvas;
   }
 }

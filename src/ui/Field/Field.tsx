@@ -43,7 +43,7 @@ export function Field({ label, hint, error, id, className, ...props }: FieldProp
         <span>{label}</span>
         {props.disabled && (
           <span className={styles.disabledBadge}>
-            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg className={styles.lockIcon} viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
               <rect x="4" y="8" width="12" height="9" />
               <path d="M7 8V5a3 3 0 0 1 6 0v3M10 11v3" />
             </svg>

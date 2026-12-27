@@ -77,4 +77,14 @@ test('resolveWorkLink blocks null, empty, and non-http schemes while permitting 
     label: 'Valid',
     href: 'https://example.com',
   })
+  assert.deepEqual(resolveWorkLink({ label: 'Http', href: 'http://example.com' }), {
+    kind: 'external',
+    label: 'Http',
+    href: 'http://example.com',
+  })
+  assert.deepEqual(resolveWorkLink({ label: 'Trimmed', href: '  https://example.com/demo  ' }), {
+    kind: 'external',
+    label: 'Trimmed',
+    href: 'https://example.com/demo',
+  })
 })

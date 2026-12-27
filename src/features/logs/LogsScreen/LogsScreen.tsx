@@ -24,10 +24,12 @@ export function LogsScreen({ scenario }: LogsScreenProps) {
   const [statusFilter, setStatusFilter] = useState<LogStatusFilter>('all')
   const [selectedSeries, setSelectedSeries] = useState<SeriesId[]>([...seriesIds])
 
-  const filterState = { query, status: statusFilter }
-  const filteredLogs = filterLogs(dataset.logs, filterState)
-  const filteredCounts = countLogsByStatus(filteredLogs)
-  const activeFilter = hasActiveLogFilter(filterState)
+  const filteredLogs = useMemo(
+    () => filterLogs(dataset.logs, { query, status: statusFilter }),
+    [dataset.logs, query, statusFilter],
+  )
+  const filteredCounts = useMemo(() => countLogsByStatus(filteredLogs), [filteredLogs])
+  const activeFilter = hasActiveLogFilter({ query, status: statusFilter })
 
   function resetFilter() {
     setQuery('')

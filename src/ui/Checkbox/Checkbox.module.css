@@ -122,4 +122,8 @@
     color: GrayText;
     background: Canvas;
   }
+
+  .input:focus-visible + .box {
+    outline-color: Highlight;
+  }
 }

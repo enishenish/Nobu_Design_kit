@@ -74,7 +74,7 @@ P2では[chatState.ts](../src/features/chat/chatState.ts)が純粋な遷移、[c
 
 Appは[ChatScreen](../src/features/chat/ChatScreen/ChatScreen.tsx)へscenario / channelId / onChannelChangeを渡し、画面・シナリオ・reset keyでfeatureの寿命を管理します。themeとchannelでは再マウントしません。URLの純粋な読取・生成は[previewLocation.ts](../src/app/previewLocation.ts)、ブラウザー購読・履歴書込・テーマ保存は[previewState.ts](../src/app/previewState.ts)へ分離しています。featureはURLを読み書きしません。
 
-Node 24の標準 `node:test` でTypeScriptを直接読み、追加のテストライブラリ・実行時依存なしで `npm run test:chat`（25件：状態・モック17件 + URL境界8件）、`npm run test:logs`（8件）、`npm run test:portfolio`（6件）を検査し、`npm run check:contrast` で240組の色検査を行います。hookの実際のマウント、フォーカス、実機IME、通知の読み上げは純粋関数テストだけでは合格にせず、各マイルストーンの実施記録（[括弧UIの記録](../handoff/controls-bracket-2026-12-26.md) / [P4の記録](../handoff/p4-portfolio-2026-12-25.md) / [P3の記録](../handoff/p3-logs-2026-12-25.md) / [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）の未確認項目へ記録します。
+Node 24の標準 `node:test` でTypeScriptを直接読み、追加のテストライブラリ・実行時依存なしで `npm run test:chat`（25件：状態・モック17件 + URL境界8件）、`npm run test:logs`（11件）、`npm run test:portfolio`（6件）を検査し、`npm run check:contrast` で240組の色検査を行います。hookの実際のマウント、フォーカス、実機IME、通知の読み上げは純粋関数テストだけでは合格にせず、各マイルストーンの実施記録（[括弧UIの記録](../handoff/controls-bracket-2026-12-26.md) / [P4の記録](../handoff/p4-portfolio-2026-12-25.md) / [P3の記録](../handoff/p3-logs-2026-12-25.md) / [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）の未確認項目へ記録します。
 
 ## ブラウザーと端末
 

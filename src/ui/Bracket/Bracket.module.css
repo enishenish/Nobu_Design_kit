@@ -1,7 +1,7 @@
 .bracket {
   position: relative;
   --bracket-edge: var(--color-neutral-accent);
-  --bracket-side: 1px;
+  --bracket-side: var(--border-width);
   --bracket-leg: 5px;
   --bracket-height: 100%;
   --bracket-shine: transparent;
@@ -17,7 +17,7 @@
   pointer-events: none;
   border-style: solid;
   border-color: var(--bracket-edge);
-  border-width: 1px 0 1px var(--bracket-side);
+  border-width: var(--border-width) 0 var(--border-width) var(--bracket-side);
   filter: drop-shadow(0 0 3px var(--bracket-shine));
   transform: translateY(-50%);
   transition:

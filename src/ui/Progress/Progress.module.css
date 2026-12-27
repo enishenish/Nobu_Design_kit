@@ -77,6 +77,11 @@
 }
 
 @media (forced-colors: active) {
+  .track {
+    outline: var(--border-width) solid CanvasText;
+    background: Canvas;
+  }
+
   .fill {
     background: Highlight;
     box-shadow: none;

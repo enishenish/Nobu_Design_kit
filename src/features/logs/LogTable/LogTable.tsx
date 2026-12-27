@@ -40,7 +40,11 @@ function measureScroll(element: HTMLDivElement): ScrollMetrics {
 }
 
 function preferredScrollBehavior(): ScrollBehavior {
-  if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (
+    typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
     return 'auto'
   }
   return 'smooth'
@@ -55,7 +59,15 @@ export function LogTable({ logs, totalCount, onResetFilter }: LogTableProps) {
     if (!container) {
       return
     }
-    setScrollState(measureScroll(container))
+    const next = measureScroll(container)
+    setScrollState(current =>
+      current.scrollPercent === next.scrollPercent
+      && current.canScrollUp === next.canScrollUp
+      && current.canScrollDown === next.canScrollDown
+      && current.isScrollable === next.isScrollable
+        ? current
+        : next,
+    )
   }, [])
 
   useEffect(() => {
@@ -124,7 +136,7 @@ export function LogTable({ logs, totalCount, onResetFilter }: LogTableProps) {
               disabled={!scrollState.canScrollUp}
               onClick={() => jumpTo('top')}
             >
-              先頭へ ↑
+              先頭へ <span aria-hidden="true">↑</span>
             </Button>
             <Button
               variant="secondary"
@@ -132,7 +144,7 @@ export function LogTable({ logs, totalCount, onResetFilter }: LogTableProps) {
               disabled={!scrollState.canScrollDown}
               onClick={() => jumpTo('down')}
             >
-              下へ ↓
+              下へ <span aria-hidden="true">↓</span>
             </Button>
             <Button
               variant="secondary"
@@ -140,7 +152,7 @@ export function LogTable({ logs, totalCount, onResetFilter }: LogTableProps) {
               disabled={!scrollState.canScrollDown}
               onClick={() => jumpTo('bottom')}
             >
-              末尾へ ⤓
+              末尾へ <span aria-hidden="true">⤓</span>
             </Button>
           </div>
         )}

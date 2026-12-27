@@ -38,7 +38,7 @@
 - 通常枠は四隅4pxの中立色の実線。共通のControlFrameで装飾層を切り欠き、入力本体と外側focusは切り抜かない。`ControlFrame` は `className` を受け取り、伸縮指定は親側に委ねる。textareaのネイティブな縦リサイズに追従する。エラー時は赤い枠に加えて具体的な文言を出す。
 - disabledはネイティブ属性を保ち、専用の中立背景・補助本文色と、ラベル内の鍵付き「変更不可」バッジで区別する。輪郭は実線で、破線は使わない。鍵は装飾扱い。変更できない理由は呼び出し元のhintから入力へ関連付ける。
 - placeholderは例示であり、ラベルの代わりにしない。
-- selectはネイティブを使い、ControlFrameで入力欄と同じ四隅4pxを適用する。複雑な独自選択UIを作らない。テーマ選択のlabelとselectはhtmlFor / idで明示的に接続する。
+- selectはネイティブを使い、ControlFrameで入力欄と同じ四隅4pxを適用する。複雑な独自選択UIを作らない。テーマ選択のlabelとselectはhtmlFor / idで明示的に接続する。`ControlFrame` は `ComponentProps<'span'>` を継承し、`ControlFrameProps` をエクスポートする。
 
 ## Status
 
@@ -56,7 +56,7 @@ D40により `src/ui/` へ追加した操作・進捗部品群です。すべて
 - **Checkbox**: ネイティブ `input[type="checkbox"]` と `Bracket` によるチェックボックス（`label`、`indeterminate`、`boxClassName`、`disabled`、`CheckboxProps`）。部品一覧 `07 Controls` に加え、P3 `SeriesChart` の系列選択でも共通利用します。
 - **Radio**: ネイティブ `input[type="radio"]` を使い、行全体と補助値（`detail`）を `Bracket` で囲むラジオ選択（`label`、`detail`、`RadioProps`）。
 - **Switch**: `input[type="checkbox"][role="switch"]` によるトグルスイッチ（`label`、`onLabel` / `offLabel`、`locked` 時の鍵アイコン＋`disabled`、`SwitchProps`）。
-- **Slider**: `input[type="range"]` と `<output>` を組み合わせたスライダー（`label`、`value`、`min` / `max` / `step`、`unit`、`showTicks` による5%刻み21目盛り、`tickLabels`、`SliderProps`）。
+- **Slider**: `input[type="range"]` と `<output>` を組み合わせたスライダー（`label`、`value`、`min` / `max` / `step`、`unit`、`valueDisplay`、`showTicks` による5%刻み21目盛り、`tickLabels`、`SliderProps`）。P3 `SeriesChart` の時間軸スライドでも `valueDisplay` 付きで共通利用します。
 - **Progress**: `role="progressbar"` を持つ進捗バー（`value`、`max`、`label`、`statusText`、`complete` 完了時の成功色切替、`showPercent`、`ProgressProps`）。
 
 ## 用途固有として始める部品

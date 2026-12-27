@@ -21,8 +21,11 @@ export function PortfolioScreen({ scenario }: PortfolioScreenProps) {
   const [expandedIds, setExpandedIds] = useState<string[]>([])
   const worksSectionRef = useRef<HTMLElement>(null)
 
-  const tags = collectWorkTags(dataset.works)
-  const visibleWorks = filterWorksByTag(dataset.works, selectedTag)
+  const tags = useMemo(() => collectWorkTags(dataset.works), [dataset.works])
+  const visibleWorks = useMemo(
+    () => filterWorksByTag(dataset.works, selectedTag),
+    [dataset.works, selectedTag],
+  )
 
   function jumpToWorks() {
     const section = worksSectionRef.current

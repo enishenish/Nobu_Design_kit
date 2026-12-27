@@ -19,12 +19,13 @@ export function Progress({
   complete = false,
   showPercent = true,
   className,
+  style,
   ...props
 }: ProgressProps) {
   const clamped = Math.max(0, Math.min(max, value))
   const percent = max > 0 ? (clamped / max) * 100 : 0
   const whole = Math.floor(percent)
-  const progressStyle = { '--progress-value': `${String(percent)}%` } as CSSProperties
+  const progressStyle = { ...style, '--progress-value': `${String(percent)}%` } as CSSProperties
 
   return (
     <div
@@ -53,7 +54,8 @@ export function Progress({
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={max}
-        aria-valuenow={whole}
+        aria-valuenow={Math.floor(clamped)}
+        aria-valuetext={`${String(whole)}%`}
       >
         <span className={styles.track}>
           <span className={styles.fill} />

@@ -11,18 +11,29 @@ const BUTTON_SPECS = [
   { name: 'disabled', text: 'text-muted', tint: 'control-border', opacityPrefix: 'button-tint-disabled' },
 ]
 
-function readColorTokens(block) {
+function readTokenEntries(block, pattern) {
   return Object.fromEntries(
-    [...block.matchAll(/--(color-[\w-]+):\s*(#[\da-f]{6}|var\(--color-[\w-]+\))/gi)]
-      .map(match => [match[1], match[2]]),
+    [...block.matchAll(pattern)].map(match => [match[1], match[2]]),
   )
 }
 
+function readColorTokens(block) {
+  return readTokenEntries(block, /--(color-[\w-]+):\s*(#[\da-f]{6}|var\(--color-[\w-]+\))/gi)
+}
+
 function readChartSeriesTokens(block) {
-  return Object.fromEntries(
-    [...block.matchAll(/--(chart-series-\d+):\s*(#[\da-f]{6})/gi)]
-      .map(match => [match[1], match[2]]),
-  )
+  return readTokenEntries(block, /--(chart-series-\d+):\s*(#[\da-f]{6})/gi)
+}
+
+function readRgbaToken(block, name) {
+  const match = block.match(new RegExp(`--${name}:\\s*rgba\\((\\d+),\\s*(\\d+),\\s*(\\d+),\\s*([\\d.]+)\\)`, 'i'))
+  if (!match) {
+    throw new Error(`Missing rgba token: --${name}`)
+  }
+  return {
+    tintRgb: [Number(match[1]), Number(match[2]), Number(match[3])],
+    alpha: Number(match[4]),
+  }
 }
 
 function resolveColors(tokens) {
@@ -233,17 +244,13 @@ function evaluateChartSeriesPairs(themes, chartThemes) {
   return results
 }
 
-function evaluateControlWashPairs(themes) {
-  const washSpecs = {
-    dark: { tintHex: '#ff9f4f', alpha: 0.10 },
-    light: { tintHex: '#d96c16', alpha: 0.11 },
-  }
+function evaluateControlWashPairs(themes, washTokens) {
   const results = []
   for (const [theme, colors] of Object.entries(themes)) {
-    const { tintHex, alpha } = washSpecs[theme]
+    const { tintRgb, alpha } = washTokens[theme]
     const foregroundHex = requireColor(colors, 'control-mark')
     for (const background of ['surface', 'surface-raised']) {
-      const composite = compositeRgb(tintHex, requireColor(colors, background), alpha)
+      const composite = mixRgb(tintRgb, toRgb(requireColor(colors, background)), alpha)
       const ratio = contrast(foregroundHex, composite)
       results.push({
         theme,
@@ -295,6 +302,10 @@ const chartThemes = {
   dark: readChartSeriesTokens(darkBlock),
   light: readChartSeriesTokens(lightBlock),
 }
+const washTokens = {
+  dark: readRgbaToken(darkBlock, 'control-wash'),
+  light: readRgbaToken(lightBlock, 'control-wash'),
+}
 const opacities = readOpacities(css)
 
 const results = [
@@ -302,7 +313,7 @@ const results = [
   ...evaluateButtonPairs(themes, opacities),
   ...evaluateChannelPairs(themes, opacities),
   ...evaluateChartSeriesPairs(themes, chartThemes),
-  ...evaluateControlWashPairs(themes),
+  ...evaluateControlWashPairs(themes, washTokens),
 ]
 
 const failed = results.filter(result => !result.pass)

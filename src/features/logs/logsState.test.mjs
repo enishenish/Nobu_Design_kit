@@ -110,7 +110,7 @@ test('computeYAxisScale starts at 0 and handles empty, all-zero, and positive va
   const dataset = createLogsDataset('default')
   const scale = computeYAxisScale([dataset.series['series-a'], dataset.series['series-b']])
   assert.equal(scale.min, 0)
-  assert.ok(scale.max >= 52)
+  assert.ok(scale.max >= 61)
   assert.equal(scale.ticks[0], 0)
   assert.equal(scale.ticks.at(-1), scale.max)
 })
@@ -185,4 +185,81 @@ test('layoutEndLabels separates overlapping label y positions within bounds', ()
   assert.ok(ys.every(y => typeof y === 'number'))
   assert.ok(ys[1] - ys[0] >= 18)
   assert.ok(ys[2] - ys[1] >= 18)
+})
+
+test('computeChartWindow and buildWindowTickLabels handle negative, fractional, oversized, and small-range edge cases', () => {
+  assert.deepEqual(computeChartWindow(-3, 12, 0), {
+    startIndex: 0,
+    endIndex: 0,
+    visibleCount: 0,
+    maxStartIndex: 0,
+  })
+
+  assert.deepEqual(computeChartWindow(36, 12, -5), {
+    startIndex: 0,
+    endIndex: 12,
+    visibleCount: 12,
+    maxStartIndex: 24,
+  })
+
+  assert.deepEqual(computeChartWindow(36, 12, 4.9), {
+    startIndex: 4,
+    endIndex: 16,
+    visibleCount: 12,
+    maxStartIndex: 24,
+  })
+
+  assert.deepEqual(computeChartWindow(5, 12, 2), {
+    startIndex: 0,
+    endIndex: 5,
+    visibleCount: 5,
+    maxStartIndex: 0,
+  })
+
+  const { timestamps } = createLogsDataset('default')
+  assert.deepEqual(buildWindowTickLabels([], 10, 5), [])
+  assert.deepEqual(buildWindowTickLabels(timestamps, 0, 5), [])
+  assert.deepEqual(buildWindowTickLabels(timestamps, 10, 0), [])
+  assert.deepEqual(buildWindowTickLabels(timestamps, 10, 1), [timestamps[0]])
+  assert.deepEqual(buildWindowTickLabels(['06:00', '06:30', '07:00', '07:30'], 2, 5), [
+    '06:00',
+    '06:30',
+    '07:00',
+  ])
+})
+
+test('summarizeSeries and layoutEndLabels handle mismatched lengths and bottom-boundary clamping', () => {
+  const summary = summarizeSeries(
+    { id: 'series-a', label: 'A', values: [10, 25, 15, 999] },
+    ['06:00', '06:30', '07:00'],
+  )
+  assert.deepEqual(summary, {
+    id: 'series-a',
+    label: 'A',
+    latest: 15,
+    latestTime: '07:00',
+    min: 10,
+    minTime: '06:00',
+    max: 25,
+    maxTime: '06:30',
+    total: 50,
+  })
+
+  assert.deepEqual(layoutEndLabels([], 18, 20, 240), {})
+
+  const clamped = layoutEndLabels(
+    [
+      { id: 'series-a', y: 236 },
+      { id: 'series-b', y: 238 },
+      { id: 'series-c', y: 240 },
+    ],
+    18,
+    20,
+    240,
+  )
+  const ys = [clamped['series-a'], clamped['series-b'], clamped['series-c']]
+  assert.ok(ys.every(y => typeof y === 'number' && y >= 20 && y <= 240))
+  assert.ok(ys[1] - ys[0] >= 18)
+  assert.ok(ys[2] - ys[1] >= 18)
+  assert.equal(ys[2], 240)
 })

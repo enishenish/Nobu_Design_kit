@@ -35,7 +35,7 @@ npm run preview
 - 部品一覧（`#components`）で配色と文字組み、四隅6pxのパネル、左上4px・右下12pxの外縁リム半透明仕上げボタン、四隅4pxのフォーム、16px / 24pxのパネル内余白、24pxのパネル間隔を比較できます。日英の入力、エラー表示、保存の600msデモ、`disabled` / `busy`、Tab・Enter・Spaceの操作を確認できます。
 - 部品一覧の `07 Controls` で、括弧と光のラインによる `Checkbox`（`indeterminate` 含む）/ `Radio` / `Switch` / `Slider` / `Progress` を両テーマで確認できます（[実施記録](handoff/controls-bracket-2026-12-26.md)）。
 - チャット（`#chat`）で3チャンネルを切り替え、下書き・未読・送信状態をチャンネル別に扱えます。固定600msの送信、失敗、同じ操作の再試行、失敗後編集を `default` / `empty` / `send-error` / `long-content` で確認できます。
-- ログ・グラフ（`#logs`）でログ検索（大小文字非区別・前後空白トリム）・状態フィルター（AND）と、3系列のSVG折れ線グラフ（色・線種・マーカー固定、共通 `Checkbox` による系列切替、テキスト要約、同じ値の数表）を `default` / `empty` / `long-content` で確認できます。
+- ログ・グラフ（`#logs`）でログ検索（大小文字非区別・前後空白トリム）・状態フィルター（AND）・縦スクロール一覧（sticky header・ジャンプ操作）と、3系列のSVG折れ線グラフ（色・線種・マーカー固定、共通 `Checkbox` による系列切替、36点の時間軸スライド［プリセット・`Slider`・ドラッグ・ホイール・矢印キー］、テキスト要約、同じ値の数表）を `default` / `empty` / `long-content` で確認できます。
 - 自己紹介と作品一覧（`#portfolio`）で、ツール画面より広い余白、四隅6pxの作品カード、作品一覧への主要リンク、タグ絞り込み、インライン詳細展開、リンク準備中表示を `default` / `empty` / `long-content` で確認できます。
 
 ## 目標と制約
@@ -68,7 +68,7 @@ npm run preview
 
 ## 検証状況と残件
 
-現在の自動検査はすべて合格しています（`typecheck`、`lint` [`strictTypeChecked` / 境界ルール]、`build`、`test:chat` 25件、`test:logs` 8件、`test:portfolio` 6件、`check:contrast` 240組）。主要なマイルストーン記録は以下を参照してください。
+現在の自動検査はすべて合格しています（`typecheck`、`lint` [`strictTypeChecked` / 境界ルール]、`build`、`test:chat` 25件、`test:logs` 11件、`test:portfolio` 6件、`check:contrast` 240組）。主要なマイルストーン記録は以下を参照してください。
 
 - 文書整合性監査・履歴アーカイブ整理・Button外縁リム仕上げ（`2a78cba`）同期: [文書監査の記録](handoff/docs-audit-2026-12-26.md)（D41・D42）
 - 括弧UI部品・`07 Controls`・`SeriesChart` 統合: [括弧UI実装記録](handoff/controls-bracket-2026-12-26.md) / [240組コントラスト検査](handoff/contrast-controls-2026-12-26.md)
