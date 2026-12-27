@@ -15,7 +15,7 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | [docs/acceptance.md](docs/acceptance.md) | 45項目の受入条件 |
 | [docs/architecture.md](docs/architecture.md) | 配置・依存・責務・共通UI/CSS規約 |
 | [docs/components.md](docs/components.md) | 共通部品の最小契約 |
-| [docs/decisions.md](docs/decisions.md) | 判断とその理由（D01–D41） |
+| [docs/decisions.md](docs/decisions.md) | 判断とその理由（D01–D42） |
 | [docs/design.md](docs/design.md) | v0.3のデザイン規則 |
 | [docs/fixtures.md](docs/fixtures.md) | 固定データとシナリオ |
 | [docs/interactions.md](docs/interactions.md) | チャット・各用途・括弧UI部品の動作 |
@@ -46,7 +46,7 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | [tokens.css](src/styles/tokens.css) / [base.css](src/styles/base.css) | 共有トークン、リセット、文字・フォーカス |
 | [ComponentGallery.tsx](src/preview/ComponentGallery/ComponentGallery.tsx) / [ComponentGallery.module.css](src/preview/ComponentGallery/ComponentGallery.module.css) | 部品一覧・入力・保存デモ |
 | [useGalleryDemo.ts](src/preview/ComponentGallery/useGalleryDemo.ts) / [galleryContent.ts](src/preview/ComponentGallery/galleryContent.ts) | 保存処理・結果IDと、表示文言・配色・固定データの分離 |
-| [Button.tsx](src/ui/Button/Button.tsx) / [Button.module.css](src/ui/Button/Button.module.css) | 主・副・危険操作とbusy |
+| [Button.tsx](src/ui/Button/Button.tsx) / [Button.module.css](src/ui/Button/Button.module.css) | 主・副・危険操作とbusy（外縁リム半透明仕上げ） |
 | [Panel.tsx](src/ui/Panel/Panel.tsx) / [Panel.module.css](src/ui/Panel/Panel.module.css) | カット付きの情報面 |
 | [Field.tsx](src/ui/Field/Field.tsx) / [Field.module.css](src/ui/Field/Field.module.css) | 標準入力と説明・エラー関連付け |
 | [ControlFrame.tsx](src/ui/ControlFrame/ControlFrame.tsx) / [ControlFrame.module.css](src/ui/ControlFrame/ControlFrame.module.css) | ネイティブフォームの四隅カット・状態面・実線枠 |
@@ -143,7 +143,7 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | ファイル | 内容 |
 |---|---|
 | [handoff/implementation-report-template.md](handoff/implementation-report-template.md) | 実装後の検査・変更報告の空様式 |
-| [handoff/docs-audit-2026-12-26.md](handoff/docs-audit-2026-12-26.md) | 文書整合性監査・履歴アーカイブ整理の実施記録 |
+| [handoff/docs-audit-2026-12-26.md](handoff/docs-audit-2026-12-26.md) | 文書整合性監査・履歴アーカイブ整理・`2a78cba` Button仕上げ同期の実施記録 |
 | [アーカイブ索引](handoff/archive/README.md) | `handoff/archive/` 内の過去計画・中間記録・旧コントラスト表（29件）の一覧 |
 | [handoff/archive/p2-plan.md](handoff/archive/p2-plan.md) | 完了済みのP2チャット実装前計画 |
 | [handoff/archive/package-check.md](handoff/archive/package-check.md) / [handoff/archive/local-codex-first-task.md](handoff/archive/local-codex-first-task.md) | 初回引き渡し検査・初回タスク履歴 |

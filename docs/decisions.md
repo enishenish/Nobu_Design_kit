@@ -182,6 +182,12 @@
 - 現行仕様（`docs/`）と現行マイルストーン記録（`handoff/` 直下）を見分けやすくするため、完了済みの `docs/p2-plan.md` および過去の中間修正記録・旧コントラスト表計 29 ファイルを無欠損で `handoff/archive/` へ移動して索引（[handoff/archive/README.md](../handoff/archive/README.md)）を作成し、`docs/sources.md` の公式資料表を [source-status.md](source-status.md) へ統合して全相対リンクを更新しました。
 - 実機受入未確認項目（`C05` 実機日本語IME・Mac `Cmd+Enter`、`X06` 200%拡大、`X08` Windows `forced-colors`、`X09` スクリーンリーダー、Firefox/Safari）はすべて未確認のまま維持しています（[文書監査の記録](../handoff/docs-audit-2026-12-26.md)）。
 
+## 2026-12-26：D42 Button の外縁リム半透明仕上げの採用（`2a78cba`）
+
+- 従来の均一な `.button::after` 単一不透明度塗りに代え、`color-mix()` による薄いベース面＋上端3pxシマー＋左右4pxリム＋右下8px斜辺ハイライトの多層外縁リム半透明仕上げを採用しました。中央を暗く落とすウォッシュや外向きの発光は使いません。
+- `src/styles/tokens.css` に `--button-edge-top: 3px`、`--button-edge-side: 4px`、`--button-edge-chamfer: 8px` を追加しました。既存の `--button-tint-*` / `--button-danger-tint-*` / `--button-tint-disabled-opacity` は、`scripts/check-contrast.mjs` における保守的合成コントラスト境界、`ChannelList` の未読バッジ、および `Button:disabled::after` の均一3%フォールバック向けに維持しています。
+- 2px / 3px / 4px の輪郭太さ遷移、不透明な文字・輪郭、独立した青緑外側フォーカス、`forced-colors` および `reduced-motion` 対応は維持しています。
+
 ## 以後の記録形式
 
 日付、変更する判断ID、以前の内容、新しい内容、理由、影響するファイル/受入ID、実画面での確認結果を短く追記します。初期値の調整とデザイン方針の変更は区別します。

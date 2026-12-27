@@ -12,10 +12,10 @@
 ## Button
 
 - ネイティブbuttonを使用。既定のtypeはbutton、送信操作で明示的にsubmitを指定する。
-- variantは primary / secondary / danger。面は役割色の半透明着色。primaryはオレンジ、secondaryは中立色、dangerは赤い文字・輪郭。左上4px・右下12pxをカットする。
-- appearanceはoutlined（既定）/ quiet。quietは非操作時の面と輪郭を隠し、hover・キーボードfocus・押下では通常の役割色を表示する。チャンネル一覧の未選択項目に使い、選択項目はprimaryのoutlinedを使う。カット描画をfeatureへ複製しない。
+- variantは primary / secondary / danger。面は役割色の `color-mix()` ベース面と上端3pxシマー・左右4pxリム・右下8px斜辺ハイライトによる多層の外縁リム半透明仕上げ（`disabled` 時は均一な3%中立色面へフォールバック）。primaryはオレンジ、secondaryは中立色、dangerは赤い文字・輪郭。左上4px・右下12pxをカットする。
+- appearanceはoutlined（既定）/ quiet。quietは非操作時の面（ベース・リム・斜辺・シマーすべて0%）と輪郭を隠し、hover・キーボードfocus・押下では外縁リム付きの役割色を表示する。チャンネル一覧の未選択項目に使い、選択項目はprimaryのoutlinedを使う。カット描画をfeatureへ複製しない。
 - primary / secondaryの面・輪郭・文字は別トークン。Lightのprimaryは明るいオレンジの輪郭と本文色の文字、Darkはオレンジの輪郭と文字を使う。secondaryは中立色の着色・輪郭と本文色。Color systemの役割名・用途別見本と対応させる。
-- 通常・hover/focus・押下で着色を濃くし、輪郭も2px / 3px / 4pxにする。両テーマで確認する。focusは独立した青緑の外枠を併用。文字・輪郭は着色と配置先の面を合成した実際の背景に対して検査する。
+- 通常・hover/focus・押下でベース着色と輪郭（2px / 3px / 4px）を変化させ、hover/focus時はリム・シマーを強調し、押下時はベースを深めてリム・シマーを抑える。両テーマで確認する。focusは独立した青緑の外枠を併用、`forced-colors`・`reduced-motion`（`--motion-short: 0ms`）に対応する。文字・輪郭は着色と配置先の面を合成した実際の背景に対して検査する。
 - disabled、busy、標準button属性を受ける。busy時は二重実行を防ぎ「送信中…」等の名前を示す。
 - キーボードフォーカスを外側へ表示する。カットは装飾層で行い、疑似要素でクリックを妨げない。
 - 任意HEX、任意カット量、任意発光等のpropsは公開しない。サイズ分岐は実需要が出てから増やす。

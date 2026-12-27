@@ -53,4 +53,22 @@
 - 任意の後続整理案（ユーザー判断用）:
   1. `handoff/screenshots/` 内の初期P1〜中間調整時の古いスクリーンショット（`p1-*`, `outline-*`, `tint-*`, `light-clarity-*`, `form-*`, `secondary-*` 等）は今回そのまま保持しています。今後さらに整理する場合は `handoff/archive/screenshots/` 等へ移すことも可能です。
   2. `docs/local-setup.md` 第4節の初期取り込み履歴を `handoff/archive/` 側へ参照分離する案もあります（現在は簡潔なため現行文書内に保持）。
-  3. `docs/decisions.md` の先頭表は D01–D25 のまま残しているため、必要に応じて D26–D41 のサマリー行を先頭表へ追記すると一覧性がさらに上がります。
+  3. `docs/decisions.md` の先頭表は D01–D25 のまま残しているため、必要に応じて D26–D42 のサマリー行を先頭表へ追記すると一覧性がさらに上がります。
+
+## 追記：Button 外縁リム仕上げ（`2a78cba`）との同期
+
+- 実施日: 2026-12-26
+- マージ内容: `main` の `2a78cba`（`feat(ui): apply subtle outer-rim translucent finish to Button`）を `enish/docs-audit` へ競合なしでマージ。
+- 文書更新:
+  - [docs/design.md](../docs/design.md): `color-mix()` ベース＋上端3pxシマー・左右4pxリム・右下8px斜辺ハイライトの外縁リム仕上げ（中央ウォッシュや発光なし）と状態別挙動・保守的コントラスト境界を反映。
+  - [docs/tokens.md](../docs/tokens.md): `--button-edge-top: 3px`、`--button-edge-side: 4px`、`--button-edge-chamfer: 8px`、および `--button-tint-*` / `--button-danger-tint-*` / `--button-tint-disabled-opacity` の用途を明記。
+  - [docs/components.md](../docs/components.md): `Button` の多層外縁リム仕上げ・`quiet` 0%初期化・`disabled` 3%均一フォールバックを反映。
+  - [docs/decisions.md](../docs/decisions.md): **D42** を追記。
+  - [README.md](../README.md) / [FILES.md](../FILES.md): `Button` 説明・D42参照を更新。
+- 再検証結果（マージ後すべて PASS / exit 0）:
+  - `npm run typecheck` (`tsc -b`), `npm run lint` (`eslint . --max-warnings 0`, 警告 0)
+  - `npm run test:chat` (25/25 pass), `npm run test:logs` (8/8 pass), `npm run test:portfolio` (6/6 pass)
+  - `npm run check:contrast` (`240/240 pairs pass`)
+  - `npm run build` (`1.31s`)
+  - Markdown相対リンク・`FILES.md` 網羅性検査（`MD files checked: 54`, `Broken links: 0`, `FILES.md duplicates: 0`, `Missing from FILES.md (docs/ & handoff/): 0`, `Stale hits in active docs: 0`）
+  - 実機未確認項目（`C05` 実機IME・Mac `Cmd+Enter`、`X06` 200%拡大、`X08` Windows `forced-colors`、`X09` スクリーンリーダー、Firefox/Safari）は未確認のまま維持。

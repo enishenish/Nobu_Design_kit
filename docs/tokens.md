@@ -57,13 +57,14 @@ Secondaryは操作の役割、Neutralは色の基調を表します。副操作�
 
 未読バッジには--color-unread-surface / --color-unread-marker / --color-unread-textを追加しました。それぞれsecondary-surface / secondary-border / button-secondary-textを参照し、新しいHEXは追加しません。面は既存のbutton-tint-hover-opacity（16%）、記号は不透明、本文と数字は本文色です。通知の役割名を操作のSecondaryから分け、値だけを共有します。
 
-| opacityトークン | 値 |
+| opacity / edgeトークン | 値・用途 |
 |---|---|
-| --button-tint-opacity / --button-tint-hover-opacity / --button-tint-pressed-opacity | 0.08 / 0.16 / 0.22 |
-| --button-danger-tint-opacity / --button-danger-tint-hover-opacity / --button-danger-tint-pressed-opacity | 0.04 / 0.08 / 0.12 |
-| --button-tint-disabled-opacity | 0.03（中立色） |
+| --button-tint-opacity / --button-tint-hover-opacity / --button-tint-pressed-opacity | 0.08 / 0.16 / 0.22（`check-contrast.mjs` の保守的合成境界および `ChannelList` 未読バッジの `--button-tint-hover-opacity` で使用） |
+| --button-danger-tint-opacity / --button-danger-tint-hover-opacity / --button-danger-tint-pressed-opacity | 0.04 / 0.08 / 0.12（`check-contrast.mjs` の保守的合成境界で使用） |
+| --button-tint-disabled-opacity | 0.03（中立色、`Button:disabled::after` の均一フォールバック面） |
+| --button-edge-top / --button-edge-side / --button-edge-chamfer | 3px / 4px / 8px（`Button` 外縁リム仕上げの上端シマー帯・左右リム幅・右下315度斜辺ハイライト幅） |
 
-着色だけを疑似要素で透過させ、文字・輪郭は不透明です。通常からhover・focusへ120msで濃くし、reduced motionでは遷移を止めます。コントラストは各色×opacity＋背景色×(1−opacity)でsRGB合成した色に対して計算します。bg / surface / surface-raisedと各状態を検査し、focusは独立した--color-focusを使います。
+着色だけを疑似要素（`.button::after`）で透過させ、文字・輪郭は不透明です。`Button.module.css` では `color-mix(in srgb, ...)` によるベース面と3層の外縁グラデーション（`--button-sheen` は primary=`--color-control-beam-core`、secondary=`--color-control-thumb-off`、danger=`--color-danger`）を組み合わせます。状態別のベース透過率は primary / secondary が `6% → 13% → 21%`、danger が `3.5% → 7.5% → 12%`、quiet が `0% → 10% → 18%` で、hover / focus 時はリム（`10% → 18%`）・斜辺（`11% → 19%`）・シマー（`15% → 25%`）を強調し、押下時はベースを深めてリム・シマーを抑えます（`--motion-short: 120ms`、reduced motion では遷移を停止）。コントラストは保守的境界として各色×opacity＋背景色×(1−opacity)でsRGB合成した色に対して計算します。bg / surface / surface-raisedと各状態を検査し、focusは独立した--color-focusを使います。
 
 ## 初期値の予備計算とP1検証（2026-09-17）
 
