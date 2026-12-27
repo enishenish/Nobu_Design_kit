@@ -38,6 +38,12 @@
   margin-left: 3px;
 }
 
+.outputText {
+  font-size: var(--text-body);
+  line-height: var(--line-small);
+  font-weight: 600;
+}
+
 .slider {
   position: relative;
   height: 66px;

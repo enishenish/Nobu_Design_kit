@@ -8,8 +8,40 @@
   color: var(--color-text-muted);
 }
 
+.wrapper {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.scrollToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.scrollMeta {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  color: var(--color-text-muted);
+}
+
+.jumpActions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.jumpButton {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-3);
+}
+
 .tableScroll {
-  overflow-x: auto;
+  max-height: 420px;
+  overflow: auto;
   border: var(--border-width) solid var(--color-divider);
 }
 
@@ -29,7 +61,11 @@
 }
 
 .table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   background: var(--color-surface-raised);
+  box-shadow: inset 0 -1px 0 var(--color-divider);
   font-weight: 600;
   white-space: nowrap;
 }

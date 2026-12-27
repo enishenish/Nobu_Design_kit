@@ -2,11 +2,20 @@ export const logsScenarios = ['default', 'empty', 'long-content'] as const
 export const logStatuses = ['success', 'warning', 'danger'] as const
 export const logStatusFilters = ['all', 'success', 'warning', 'danger'] as const
 export const seriesIds = ['series-a', 'series-b', 'series-c'] as const
+export const chartWindowPresets = [8, 12, 0] as const
 
 export type LogsScenario = typeof logsScenarios[number]
 export type LogStatus = typeof logStatuses[number]
 export type LogStatusFilter = typeof logStatusFilters[number]
 export type SeriesId = typeof seriesIds[number]
+export type ChartWindowSize = typeof chartWindowPresets[number]
+
+export type ChartWindowRange = {
+  startIndex: number
+  endIndex: number
+  visibleCount: number
+  maxStartIndex: number
+}
 
 export function isLogsScenario(value: string): value is LogsScenario {
   return logsScenarios.some(scenario => scenario === value)

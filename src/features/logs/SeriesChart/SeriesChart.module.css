@@ -95,11 +95,97 @@
   color: var(--color-text-muted);
 }
 
+.windowToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.windowControls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.windowButton {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-divider);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  font-weight: 500;
+}
+
+.windowButton:hover {
+  border-color: var(--color-control-border);
+  color: var(--color-text);
+}
+
+.windowButton[aria-pressed='true'] {
+  border-color: var(--color-primary-border);
+  background: color-mix(in srgb, var(--color-primary-surface) 14%, var(--color-surface-raised));
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.windowActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.windowRange {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
+  color: var(--color-text-muted);
+}
+
+.stepGroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stepButton {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-4);
+}
+
 .chartScroll {
   overflow-x: auto;
   border: var(--border-width) solid var(--color-divider);
   background: var(--color-bg);
   padding: var(--space-4);
+}
+
+.chartScroll[data-slidable='true'] {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.chartScroll[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.sliderBox {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-divider);
+  background: var(--color-surface-raised);
+}
+
+.slideHint {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--line-small);
 }
 
 .chartSvg {
@@ -190,7 +276,8 @@
 }
 
 .tableScroll {
-  overflow-x: auto;
+  max-height: 280px;
+  overflow: auto;
   border: var(--border-width) solid var(--color-divider);
 }
 
@@ -218,7 +305,11 @@
 }
 
 .dataTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   background: var(--color-surface-raised);
+  box-shadow: inset 0 -1px 0 var(--color-divider);
   font-weight: 600;
 }
 

@@ -1,5 +1,7 @@
 import { seriesIds } from './logsTypes.ts'
 import type {
+  ChartWindowRange,
+  ChartWindowSize,
   LogEntry,
   LogStatusFilter,
   LogsFilterState,
@@ -152,4 +154,57 @@ export function layoutEndLabels(
     result[item.id] = Math.max(minY, Math.min(maxY, item.y))
   }
   return result
+}
+
+export function computeChartWindow(
+  totalPoints: number,
+  windowSize: ChartWindowSize,
+  requestedStart: number,
+): ChartWindowRange {
+  if (totalPoints <= 0) {
+    return { startIndex: 0, endIndex: 0, visibleCount: 0, maxStartIndex: 0 }
+  }
+  const visibleCount = windowSize === 0 ? totalPoints : Math.min(totalPoints, windowSize)
+  const maxStartIndex = Math.max(0, totalPoints - visibleCount)
+  const startIndex = Math.max(0, Math.min(maxStartIndex, Math.trunc(requestedStart)))
+  return {
+    startIndex,
+    endIndex: startIndex + visibleCount,
+    visibleCount,
+    maxStartIndex,
+  }
+}
+
+export function sliceSeriesWindow(
+  seriesList: readonly SeriesData[],
+  timestamps: readonly string[],
+  range: ChartWindowRange,
+): { timestamps: string[]; seriesList: SeriesData[] } {
+  return {
+    timestamps: timestamps.slice(range.startIndex, range.endIndex),
+    seriesList: seriesList.map(item => ({
+      ...item,
+      values: item.values.slice(range.startIndex, range.endIndex),
+    })),
+  }
+}
+
+export function buildWindowTickLabels(
+  timestamps: readonly string[],
+  maxStartIndex: number,
+  tickCount = 5,
+): string[] {
+  if (timestamps.length === 0 || maxStartIndex <= 0) {
+    return []
+  }
+  const count = Math.min(tickCount, maxStartIndex + 1)
+  if (count <= 1) {
+    return [timestamps[0]]
+  }
+  const labels: string[] = []
+  for (let index = 0; index < count; index += 1) {
+    const pos = Math.round((index / (count - 1)) * maxStartIndex)
+    labels.push(timestamps[pos] ?? '')
+  }
+  return labels
 }

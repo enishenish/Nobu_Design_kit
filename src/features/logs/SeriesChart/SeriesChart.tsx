@@ -1,9 +1,20 @@
+import { useRef, useState } from 'react'
+import type { PointerEvent, WheelEvent } from 'react'
+import { Button } from '../../../ui/Button/Button'
 import { Checkbox } from '../../../ui/Checkbox/Checkbox'
 import { Panel } from '../../../ui/Panel/Panel'
+import { Slider } from '../../../ui/Slider/Slider'
 import { chartIndependenceNote, seriesDefinitions } from '../logsContent'
-import { computeYAxisScale, layoutEndLabels, summarizeSeries } from '../logsState'
-import { seriesIds } from '../logsTypes'
-import type { SeriesData, SeriesId, SeriesMarker } from '../logsTypes'
+import {
+  buildWindowTickLabels,
+  computeChartWindow,
+  computeYAxisScale,
+  layoutEndLabels,
+  sliceSeriesWindow,
+  summarizeSeries,
+} from '../logsState'
+import { chartWindowPresets, seriesIds } from '../logsTypes'
+import type { ChartWindowSize, SeriesData, SeriesId, SeriesMarker } from '../logsTypes'
 import styles from './SeriesChart.module.css'
 
 type SeriesChartProps = {
@@ -24,6 +35,15 @@ const MARGIN_BOTTOM = 40
 const PLOT_WIDTH = CHART_WIDTH - MARGIN_LEFT - MARGIN_RIGHT
 const PLOT_HEIGHT = CHART_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
 
+const DRAG_STEP_PX = 32
+const WHEEL_STEP_PX = 36
+
+const windowPresetLabels: Record<ChartWindowSize, string> = {
+  8: '8点',
+  12: '12点',
+  0: '全期間',
+}
+
 function renderMarker(marker: SeriesMarker, x: number, y: number, color: string, size = 4) {
   if (marker === 'circle') {
     return <circle cx={x} cy={y} r={size} fill={color} />
@@ -43,10 +63,94 @@ export function SeriesChart({
   selectedSeries,
   onToggleSeries,
 }: SeriesChartProps) {
+  const [windowSize, setWindowSize] = useState<ChartWindowSize>(12)
+  const [windowStart, setWindowStart] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const dragStateRef = useRef<{ pointerId: number; lastX: number } | null>(null)
+  const wheelAccumRef = useRef(0)
+
   const hasData = timestamps.length > 0
   const activeSeriesList = selectedSeries.map(id => series[id])
   const scale = computeYAxisScale(activeSeriesList)
-  const pointCount = timestamps.length
+  const range = computeChartWindow(timestamps.length, windowSize, windowStart)
+  const windowed = sliceSeriesWindow(activeSeriesList, timestamps, range)
+  const visibleTimestamps = windowed.timestamps
+  const visibleSeriesList = windowed.seriesList
+  const pointCount = visibleTimestamps.length
+  const stepSpan = Math.max(1, Math.floor(range.visibleCount / 2))
+  const canSlide = range.maxStartIndex > 0
+
+  const shiftWindow = (delta: number) => {
+    setWindowStart(current => {
+      const clamped = Math.max(0, Math.min(range.maxStartIndex, current))
+      return Math.max(0, Math.min(range.maxStartIndex, clamped + delta))
+    })
+  }
+
+  const handleWindowSizeChange = (nextSize: ChartWindowSize) => {
+    setWindowSize(nextSize)
+    setWindowStart(current => {
+      const nextRange = computeChartWindow(timestamps.length, nextSize, current)
+      return nextRange.startIndex
+    })
+  }
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (!canSlide || event.button !== 0) {
+      return
+    }
+    dragStateRef.current = { pointerId: event.pointerId, lastX: event.clientX }
+    event.currentTarget.setPointerCapture(event.pointerId)
+    setIsDragging(true)
+  }
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current
+    if (!drag || drag.pointerId !== event.pointerId) {
+      return
+    }
+    const deltaX = event.clientX - drag.lastX
+    if (Math.abs(deltaX) < DRAG_STEP_PX) {
+      return
+    }
+    const steps = Math.trunc(deltaX / DRAG_STEP_PX)
+    drag.lastX += steps * DRAG_STEP_PX
+    shiftWindow(-steps)
+  }
+
+  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current
+    if (!drag || drag.pointerId !== event.pointerId) {
+      return
+    }
+    dragStateRef.current = null
+    setIsDragging(false)
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+  }
+
+  const handleWheel = (event: WheelEvent<HTMLDivElement>) => {
+    if (!canSlide) {
+      return
+    }
+    const horizontalDelta =
+      Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        ? event.deltaX
+        : event.shiftKey && event.deltaY !== 0
+          ? event.deltaY
+          : 0
+    if (horizontalDelta === 0) {
+      return
+    }
+    event.preventDefault()
+    wheelAccumRef.current += horizontalDelta
+    if (Math.abs(wheelAccumRef.current) >= WHEEL_STEP_PX) {
+      const steps = Math.trunc(wheelAccumRef.current / WHEEL_STEP_PX)
+      wheelAccumRef.current -= steps * WHEEL_STEP_PX
+      shiftWindow(steps)
+    }
+  }
 
   const xAt = (index: number) =>
     pointCount <= 1 ? MARGIN_LEFT + PLOT_WIDTH / 2 : MARGIN_LEFT + (index / (pointCount - 1)) * PLOT_WIDTH
@@ -54,21 +158,25 @@ export function SeriesChart({
   const yAt = (value: number) => MARGIN_TOP + PLOT_HEIGHT - (value / scale.max) * PLOT_HEIGHT
 
   const endLabelItems = hasData
-    ? activeSeriesList.flatMap(item => {
+    ? visibleSeriesList.flatMap(item => {
         const lastValue = item.values.at(-1)
         return typeof lastValue === 'number' ? [{ id: item.id, y: yAt(lastValue) }] : []
       })
     : []
   const placedEndLabels = layoutEndLabels(endLabelItems, 18, MARGIN_TOP + 8, MARGIN_TOP + PLOT_HEIGHT - 4)
 
-  const summaries = activeSeriesList.flatMap(item => {
-    const summary = summarizeSeries(item, timestamps)
+  const summaries = visibleSeriesList.flatMap(item => {
+    const summary = summarizeSeries(item, visibleTimestamps)
     return summary ? [summary] : []
   })
 
   const selectedLabelSummary = activeSeriesList.length > 0
     ? activeSeriesList.map(item => item.label).join('、')
     : 'なし'
+  const windowLabel = hasData
+    ? `${visibleTimestamps[0]} – ${visibleTimestamps[visibleTimestamps.length - 1]} UTC`
+    : ''
+  const windowTickLabels = buildWindowTickLabels(timestamps, range.maxStartIndex, 5)
 
   return (
     <Panel
@@ -141,7 +249,58 @@ export function SeriesChart({
           </div>
         ) : (
           <>
-            <div className={styles.chartScroll} tabIndex={0} role="region" aria-label="時系列折れ線グラフ">
+            <div className={styles.windowToolbar}>
+              <div className={styles.windowControls} role="group" aria-label="グラフの表示点数">
+                {chartWindowPresets.map(preset => (
+                  <button
+                    key={preset}
+                    type="button"
+                    className={styles.windowButton}
+                    aria-pressed={windowSize === preset}
+                    onClick={() => handleWindowSizeChange(preset)}
+                  >
+                    {windowPresetLabels[preset]}
+                  </button>
+                ))}
+              </div>
+              <div className={styles.windowActions}>
+                <span className={styles.windowRange}>
+                  {`${windowLabel}（${String(range.startIndex + 1)}–${String(range.endIndex)} / ${String(timestamps.length)}点）`}
+                </span>
+                <div className={styles.stepGroup}>
+                  <Button
+                    variant="secondary"
+                    className={styles.stepButton}
+                    disabled={!canSlide || range.startIndex === 0}
+                    onClick={() => shiftWindow(-stepSpan)}
+                  >
+                    ← 前へ
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    className={styles.stepButton}
+                    disabled={!canSlide || range.startIndex >= range.maxStartIndex}
+                    onClick={() => shiftWindow(stepSpan)}
+                  >
+                    次へ →
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className={styles.chartScroll}
+              tabIndex={0}
+              role="region"
+              aria-label="時系列折れ線グラフ"
+              data-slidable={canSlide ? 'true' : undefined}
+              data-dragging={isDragging ? 'true' : undefined}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              onWheel={handleWheel}
+            >
               <svg
                 className={styles.chartSvg}
                 viewBox={`0 0 ${String(CHART_WIDTH)} ${String(CHART_HEIGHT)}`}
@@ -150,7 +309,7 @@ export function SeriesChart({
               >
                 <title id="logs-chart-svg-title">時系列サンプルグラフ（単位: {unit}）</title>
                 <desc id="logs-chart-svg-desc">
-                  期間 {dateLabel} {timestamps[0]} から {timestamps[timestamps.length - 1]}。表示中の系列: {selectedLabelSummary}。
+                  期間 {dateLabel} {visibleTimestamps[0]} から {visibleTimestamps[visibleTimestamps.length - 1]}。表示中の系列: {selectedLabelSummary}。
                 </desc>
 
                 <text
@@ -188,8 +347,11 @@ export function SeriesChart({
                   className={styles.axisLine}
                 />
 
-                {timestamps.map((time, index) => {
-                  if (pointCount > 8 && index % 2 === 1 && index !== pointCount - 1) {
+                {visibleTimestamps.map((time, index) => {
+                  if (pointCount > 14 && index % 4 !== 0 && index !== pointCount - 1) {
+                    return null
+                  }
+                  if (pointCount > 8 && pointCount <= 14 && index % 2 === 1 && index !== pointCount - 1) {
                     return null
                   }
                   const x = xAt(index)
@@ -214,7 +376,7 @@ export function SeriesChart({
                   )
                 })}
 
-                {activeSeriesList.map(item => {
+                {visibleSeriesList.map(item => {
                   const def = seriesDefinitions[item.id]
                   const color = `var(${def.tokenVar})`
                   const points = item.values
@@ -253,8 +415,27 @@ export function SeriesChart({
               </svg>
             </div>
 
+            {canSlide && (
+              <div className={styles.sliderBox}>
+                <Slider
+                  label="時間軸をスライド"
+                  min={0}
+                  max={range.maxStartIndex}
+                  step={1}
+                  value={range.startIndex}
+                  unit=""
+                  valueDisplay={windowLabel}
+                  tickLabels={windowTickLabels}
+                  onChange={event => setWindowStart(Number(event.target.value))}
+                />
+                <p className={styles.slideHint}>
+                  スライダー・左右ドラッグ・横スクロール・矢印キーで表示期間をスライドできます。
+                </p>
+              </div>
+            )}
+
             <div className={styles.summarySection}>
-              <h3 className={styles.subheading}>要約（選択中の系列）</h3>
+              <h3 className={styles.subheading}>要約（表示期間の選択系列）</h3>
               <ul className={styles.summaryList}>
                 {summaries.map(summary => {
                   const def = seriesDefinitions[summary.id]
@@ -280,12 +461,12 @@ export function SeriesChart({
             <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="時系列データの数表">
               <table className={styles.dataTable}>
                 <caption className={styles.tableCaption}>
-                  時系列データの数表（単位: {unit} / 時刻: {dateLabel}）
+                  時系列データの数表（単位: {unit} / 時刻: {dateLabel} / 表示: {windowLabel}）
                 </caption>
                 <thead>
                   <tr>
                     <th scope="col">時刻 (UTC)</th>
-                    {activeSeriesList.map(item => {
+                    {visibleSeriesList.map(item => {
                       const def = seriesDefinitions[item.id]
                       return (
                         <th key={item.id} scope="col" className={styles.numericCol}>
@@ -297,10 +478,10 @@ export function SeriesChart({
                   </tr>
                 </thead>
                 <tbody>
-                  {timestamps.map((time, index) => (
+                  {visibleTimestamps.map((time, index) => (
                     <tr key={time}>
                       <th scope="row" className={styles.timeCell}>{time}</th>
-                      {activeSeriesList.map(item => (
+                      {visibleSeriesList.map(item => (
                         <td key={item.id} className={styles.numericCell}>
                           {item.values[index]}
                         </td>

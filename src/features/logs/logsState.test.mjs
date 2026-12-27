@@ -2,20 +2,23 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createLogsDataset } from './logsFixtures.ts'
 import {
+  buildWindowTickLabels,
+  computeChartWindow,
   computeYAxisScale,
   countLogsByStatus,
   filterLogs,
   hasActiveLogFilter,
   layoutEndLabels,
   normalizeSearchQuery,
+  sliceSeriesWindow,
   summarizeSeries,
   toggleSeriesSelection,
 } from './logsState.ts'
 import { seriesIds } from './logsTypes.ts'
 
-test('default dataset contains >= 12 logs across all statuses, required search keywords, and 3x12 series', () => {
+test('default dataset contains >= 36 logs across all statuses, required search keywords, and 3x36 series', () => {
   const dataset = createLogsDataset('default')
-  assert.ok(dataset.logs.length >= 12)
+  assert.ok(dataset.logs.length >= 36)
   const counts = countLogsByStatus(dataset.logs)
   assert.ok(counts.success > 0)
   assert.ok(counts.warning > 0)
@@ -27,10 +30,10 @@ test('default dataset contains >= 12 logs across all statuses, required search k
   assert.ok(combinedText.includes('送信'))
   assert.ok(combinedText.includes('timeout'))
 
-  assert.equal(dataset.timestamps.length, 12)
+  assert.equal(dataset.timestamps.length, 36)
   assert.equal(dataset.unit, '件')
   for (const id of seriesIds) {
-    assert.equal(dataset.series[id].values.length, 12)
+    assert.equal(dataset.series[id].values.length, 36)
   }
 })
 
@@ -121,14 +124,50 @@ test('summarizeSeries computes latest, min, max, total and returns null for empt
   assert.deepEqual(summary, {
     id: 'series-a',
     label: '系列A',
-    latest: 46,
-    latestTime: '20:00',
-    min: 18,
-    minTime: '09:00',
-    max: 52,
+    latest: 18,
+    latestTime: '23:30',
+    min: 12,
+    minTime: '06:00',
+    max: 61,
     maxTime: '19:00',
-    total: 432,
+    total: 1300,
   })
+})
+
+test('computeChartWindow, sliceSeriesWindow, and buildWindowTickLabels clamp and slice cleanly', () => {
+  assert.deepEqual(computeChartWindow(0, 12, 5), {
+    startIndex: 0,
+    endIndex: 0,
+    visibleCount: 0,
+    maxStartIndex: 0,
+  })
+
+  assert.deepEqual(computeChartWindow(36, 12, 99), {
+    startIndex: 24,
+    endIndex: 36,
+    visibleCount: 12,
+    maxStartIndex: 24,
+  })
+
+  assert.deepEqual(computeChartWindow(36, 0, 10), {
+    startIndex: 0,
+    endIndex: 36,
+    visibleCount: 36,
+    maxStartIndex: 0,
+  })
+
+  const dataset = createLogsDataset('default')
+  const range = computeChartWindow(dataset.timestamps.length, 8, 4)
+  const sliced = sliceSeriesWindow([dataset.series['series-a']], dataset.timestamps, range)
+  assert.equal(sliced.timestamps.length, 8)
+  assert.equal(sliced.timestamps[0], dataset.timestamps[4])
+  assert.equal(sliced.timestamps[7], dataset.timestamps[11])
+  assert.equal(sliced.seriesList[0].values.length, 8)
+
+  const ticks = buildWindowTickLabels(dataset.timestamps, 24, 5)
+  assert.equal(ticks.length, 5)
+  assert.equal(ticks[0], dataset.timestamps[0])
+  assert.equal(ticks[4], dataset.timestamps[24])
 })
 
 test('layoutEndLabels separates overlapping label y positions within bounds', () => {

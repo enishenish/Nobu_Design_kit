@@ -10,6 +10,7 @@ export type SliderProps = Omit<ComponentProps<'input'>, 'type' | 'value'> & {
   max?: number
   step?: number
   unit?: string
+  valueDisplay?: string
   showTicks?: boolean
   tickLabels?: readonly string[]
 }
@@ -23,6 +24,7 @@ export function Slider({
   max = 100,
   step = 1,
   unit = '%',
+  valueDisplay,
   showTicks = true,
   tickLabels = defaultTickLabels,
   id,
@@ -34,7 +36,7 @@ export function Slider({
   const sliderId = id ?? generatedId
   const span = max - min
   const ratio = span > 0 ? Math.max(0, Math.min(100, ((value - min) / span) * 100)) : 0
-  const percentText = `${String(value)}${unit}`
+  const percentText = valueDisplay ?? `${String(value)}${unit}`
   const sliderStyle = { '--slider-value': `${String(ratio)}%` } as CSSProperties
 
   return (
@@ -46,8 +48,14 @@ export function Slider({
       <div className={styles.header}>
         <label htmlFor={sliderId} className={styles.label}>{label}</label>
         <output htmlFor={sliderId} className={styles.output} aria-live="off">
-          <span className={styles.outputValue}>{String(value)}</span>
-          {unit && <span className={styles.outputUnit}>{unit}</span>}
+          {valueDisplay ? (
+            <span className={styles.outputText}>{valueDisplay}</span>
+          ) : (
+            <>
+              <span className={styles.outputValue}>{String(value)}</span>
+              {unit && <span className={styles.outputUnit}>{unit}</span>}
+            </>
+          )}
         </output>
       </div>
       <div className={styles.slider}>
@@ -79,8 +87,8 @@ export function Slider({
             )}
             {tickLabels.length > 0 && (
               <div className={styles.labels}>
-                {tickLabels.map(tickLabel => (
-                  <span key={tickLabel} className={styles.tickLabel}>{tickLabel}</span>
+                {tickLabels.map((tickLabel, index) => (
+                  <span key={`${tickLabel}-${String(index)}`} className={styles.tickLabel}>{tickLabel}</span>
                 ))}
               </div>
             )}
