@@ -1,8 +1,10 @@
 .button {
   --button-stroke: var(--border-control);
-  --button-fill-opacity: var(--button-tint-opacity);
-  --button-hover-opacity: var(--button-tint-hover-opacity);
-  --button-pressed-opacity: var(--button-tint-pressed-opacity);
+  --button-base: 6%;
+  --button-rim: 10%;
+  --button-chamfer: 11%;
+  --button-sheen: var(--color-control-thumb-off);
+  --button-sheen-alpha: 15%;
   position: relative;
   isolation: isolate;
   min-height: var(--control-height);
@@ -54,9 +56,26 @@
 
 .button::after {
   inset: var(--button-stroke);
-  background: var(--button-tint);
-  opacity: var(--button-fill-opacity);
-  transition: opacity var(--motion-short) ease;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--button-sheen) var(--button-sheen-alpha), transparent) 0px,
+      transparent var(--button-edge-top)
+    ),
+    linear-gradient(
+      315deg,
+      color-mix(in srgb, var(--button-tint) var(--button-chamfer), transparent) 0px,
+      transparent var(--button-edge-chamfer)
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--button-tint) var(--button-rim), transparent) 0px,
+      transparent var(--button-edge-side),
+      transparent calc(100% - var(--button-edge-side)),
+      color-mix(in srgb, var(--button-tint) var(--button-rim), transparent) 100%
+    ),
+    color-mix(in srgb, var(--button-tint) var(--button-base), transparent);
+  transition: background var(--motion-short) ease;
   --inner-start: calc(var(--cut-control-start) - var(--button-stroke) * var(--cut-inset-ratio));
   --inner-end: calc(var(--cut-control-end) - var(--button-stroke) * var(--cut-inset-ratio));
   clip-path: polygon(
@@ -80,6 +99,7 @@
   --button-border: var(--color-primary-border);
   --button-text: var(--color-button-primary-text);
   --button-tint: var(--color-primary-surface);
+  --button-sheen: var(--color-control-beam-core);
 }
 
 .secondary {
@@ -92,32 +112,75 @@
   --button-border: var(--color-danger);
   --button-text: var(--color-danger);
   --button-tint: var(--color-danger);
-  --button-fill-opacity: var(--button-danger-tint-opacity);
-  --button-hover-opacity: var(--button-danger-tint-hover-opacity);
-  --button-pressed-opacity: var(--button-danger-tint-pressed-opacity);
+  --button-sheen: var(--color-danger);
+  --button-base: 3.5%;
+  --button-rim: 7%;
+  --button-chamfer: 8%;
+  --button-sheen-alpha: 11%;
 }
 
 .button:is(:hover, :focus-visible):not(:disabled) {
   --button-stroke: var(--border-control-hover);
-  --button-fill-opacity: var(--button-hover-opacity);
+  --button-base: 13%;
+  --button-rim: 18%;
+  --button-chamfer: 19%;
+  --button-sheen-alpha: 25%;
+}
+
+.danger:is(:hover, :focus-visible):not(:disabled) {
+  --button-base: 7.5%;
+  --button-rim: 12%;
+  --button-chamfer: 13%;
+  --button-sheen-alpha: 18%;
+}
+
+.quiet:is(:hover, :focus-visible):not(:disabled) {
+  --button-base: 10%;
+  --button-rim: 13%;
+  --button-chamfer: 14%;
+  --button-sheen-alpha: 20%;
 }
 
 .button:active:not(:disabled) {
   --button-stroke: var(--border-control-pressed);
-  --button-fill-opacity: var(--button-pressed-opacity);
+  --button-base: 21%;
+  --button-rim: 7%;
+  --button-chamfer: 7%;
+  --button-sheen-alpha: 9%;
+}
+
+.danger:active:not(:disabled) {
+  --button-base: 12%;
+  --button-rim: 5%;
+  --button-chamfer: 5%;
+  --button-sheen-alpha: 7%;
+}
+
+.quiet:active:not(:disabled) {
+  --button-base: 18%;
+  --button-rim: 6%;
+  --button-chamfer: 6%;
+  --button-sheen-alpha: 8%;
 }
 
 .quiet:not(:hover, :focus-visible, :active, :disabled) {
   --button-border: transparent;
-  --button-fill-opacity: 0;
+  --button-base: 0%;
+  --button-rim: 0%;
+  --button-chamfer: 0%;
+  --button-sheen-alpha: 0%;
 }
 
 .button:disabled {
   --button-border: var(--color-divider);
   --button-text: var(--color-text-muted);
   --button-tint: var(--color-control-border);
-  --button-fill-opacity: var(--button-tint-disabled-opacity);
   cursor: not-allowed;
+}
+
+.button:disabled::after {
+  background: var(--button-tint);
+  opacity: var(--button-tint-disabled-opacity);
 }
 
 @media (forced-colors: active) {

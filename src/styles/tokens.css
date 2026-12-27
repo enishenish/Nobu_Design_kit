@@ -64,6 +64,9 @@
   --button-danger-tint-hover-opacity: 0.08;
   --button-danger-tint-pressed-opacity: 0.12;
   --button-tint-disabled-opacity: 0.03;
+  --button-edge-top: 3px;
+  --button-edge-side: 4px;
+  --button-edge-chamfer: 8px;
   --cut-inset-ratio: 0.5858;
   --cut-border-adjustment: calc(var(--border-width) * var(--cut-inset-ratio));
   --focus-width: 2px;
