@@ -134,7 +134,7 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | [finalize-lib-css.mjs](scripts/finalize-lib-css.mjs) | `tokens.css` / `base.css` / `components.css` の結合・配布CSS生成 |
 | [check-design-kit.mjs](skills/nobu-design-kit/scripts/check-design-kit.mjs) / [check-design-kit.test.mjs](scripts/check-design-kit.test.mjs) | 外部依存ゼロのデザインガードレール機械検査CLI（`design-kit-check`）と単体テスト（12件） |
 | [check-version.mjs](scripts/check-version.mjs) | パッケージ・スキル・ドキュメントのバージョン整合検査 |
-| [manage-skill.mjs](scripts/manage-skill.mjs) / [manage-skill.test.mjs](scripts/manage-skill.test.mjs) | `nobu-design-kit` スキルの導入・更新・確認・削除CLI（`design-kit-skill`）とテスト（9件） |
+| [manage-skill.mjs](scripts/manage-skill.mjs) / [manage-skill.test.mjs](scripts/manage-skill.test.mjs) | `nobu-design-kit` スキルの導入・更新・確認・削除CLI（`design-kit-skill`）とテスト（13件） |
 | [nobu-design-kit SKILL.md](skills/nobu-design-kit/SKILL.md) / [components-api.md](skills/nobu-design-kit/references/components-api.md) / [tokens-cheatsheet.md](skills/nobu-design-kit/references/tokens-cheatsheet.md) / [consumer-agents-snippet.md](skills/nobu-design-kit/references/consumer-agents-snippet.md) | 他プロジェクト・AIハーネス向け利用スキルとAPI/トークン/導入ガイド |
 | [Checkbox.tsx](src/ui/Checkbox/Checkbox.tsx) / [Checkbox.module.css](src/ui/Checkbox/Checkbox.module.css) | チェックボックス（`indeterminate`・`disabled` 対応） |
 | [Radio.tsx](src/ui/Radio/Radio.tsx) / [Radio.module.css](src/ui/Radio/Radio.module.css) | ラジオボタン（行＋補助値の括弧囲み） |

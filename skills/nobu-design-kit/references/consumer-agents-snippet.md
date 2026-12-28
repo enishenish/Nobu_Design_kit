@@ -28,9 +28,10 @@ npx --no-install design-kit-skill uninstall
 ```
 
 Supported `design-kit-skill` options:
-- `--global`: Target `~/.gemini/config/skills/nobu-design-kit` (or `$DESIGN_KIT_SKILL_HOME`) instead of `<project>/.agents/skills/nobu-design-kit`
-- `--project <dir>` / `--target <dir>`: Specify target project or explicit target directory
-- `--copy` (default, writes `.design-kit-skill.json` manifest) / `--link` (symlink or directory junction)
+- `--agent <agy|claude|codex|all>`: Target Antigravity (`agy`, default), Claude Code (`claude`), Codex (`codex`), or all three (`all`)
+- `--global`: Target global agent skill dirs (`~/.gemini/config/skills`, `~/.claude/skills`, `~/.agents/skills`; `$DESIGN_KIT_SKILL_HOME` overrides `agy` only)
+- `--project <dir>` / `--target <dir>`: Specify target project (`.agents/skills` for `agy`/`codex`, `.claude/skills` for `claude`) or explicit target directory
+- `--copy` (default, writes `.design-kit-skill.json` manifest with SHA-256 hashes) / `--link` (symlink or directory junction)
 - `--force`: Overwrite an existing managed installation during `install` (never removes or overwrites unmanaged directories or user-modified copies)
 - `--json`, `--version`, `--help`
 

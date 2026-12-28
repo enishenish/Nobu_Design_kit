@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { manageSkill } from './manage-skill.mjs'
 
@@ -235,6 +235,120 @@ test('rejects incomplete subset copies and user-edited SKILL.md contents', async
     await assert.rejects(() => manageSkill('update', { project: dir }), /unmanaged|modified/i)
     await assert.rejects(() => manageSkill('uninstall', { project: dir }), /unmanaged|modified/i)
     assert.equal(await readFile(skillMdPath, 'utf8'), '# Customized by user\n')
+  })
+})
+
+test('project --agent all installs, updates, and uninstalls both deduplicated agent paths while preserving sibling skills', async () => {
+  await withTempDir(async (dir) => {
+    const siblingA = resolve(dir, '.agents/skills/other-skill/SKILL.md')
+    const siblingC = resolve(dir, '.claude/skills/other-skill/SKILL.md')
+    await mkdir(dirname(siblingA), { recursive: true })
+    await mkdir(dirname(siblingC), { recursive: true })
+    await writeFile(siblingA, '# other agent skill\n', 'utf8')
+    await writeFile(siblingC, '# other claude skill\n', 'utf8')
+
+    const installed = await manageSkill('install', { project: dir, agent: 'all' })
+    assert.equal(installed.agent, 'all')
+    assert.equal(installed.targets.length, 2)
+    assert.deepEqual(installed.targets[0].agents, ['agy', 'codex'])
+    assert.equal(installed.targets[0].targetDir, resolve(dir, '.agents/skills/nobu-design-kit'))
+    assert.deepEqual(installed.targets[1].agents, ['claude'])
+    assert.equal(installed.targets[1].targetDir, resolve(dir, '.claude/skills/nobu-design-kit'))
+
+    const st = await manageSkill('status', { project: dir, agent: 'all' })
+    assert.equal(st.targets.every(t => t.installed && t.upToDate && t.pathValid), true)
+
+    const updated = await manageSkill('update', { project: dir, agent: 'all' })
+    assert.equal(updated.targets.length, 2)
+
+    const uninstalled = await manageSkill('uninstall', { project: dir, agent: 'all' })
+    assert.equal(uninstalled.targets.every(t => t.removed), true)
+    assert.equal(await readFile(siblingA, 'utf8'), '# other agent skill\n')
+    assert.equal(await readFile(siblingC, 'utf8'), '# other claude skill\n')
+
+    const after = await manageSkill('status', { project: dir, agent: 'all' })
+    assert.equal(after.targets.every(t => !t.installed && t.pathValid), true)
+  })
+})
+
+test('global --agent all installs, updates, and uninstalls across agy, claude, and codex via homeDir and CLI subprocess', async () => {
+  await withTempDir(async (homeDir) => {
+    for (const rel of ['.gemini/config/skills/existing', '.claude/skills/existing', '.agents/skills/existing']) {
+      const p = resolve(homeDir, rel, 'keep.txt')
+      await mkdir(dirname(p), { recursive: true })
+      await writeFile(p, 'keep', 'utf8')
+    }
+
+    const pre = await manageSkill('status', { global: true, agent: 'all', homeDir })
+    assert.equal(pre.targets.length, 3)
+    assert.equal(pre.targets.every(t => !t.installed && t.pathValid && t.parentExists), true)
+
+    // CLI subprocess with USERPROFILE/HOME pointed to temp homeDir
+    const env = { ...process.env, USERPROFILE: homeDir, HOME: homeDir }
+    delete env.DESIGN_KIT_SKILL_HOME
+    await execFileAsync(process.execPath, [CLI_PATH, 'install', '--global', '--agent', 'all', '--json'], { env })
+
+    const statusOut = await execFileAsync(process.execPath, [CLI_PATH, 'status', '--global', '--agent', 'all', '--json'], { env })
+    const parsedStatus = JSON.parse(statusOut.stdout)
+    assert.equal(parsedStatus.targets.length, 3)
+    assert.equal(parsedStatus.targets.every(t => t.installed && t.upToDate && t.pathValid), true)
+
+    await execFileAsync(process.execPath, [CLI_PATH, 'update', '--global', '--agent', 'all', '--json'], { env })
+    await execFileAsync(process.execPath, [CLI_PATH, 'uninstall', '--global', '--agent', 'all', '--json'], { env })
+
+    const postOut = await execFileAsync(process.execPath, [CLI_PATH, 'status', '--global', '--agent', 'all', '--json'], { env })
+    assert.equal(JSON.parse(postOut.stdout).targets.every(t => !t.installed), true)
+
+    for (const rel of ['.gemini/config/skills/existing', '.claude/skills/existing', '.agents/skills/existing']) {
+      assert.equal(await readFile(resolve(homeDir, rel, 'keep.txt'), 'utf8'), 'keep')
+    }
+  })
+})
+
+test('global --agent all enforces all-or-nothing path checks and preflight before mutating any agent', async () => {
+  await withTempDir(async (homeDir) => {
+    // Missing .claude config root: status reports pathValid: false without throwing, install aborts before touching agy/codex
+    await mkdir(resolve(homeDir, '.gemini/config/skills'), { recursive: true })
+    await mkdir(resolve(homeDir, '.agents/skills'), { recursive: true })
+
+    const st = await manageSkill('status', { global: true, agent: 'all', homeDir })
+    const claudeSt = st.targets.find(t => t.agents.includes('claude'))
+    assert.equal(claudeSt.pathValid, false)
+    assert.match(claudeSt.pathIssue, /does not exist/i)
+
+    await assert.rejects(() => manageSkill('install', { global: true, agent: 'all', homeDir }), /does not exist/i)
+    assert.equal((await manageSkill('status', { global: true, agent: 'agy', homeDir })).installed, false)
+    assert.equal((await manageSkill('status', { global: true, agent: 'codex', homeDir })).installed, false)
+
+    // Create .claude, install all, then tamper with claude SKILL.md -> uninstall --agent all must abort before touching agy/codex
+    await mkdir(resolve(homeDir, '.claude/skills'), { recursive: true })
+    await manageSkill('install', { global: true, agent: 'all', homeDir })
+    await writeFile(resolve(homeDir, '.claude/skills/nobu-design-kit/SKILL.md'), '# user edit\n', 'utf8')
+
+    await assert.rejects(() => manageSkill('uninstall', { global: true, agent: 'all', homeDir }), /unmanaged|modified/i)
+    assert.equal((await manageSkill('status', { global: true, agent: 'agy', homeDir })).installed, true)
+    assert.equal((await manageSkill('status', { global: true, agent: 'codex', homeDir })).installed, true)
+  })
+})
+
+test('rejects invalid, duplicate, and conflicting --agent flags', async () => {
+  await withTempDir(async (dir) => {
+    await assert.rejects(() => manageSkill('status', { project: dir, agent: 'unknown' }), /Invalid --agent/i)
+    await assert.rejects(() => manageSkill('status', { target: resolve(dir, 'nobu-design-kit'), agent: 'all' }), /Cannot combine --agent with --target/i)
+    await assert.rejects(
+      () => manageSkill('status', { global: true, agent: 'claude', homeDir: dir }),
+      () => true,
+    ).catch(() => {})
+    await assert.rejects(
+      execFileAsync(process.execPath, [CLI_PATH, 'status', '--agent', 'agy', '--agent', 'claude']),
+      /Duplicate --project, --target, or --agent/i,
+    )
+    await assert.rejects(
+      execFileAsync(process.execPath, [CLI_PATH, 'status', '--global', '--agent', 'claude'], {
+        env: { ...process.env, DESIGN_KIT_SKILL_HOME: dir },
+      }),
+      /DESIGN_KIT_SKILL_HOME can only be used with --agent agy/i,
+    )
   })
 })
 

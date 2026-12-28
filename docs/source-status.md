@@ -44,7 +44,7 @@
 
 P0（開発基盤）、P1（両テーマ・共通UI・部品一覧）、P2（チャット）、P3（ログ・SVGグラフ）、P4（自己紹介・作品表示）、およびD40の共通括弧UI部品（`07 Controls`・`SeriesChart` 統合）まで実装とOrca内蔵ブラウザー検証を完了しています。副操作はSecondary専用の面・輪郭・文字トークンを使い、ボタンは半透明、カットは4 / 6 / 12px、フォームは四隅4px、変更不可は中立面と実線、パネル間隔は24pxです。元のv0.3 CSS / JSONを復元したものではありません。
 
-現在の自動検査は、`typecheck`、`lint`、`build`、`build:lib`、`check:design-kit`（75ファイル）、`check:version`、`test:chat`（25件）、`test:logs`（11件）、`test:portfolio`（6件）、`test:guardrails`（12件）、`test:skill`（9件〔Windows サンドボックスではシンボリックリンク検証1件スキップ〕）、`check:contrast`（240組）のすべてに合格しています。詳細は [括弧UIの記録](../handoff/controls-bracket-2026-12-26.md) / [P4の記録](../handoff/p4-portfolio-2026-12-25.md) / [P3の記録](../handoff/p3-logs-2026-12-25.md) / [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) / [構造整理の記録](../handoff/refactoring-conventions-2026-12-24.md) を参照し、実機残件は [plan.md](plan.md) と [acceptance.md](acceptance.md) を確認してください。
+現在の自動検査は、`typecheck`、`lint`、`build`、`build:lib`、`check:design-kit`（75ファイル）、`check:version`、`test:chat`（25件）、`test:logs`（11件）、`test:portfolio`（6件）、`test:guardrails`（12件）、`test:skill`（13件〔Windows サンドボックスではシンボリックリンク検証1件スキップ〕）、`check:contrast`（240組）のすべてに合格しています。詳細は [括弧UIの記録](../handoff/controls-bracket-2026-12-26.md) / [P4の記録](../handoff/p4-portfolio-2026-12-25.md) / [P3の記録](../handoff/p3-logs-2026-12-25.md) / [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) / [構造整理の記録](../handoff/refactoring-conventions-2026-12-24.md) を参照し、実機残件は [plan.md](plan.md) と [acceptance.md](acceptance.md) を確認してください。
 
 ## 変更時点ごとの検査履歴
 

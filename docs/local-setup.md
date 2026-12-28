@@ -68,8 +68,8 @@ npm run preview
 | npm run check:contrast -- --report handoff/contrast-new.md | 上記の検査と指定した新規ファイルへの保存。既存ファイルは上書きせず失敗する。引数なしではファイルを生成しない |
 | npm run check:design-kit | `design-kit-check` CLIを `--self` モードで本リポジトリ `src/` に実行 |
 | npm run check:version | `package.json`・`package-lock.json`・`check-design-kit.mjs`（`TOOL_VERSION`）・`SKILL.md`・`CHANGELOG.md`・`README.md` のバージョン整合を検査 |
-| npm run test:skill | `manage-skill` CLI（install / update / status / uninstall）のライフサイクル・安全性テスト9件を検査 |
-| npm run skill:install / skill:update / skill:status / skill:uninstall | `nobu-design-kit` スキルの配置・更新・状態確認・安全削除（`-- --global` / `-- --project <dir>` / `-- --target <dir>` / `-- --copy` / `-- --link` / `-- --force` / `-- --json` / `-- --version` / `-- --help`、`$DESIGN_KIT_SKILL_HOME` 対応） |
+| npm run test:skill | `manage-skill` CLI（install / update / status / uninstall）のライフサイクル・安全性テスト13件を検査 |
+| npm run skill:install / skill:update / skill:status / skill:uninstall | `nobu-design-kit` スキルの配置・更新・状態確認・安全削除（`-- --agent <agy|claude|codex|all>` / `-- --global` / `-- --project <dir>` / `-- --target <dir>` / `-- --copy` / `-- --link` / `-- --force` / `-- --json` / `-- --version` / `-- --help`、`$DESIGN_KIT_SKILL_HOME` 対応） |
 | npm run build | typecheck成功後にViteでdistを生成 |
 | npm run build:lib | Viteライブラリビルド・`.d.ts`生成・`dist-lib/styles.css` 等を生成 |
 | npm run prepare | パッケージ化・Git URL 導入時に `npm run build:lib` を自動実行 |

@@ -27,6 +27,8 @@ const MANIFEST_NAME = '.design-kit-skill.json'
 const MAX_MANIFEST_BYTES = 64 * 1024
 const MAX_SKILL_FILE_BYTES = 5 * 1024 * 1024
 const SHA256_RE = /^[0-9a-f]{64}$/
+const ALL_AGENTS = ['agy', 'claude', 'codex']
+const VALID_AGENTS = new Set([...ALL_AGENTS, 'all'])
 const SAFE_READ_FLAGS =
   fsConstants.O_RDONLY | (fsConstants.O_NOFOLLOW ?? 0) | (fsConstants.O_NONBLOCK ?? 0)
 const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][\da-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][\da-zA-Z-]*))*))?(?:\+([\da-zA-Z-]+(?:\.[\da-zA-Z-]+)*))?$/
@@ -64,7 +66,7 @@ function arraysEqual(a, b) {
 
 function assertNonEmptyString(value, label) {
   if (typeof value !== 'string' || value.trim().length === 0) {
-    throw new Error(`${label} must be a non-empty path.`)
+    throw new Error(`${label} must be a non-empty value.`)
   }
 }
 
@@ -147,6 +149,24 @@ async function findDeepestExistingAncestor(startPath) {
   }
 }
 
+async function checkDirComponent(dirPath) {
+  try {
+    const info = await lstat(dirPath)
+    if (info.isSymbolicLink()) {
+      return { exists: true, ok: false, reason: `Refusing symlinked parent directory: ${dirPath}` }
+    }
+    if (!info.isDirectory()) {
+      return { exists: true, ok: false, reason: `Parent path is not a directory: ${dirPath}` }
+    }
+    return { exists: true, ok: true, reason: null }
+  } catch (error) {
+    if (error && error.code === 'ENOENT') {
+      return { exists: false, ok: true, reason: null }
+    }
+    throw error
+  }
+}
+
 async function assertNoSymlinkAncestors(anchorRealPath, targetPath) {
   const rel = relative(anchorRealPath, dirname(targetPath))
   if (rel.startsWith('..') || isAbsolute(rel)) {
@@ -157,19 +177,12 @@ async function assertNoSymlinkAncestors(anchorRealPath, targetPath) {
   for (const part of rel.split(sep)) {
     if (!part || part === '.') continue
     current = resolve(current, part)
-    try {
-      const info = await lstat(current)
-      if (info.isSymbolicLink()) {
-        throw new Error(`Refusing symlinked parent directory: ${current}`)
-      }
-      if (!info.isDirectory()) {
-        throw new Error(`Parent path is not a directory: ${current}`)
-      }
-    } catch (error) {
-      if (error && error.code === 'ENOENT') {
-        return
-      }
-      throw error
+    const check = await checkDirComponent(current)
+    if (!check.ok) {
+      throw new Error(check.reason)
+    }
+    if (!check.exists) {
+      return
     }
   }
 }
@@ -189,8 +202,51 @@ async function assertStableAnchor(anchorRealPath, anchorIdentity, targetDir) {
   await assertNoSymlinkAncestors(anchorRealPath, targetDir)
 }
 
-export async function resolveValidatedTarget(options = {}) {
-  const { global: isGlobal = false, project, target, cwd = process.cwd(), copy = false, link = false } = options
+function getAgentSkillSubpath(agent, scope) {
+  if (scope === 'global') {
+    if (agent === 'agy') return ['.gemini', 'config', 'skills']
+    if (agent === 'claude') return ['.claude', 'skills']
+    if (agent === 'codex') return ['.agents', 'skills']
+  } else {
+    if (agent === 'agy' || agent === 'codex') return ['.agents', 'skills']
+    if (agent === 'claude') return ['.claude', 'skills']
+  }
+  throw new Error(`Unsupported agent "${agent}" for scope "${scope}".`)
+}
+
+function getGlobalConfigRootParts(agent) {
+  if (agent === 'agy') return ['.gemini', 'config']
+  if (agent === 'claude') return ['.claude']
+  if (agent === 'codex') return ['.agents']
+  throw new Error(`Unsupported agent "${agent}".`)
+}
+
+async function validateCommonTarget(targetDir, protectedRoots) {
+  if (basename(targetDir) !== SKILL_NAME) {
+    throw new Error(`Target directory leaf must be "${SKILL_NAME}": ${targetDir}`)
+  }
+  if (dirname(targetDir) === targetDir) {
+    throw new Error(`Refusing filesystem root target: ${targetDir}`)
+  }
+  for (const root of protectedRoots) {
+    if (isSameOrAncestor(targetDir, root)) {
+      throw new Error(`Refusing protected target or ancestor path: ${targetDir}`)
+    }
+  }
+}
+
+export async function resolveValidatedTargets(options = {}) {
+  const {
+    global: isGlobal = false,
+    project,
+    target,
+    agent,
+    homeDir,
+    cwd = process.cwd(),
+    copy = false,
+    link = false,
+  } = options
+
   if (copy && link) {
     throw new Error('Cannot specify both --copy and --link.')
   }
@@ -199,87 +255,215 @@ export async function resolveValidatedTarget(options = {}) {
     throw new Error('Specify at most one of --global, --project, or --target.')
   }
 
-  let targetDir
-  let anchorRealPath
-  let resolvedProject = null
+  let selectedAgents = ['agy']
+  if (agent !== undefined) {
+    assertNonEmptyString(agent, '--agent')
+    if (!VALID_AGENTS.has(agent)) {
+      throw new Error(`Invalid --agent "${agent}". Expected one of: agy, claude, codex, all.`)
+    }
+    if (target !== undefined) {
+      throw new Error('Cannot combine --agent with --target.')
+    }
+    selectedAgents = agent === 'all' ? [...ALL_AGENTS] : [agent]
+  }
+
+  const protectedBase = [homedir(), cwd, PACKAGE_ROOT, SOURCE_SKILL_DIR]
 
   if (target !== undefined) {
     assertNonEmptyString(target, '--target')
-    targetDir = resolve(cwd, target)
-    anchorRealPath = await findDeepestExistingAncestor(dirname(targetDir))
-  } else if (isGlobal) {
+    const targetDir = resolve(cwd, target)
+    await validateCommonTarget(targetDir, protectedBase)
+    const anchorRealPath = await findDeepestExistingAncestor(dirname(targetDir))
+    const anchorInfo = await lstat(anchorRealPath, { bigint: true })
+    const anchorIdentity = { dev: anchorInfo.dev, ino: anchorInfo.ino }
+    await assertStableAnchor(anchorRealPath, anchorIdentity, targetDir)
+    const parentCheck = await checkDirComponent(dirname(targetDir))
+    return [
+      {
+        agents: ['custom'],
+        targetDir,
+        anchorRealPath,
+        anchorIdentity,
+        parentExists: parentCheck.exists,
+        pathValid: true,
+        pathIssue: null,
+      },
+    ]
+  }
+
+  if (isGlobal) {
+    const rawHome = homeDir !== undefined ? resolve(cwd, homeDir) : homedir()
+    const homeInfo = await lstat(rawHome)
+    if (homeInfo.isSymbolicLink() || !homeInfo.isDirectory()) {
+      throw new Error(`Home directory must be a real directory: ${rawHome}`)
+    }
+    const homeReal = await realpath(rawHome)
+    const protectedRoots = [...protectedBase, rawHome, homeReal]
     const envHome = process.env.DESIGN_KIT_SKILL_HOME
-    let baseHome
-    if (envHome !== undefined) {
-      assertNonEmptyString(envHome, 'DESIGN_KIT_SKILL_HOME')
-      if (!isAbsolute(envHome)) {
-        throw new Error('DESIGN_KIT_SKILL_HOME must be an absolute path.')
+
+    if (envHome !== undefined && agent !== undefined && agent !== 'agy') {
+      throw new Error(`DESIGN_KIT_SKILL_HOME can only be used with --agent agy (not --agent ${agent}).`)
+    }
+
+    const specs = []
+    for (const ag of selectedAgents) {
+      if (envHome !== undefined && ag === 'agy') {
+        assertNonEmptyString(envHome, 'DESIGN_KIT_SKILL_HOME')
+        if (!isAbsolute(envHome)) {
+          throw new Error('DESIGN_KIT_SKILL_HOME must be an absolute path.')
+        }
+        const skillsParent = resolve(envHome)
+        const targetDir = resolve(skillsParent, SKILL_NAME)
+        await validateCommonTarget(targetDir, protectedRoots)
+        const anchorRealPath = await findDeepestExistingAncestor(skillsParent)
+        const anchorInfo = await lstat(anchorRealPath, { bigint: true })
+        const anchorIdentity = { dev: anchorInfo.dev, ino: anchorInfo.ino }
+        await assertStableAnchor(anchorRealPath, anchorIdentity, targetDir)
+        const parentCheck = await checkDirComponent(skillsParent)
+        specs.push({
+          agents: [ag],
+          targetDir,
+          anchorRealPath,
+          anchorIdentity,
+          parentExists: parentCheck.exists,
+          pathValid: true,
+          pathIssue: null,
+        })
+        continue
       }
-      baseHome = resolve(envHome)
-    } else {
-      baseHome = resolve(homedir(), '.gemini', 'config', 'skills')
+
+      const configParts = getGlobalConfigRootParts(ag)
+      const skillParts = getAgentSkillSubpath(ag, 'global')
+      const configRoot = resolve(homeReal, ...configParts)
+      const skillsParent = resolve(homeReal, ...skillParts)
+      const targetDir = resolve(skillsParent, SKILL_NAME)
+      await validateCommonTarget(targetDir, protectedRoots)
+
+      const homeAnchorInfo = await lstat(homeReal, { bigint: true })
+      const anchorIdentity = { dev: homeAnchorInfo.dev, ino: homeAnchorInfo.ino }
+
+      let pathValid = true
+      let pathIssue = null
+      let current = homeReal
+      for (const part of configParts) {
+        current = resolve(current, part)
+        const check = await checkDirComponent(current)
+        if (!check.ok) {
+          pathValid = false
+          pathIssue = check.reason
+          break
+        }
+        if (!check.exists) {
+          pathValid = false
+          pathIssue = `Agent config directory does not exist for "${ag}": ${configRoot}`
+          break
+        }
+      }
+
+      let parentExists = false
+      if (pathValid) {
+        const parentCheck = await checkDirComponent(skillsParent)
+        if (!parentCheck.ok) {
+          pathValid = false
+          pathIssue = parentCheck.reason
+        } else {
+          parentExists = parentCheck.exists
+        }
+      }
+
+      specs.push({
+        agents: [ag],
+        targetDir,
+        anchorRealPath: homeReal,
+        anchorIdentity,
+        parentExists,
+        pathValid,
+        pathIssue,
+      })
     }
-    targetDir = resolve(baseHome, SKILL_NAME)
-    anchorRealPath = await findDeepestExistingAncestor(baseHome)
-  } else {
-    if (project !== undefined) {
-      assertNonEmptyString(project, '--project')
-    }
-    resolvedProject = project !== undefined ? resolve(cwd, project) : resolve(cwd)
-    const projInfo = await lstat(resolvedProject)
-    if (projInfo.isSymbolicLink() || !projInfo.isDirectory()) {
-      throw new Error(`Project directory must be a real directory: ${resolvedProject}`)
-    }
-    anchorRealPath = await realpath(resolvedProject)
-    targetDir = resolve(anchorRealPath, '.agents', 'skills', SKILL_NAME)
+    return specs
   }
 
-  if (basename(targetDir) !== SKILL_NAME) {
-    throw new Error(`Target directory leaf must be "${SKILL_NAME}": ${targetDir}`)
+  // Project scope
+  if (project !== undefined) {
+    assertNonEmptyString(project, '--project')
   }
-  if (dirname(targetDir) === targetDir) {
-    throw new Error(`Refusing filesystem root target: ${targetDir}`)
+  const resolvedProject = project !== undefined ? resolve(cwd, project) : resolve(cwd)
+  const projInfo = await lstat(resolvedProject)
+  if (projInfo.isSymbolicLink() || !projInfo.isDirectory()) {
+    throw new Error(`Project directory must be a real directory: ${resolvedProject}`)
   }
+  const projectReal = await realpath(resolvedProject)
+  const projAnchorInfo = await lstat(projectReal, { bigint: true })
+  const anchorIdentity = { dev: projAnchorInfo.dev, ino: projAnchorInfo.ino }
+  const protectedRoots = [...protectedBase, resolvedProject, projectReal]
 
-  const protectedRoots = [homedir(), cwd, PACKAGE_ROOT, SOURCE_SKILL_DIR]
-  if (resolvedProject) protectedRoots.push(resolvedProject)
-  for (const root of protectedRoots) {
-    if (isSameOrAncestor(targetDir, root)) {
-      throw new Error(`Refusing protected target or ancestor path: ${targetDir}`)
+  const byTarget = new Map()
+  for (const ag of selectedAgents) {
+    const skillParts = getAgentSkillSubpath(ag, 'project')
+    const skillsParent = resolve(projectReal, ...skillParts)
+    const targetDir = resolve(skillsParent, SKILL_NAME)
+    await validateCommonTarget(targetDir, protectedRoots)
+    const key = normalizeForCompare(targetDir)
+    const existing = byTarget.get(key)
+    if (existing) {
+      existing.agents.push(ag)
+      continue
     }
+
+    let pathValid = true
+    let pathIssue = null
+    try {
+      await assertNoSymlinkAncestors(projectReal, targetDir)
+    } catch (error) {
+      pathValid = false
+      pathIssue = error instanceof Error ? error.message : String(error)
+    }
+    const parentCheck = pathValid ? await checkDirComponent(skillsParent) : { exists: false }
+
+    byTarget.set(key, {
+      agents: [ag],
+      targetDir,
+      anchorRealPath: projectReal,
+      anchorIdentity,
+      parentExists: parentCheck.exists,
+      pathValid,
+      pathIssue,
+    })
   }
 
-  const anchorInfo = await lstat(anchorRealPath, { bigint: true })
-  const anchorIdentity = { dev: anchorInfo.dev, ino: anchorInfo.ino }
-  await assertStableAnchor(anchorRealPath, anchorIdentity, targetDir)
-  return { targetDir, anchorRealPath, anchorIdentity }
+  return [...byTarget.values()]
+}
+
+export async function resolveValidatedTarget(options = {}) {
+  const specs = await resolveValidatedTargets(options)
+  return specs[0]
 }
 
 export function resolveTargetDir(options = {}) {
-  const { global: isGlobal = false, project, target, cwd = process.cwd() } = options
+  const { global: isGlobal = false, project, target, agent, homeDir, cwd = process.cwd() } = options
   if (target !== undefined) {
     assertNonEmptyString(target, '--target')
     return resolve(cwd, target)
   }
+  const effectiveAgent = agent === 'all' || agent === undefined ? 'agy' : agent
   if (isGlobal) {
     const envHome = process.env.DESIGN_KIT_SKILL_HOME
-    let baseHome
-    if (envHome !== undefined) {
+    if (envHome !== undefined && effectiveAgent === 'agy') {
       assertNonEmptyString(envHome, 'DESIGN_KIT_SKILL_HOME')
       if (!isAbsolute(envHome)) {
         throw new Error('DESIGN_KIT_SKILL_HOME must be an absolute path.')
       }
-      baseHome = resolve(envHome)
-    } else {
-      baseHome = resolve(homedir(), '.gemini', 'config', 'skills')
+      return resolve(resolve(envHome), SKILL_NAME)
     }
-    return resolve(baseHome, SKILL_NAME)
+    const rawHome = homeDir !== undefined ? resolve(cwd, homeDir) : homedir()
+    return resolve(rawHome, ...getAgentSkillSubpath(effectiveAgent, 'global'), SKILL_NAME)
   }
   if (project !== undefined) {
     assertNonEmptyString(project, '--project')
   }
   const projectDir = project !== undefined ? resolve(cwd, project) : resolve(cwd)
-  return resolve(projectDir, '.agents', 'skills', SKILL_NAME)
+  return resolve(projectDir, ...getAgentSkillSubpath(effectiveAgent, 'project'), SKILL_NAME)
 }
 
 function isSafeRelativePosixPath(relPath) {
@@ -716,151 +900,208 @@ async function writeTargetWithStaging(
   return resultManifest
 }
 
+async function uninstallSingleTarget(spec, state, canonicalSourceDir, sourceInventory, sourceVersion) {
+  if (!state.exists) {
+    return {
+      ok: true,
+      command: 'uninstall',
+      agents: spec.agents,
+      removed: false,
+      targetDir: spec.targetDir,
+      parentExists: spec.parentExists,
+      pathValid: spec.pathValid,
+      reason: 'not-installed',
+    }
+  }
+
+  await assertStableAnchor(spec.anchorRealPath, spec.anchorIdentity, spec.targetDir)
+  const freshState = await inspectTarget(spec.targetDir, canonicalSourceDir, sourceInventory, sourceVersion)
+  if (!identitiesMatch(state, freshState) || freshState.mode === 'unmanaged' || freshState.hasUnexpectedFiles) {
+    throw new Error(`Target changed concurrently at ${spec.targetDir}; aborting uninstall.`)
+  }
+
+  const nonce = `${String(Date.now())}-${Math.random().toString(36).slice(2, 8)}`
+  const quarantinePath = resolve(dirname(spec.targetDir), `.${SKILL_NAME}-uninstall-${nonce}`)
+  await rename(spec.targetDir, quarantinePath)
+  try {
+    await assertStableAnchor(spec.anchorRealPath, spec.anchorIdentity, spec.targetDir)
+    const quarantinedState = await inspectTarget(quarantinePath, canonicalSourceDir, sourceInventory, sourceVersion)
+    if (
+      !identitiesMatch(freshState, quarantinedState) ||
+      quarantinedState.hasUnexpectedFiles ||
+      quarantinedState.mode === 'unmanaged'
+    ) {
+      throw new Error(`Quarantined target failed identity or content validation at ${quarantinePath}.`)
+    }
+    await removeVerifiedTarget(quarantinePath, quarantinedState, sourceInventory, sourceVersion)
+  } catch (error) {
+    try {
+      await rename(quarantinePath, spec.targetDir)
+    } catch (restoreError) {
+      const msg = error instanceof Error ? error.message : String(error)
+      const rMsg = restoreError instanceof Error ? restoreError.message : String(restoreError)
+      throw new Error(`${msg} (failed to restore quarantined target from ${quarantinePath}: ${rMsg})`, {
+        cause: restoreError,
+      })
+    }
+    throw error
+  }
+
+  return {
+    ok: true,
+    command: 'uninstall',
+    agents: spec.agents,
+    removed: true,
+    targetDir: spec.targetDir,
+    parentExists: spec.parentExists,
+    pathValid: spec.pathValid,
+    previousMode: freshState.mode,
+  }
+}
+
 export async function manageSkill(command, options = {}) {
   const sourceVersion = await getSourceVersion()
   const canonicalSourceDir = await realpath(SOURCE_SKILL_DIR)
   const sourceInventory = await collectSourceInventory(canonicalSourceDir)
-  const { targetDir, anchorRealPath, anchorIdentity } = await resolveValidatedTarget(options)
-  const state = await inspectTarget(targetDir, canonicalSourceDir, sourceInventory, sourceVersion)
+  const specs = await resolveValidatedTargets(options)
+  const isMulti = options.agent === 'all'
 
   if (command === 'status') {
-    const installedVersion =
-      state.mode === 'link'
-        ? sourceVersion
-        : (state.manifest?.version ?? null)
-    return {
-      ok: true,
-      command,
-      installed: state.exists,
-      targetDir,
-      mode: state.mode,
-      installedVersion,
-      sourceVersion,
-      upToDate:
-        state.exists &&
-        state.mode !== 'unmanaged' &&
-        installedVersion === sourceVersion &&
-        state.matchesSourceInventory,
-      linkTarget: state.linkTarget,
-    }
-  }
-
-  if (command === 'install') {
-    const mode = options.link ? 'link' : 'copy'
-    if (state.exists) {
-      if (state.mode === 'unmanaged' || state.hasUnexpectedFiles) {
-        throw new Error(`Refusing to overwrite unmanaged or modified directory at ${targetDir}.`)
+    const results = []
+    for (const spec of specs) {
+      if (!spec.pathValid) {
+        results.push({
+          ok: true,
+          command,
+          agents: spec.agents,
+          installed: false,
+          targetDir: spec.targetDir,
+          parentExists: spec.parentExists,
+          pathValid: false,
+          pathIssue: spec.pathIssue,
+          mode: null,
+          installedVersion: null,
+          sourceVersion,
+          upToDate: false,
+          linkTarget: null,
+        })
+        continue
       }
-      if (!options.force) {
-        throw new Error(`Target already exists at ${targetDir}. Use "update" or pass --force to overwrite.`)
-      }
-    }
-    const manifest = await writeTargetWithStaging(
-      targetDir,
-      anchorRealPath,
-      anchorIdentity,
-      mode,
-      sourceVersion,
-      canonicalSourceDir,
-      sourceInventory,
-      state,
-      Boolean(options.force && state.exists),
-    )
-    return {
-      ok: true,
-      command,
-      targetDir,
-      mode: manifest.mode,
-      version: manifest.version,
-    }
-  }
 
-  if (command === 'update') {
-    if (!state.exists) {
-      throw new Error(`Skill is not installed at ${targetDir}. Use "install" first.`)
-    }
-    if (state.mode === 'unmanaged' || state.hasUnexpectedFiles) {
-      throw new Error(`Refusing to overwrite unmanaged or modified directory at ${targetDir}.`)
-    }
-    const mode = options.link ? 'link' : options.copy ? 'copy' : (state.mode === 'link' ? 'link' : 'copy')
-    const manifest = await writeTargetWithStaging(
-      targetDir,
-      anchorRealPath,
-      anchorIdentity,
-      mode,
-      sourceVersion,
-      canonicalSourceDir,
-      sourceInventory,
-      state,
-      true,
-    )
-    return {
-      ok: true,
-      command,
-      targetDir,
-      mode: manifest.mode,
-      previousVersion: state.manifest?.version ?? null,
-      version: manifest.version,
-    }
-  }
-
-  if (command === 'uninstall') {
-    if (!state.exists) {
-      return {
+      const state = await inspectTarget(spec.targetDir, canonicalSourceDir, sourceInventory, sourceVersion)
+      const installedVersion =
+        state.mode === 'link'
+          ? sourceVersion
+          : (state.manifest?.version ?? null)
+      results.push({
         ok: true,
         command,
-        removed: false,
-        targetDir,
-        reason: 'not-installed',
-      }
+        agents: spec.agents,
+        installed: state.exists,
+        targetDir: spec.targetDir,
+        parentExists: spec.parentExists,
+        pathValid: true,
+        mode: state.mode,
+        installedVersion,
+        sourceVersion,
+        upToDate:
+          state.exists &&
+          state.mode !== 'unmanaged' &&
+          installedVersion === sourceVersion &&
+          state.matchesSourceInventory,
+        linkTarget: state.linkTarget,
+      })
     }
-    if (state.mode === 'unmanaged' || state.hasUnexpectedFiles) {
-      throw new Error(`Refusing to remove unmanaged or modified directory at ${targetDir}.`)
+    return isMulti ? { ok: true, command, agent: 'all', targets: results } : results[0]
+  }
+
+  if (command !== 'install' && command !== 'update' && command !== 'uninstall') {
+    throw new Error(`Unknown command "${command}". Expected one of: install, update, status, uninstall.`)
+  }
+
+  // All-or-nothing preflight across every resolved target before mutating disk
+  const prepared = []
+  for (const spec of specs) {
+    if (!spec.pathValid) {
+      throw new Error(spec.pathIssue ?? `Invalid destination path: ${spec.targetDir}`)
+    }
+    await assertStableAnchor(spec.anchorRealPath, spec.anchorIdentity, spec.targetDir)
+    const state = await inspectTarget(spec.targetDir, canonicalSourceDir, sourceInventory, sourceVersion)
+
+    if (command === 'install') {
+      if (state.exists) {
+        if (state.mode === 'unmanaged' || state.hasUnexpectedFiles) {
+          throw new Error(`Refusing to overwrite unmanaged or modified directory at ${spec.targetDir}.`)
+        }
+        if (!options.force) {
+          throw new Error(`Target already exists at ${spec.targetDir}. Use "update" or pass --force to overwrite.`)
+        }
+      }
+    } else if (command === 'update') {
+      if (!state.exists) {
+        throw new Error(`Skill is not installed at ${spec.targetDir}. Use "install" first.`)
+      }
+      if (state.mode === 'unmanaged' || state.hasUnexpectedFiles) {
+        throw new Error(`Refusing to overwrite unmanaged or modified directory at ${spec.targetDir}.`)
+      }
+    } else if (state.exists && (state.mode === 'unmanaged' || state.hasUnexpectedFiles)) {
+      throw new Error(`Refusing to remove unmanaged or modified directory at ${spec.targetDir}.`)
     }
 
-    await assertStableAnchor(anchorRealPath, anchorIdentity, targetDir)
-    const freshState = await inspectTarget(targetDir, canonicalSourceDir, sourceInventory, sourceVersion)
-    if (!identitiesMatch(state, freshState) || freshState.mode === 'unmanaged' || freshState.hasUnexpectedFiles) {
-      throw new Error(`Target changed concurrently at ${targetDir}; aborting uninstall.`)
+    prepared.push({ spec, state })
+  }
+
+  const results = []
+  for (const { spec, state } of prepared) {
+    if (command === 'uninstall') {
+      results.push(await uninstallSingleTarget(spec, state, canonicalSourceDir, sourceInventory, sourceVersion))
+      continue
     }
 
-    const nonce = `${String(Date.now())}-${Math.random().toString(36).slice(2, 8)}`
-    const quarantinePath = resolve(dirname(targetDir), `.${SKILL_NAME}-uninstall-${nonce}`)
-    await rename(targetDir, quarantinePath)
-    try {
-      await assertStableAnchor(anchorRealPath, anchorIdentity, targetDir)
-      const quarantinedState = await inspectTarget(quarantinePath, canonicalSourceDir, sourceInventory, sourceVersion)
-      if (
-        !identitiesMatch(freshState, quarantinedState) ||
-        quarantinedState.hasUnexpectedFiles ||
-        quarantinedState.mode === 'unmanaged'
-      ) {
-        throw new Error(`Quarantined target failed identity or content validation at ${quarantinePath}.`)
-      }
-      await removeVerifiedTarget(quarantinePath, quarantinedState, sourceInventory, sourceVersion)
-    } catch (error) {
-      try {
-        await rename(quarantinePath, targetDir)
-      } catch (restoreError) {
-        const msg = error instanceof Error ? error.message : String(error)
-        const rMsg = restoreError instanceof Error ? restoreError.message : String(restoreError)
-        throw new Error(`${msg} (failed to restore quarantined target from ${quarantinePath}: ${rMsg})`, {
-          cause: restoreError,
-        })
-      }
-      throw error
-    }
+    const mode =
+      command === 'install'
+        ? (options.link ? 'link' : 'copy')
+        : (options.link ? 'link' : options.copy ? 'copy' : (state.mode === 'link' ? 'link' : 'copy'))
+    const allowOverwrite = command === 'update' ? true : Boolean(options.force && state.exists)
+    const manifest = await writeTargetWithStaging(
+      spec.targetDir,
+      spec.anchorRealPath,
+      spec.anchorIdentity,
+      mode,
+      sourceVersion,
+      canonicalSourceDir,
+      sourceInventory,
+      state,
+      allowOverwrite,
+    )
 
-    return {
-      ok: true,
-      command,
-      removed: true,
-      targetDir,
-      previousMode: freshState.mode,
+    if (command === 'install') {
+      results.push({
+        ok: true,
+        command,
+        agents: spec.agents,
+        targetDir: spec.targetDir,
+        parentExists: spec.parentExists,
+        pathValid: true,
+        mode: manifest.mode,
+        version: manifest.version,
+      })
+    } else {
+      results.push({
+        ok: true,
+        command,
+        agents: spec.agents,
+        targetDir: spec.targetDir,
+        parentExists: spec.parentExists,
+        pathValid: true,
+        mode: manifest.mode,
+        previousVersion: state.manifest?.version ?? null,
+        version: manifest.version,
+      })
     }
   }
 
-  throw new Error(`Unknown command "${command}". Expected one of: install, update, status, uninstall.`)
+  return isMulti ? { ok: true, command, agent: 'all', targets: results } : results[0]
 }
 
 function hasDuplicateValueFlag(argv, flagName) {
@@ -879,8 +1120,9 @@ function printHelp() {
     'Usage: design-kit-skill <install|update|status|uninstall> [options]',
     '',
     'Options:',
-    '  --global          Target ~/.gemini/config/skills/nobu-design-kit (or $DESIGN_KIT_SKILL_HOME)',
-    '  --project <dir>   Target <dir>/.agents/skills/nobu-design-kit (default: current directory)',
+    '  --agent <name>    Target agent(s): agy (default), claude, codex, or all',
+    '  --global          Target global skill dirs (~/.gemini/config/skills, ~/.claude/skills, ~/.agents/skills)',
+    '  --project <dir>   Target project skill dirs (.agents/skills or .claude/skills under <dir>; default: cwd)',
     '  --target <dir>    Explicit target directory ending in nobu-design-kit (mutually exclusive)',
     '  --copy            Install by copying files with a manifest (default)',
     '  --link            Install via directory symlink/junction',
@@ -899,10 +1141,43 @@ function isSameEntrypoint(argvPath, currentPath) {
   }
 }
 
+function printSingleResult(command, result) {
+  const agentTag = Array.isArray(result.agents) && result.agents.length > 0 ? ` [${result.agents.join(',')}]` : ''
+  if (command === 'status') {
+    if (!result.pathValid) {
+      console.log(`design-kit-skill:${agentTag} INVALID PATH at ${result.targetDir} (${result.pathIssue})`)
+    } else if (!result.installed) {
+      const parentNote = result.parentExists ? 'parent ready' : 'parent will be created'
+      console.log(
+        `design-kit-skill:${agentTag} NOT INSTALLED at ${result.targetDir} (${parentNote}; source v${result.sourceVersion})`,
+      )
+    } else {
+      const syncLabel = result.upToDate ? 'up-to-date' : 'outdated/unmanaged'
+      console.log(
+        `design-kit-skill:${agentTag} INSTALLED (${result.mode}) v${result.installedVersion ?? 'unknown'} at ${result.targetDir} [${syncLabel}; source v${result.sourceVersion}]`,
+      )
+    }
+  } else if (command === 'uninstall') {
+    if (result.removed) {
+      console.log(`design-kit-skill:${agentTag} UNINSTALLED from ${result.targetDir}`)
+    } else {
+      console.log(`design-kit-skill:${agentTag} nothing to uninstall at ${result.targetDir}`)
+    }
+  } else {
+    console.log(
+      `design-kit-skill:${agentTag} ${command.toUpperCase()} (${result.mode}) v${result.version} -> ${result.targetDir}`,
+    )
+  }
+}
+
 async function runCli() {
   const rawArgs = process.argv.slice(2)
-  if (hasDuplicateValueFlag(rawArgs, '--project') || hasDuplicateValueFlag(rawArgs, '--target')) {
-    console.error('design-kit-skill: Duplicate --project or --target option is not allowed.')
+  if (
+    hasDuplicateValueFlag(rawArgs, '--project') ||
+    hasDuplicateValueFlag(rawArgs, '--target') ||
+    hasDuplicateValueFlag(rawArgs, '--agent')
+  ) {
+    console.error('design-kit-skill: Duplicate --project, --target, or --agent option is not allowed.')
     process.exitCode = 2
     return
   }
@@ -916,6 +1191,7 @@ async function runCli() {
         global: { type: 'boolean', default: false },
         project: { type: 'string' },
         target: { type: 'string' },
+        agent: { type: 'string' },
         copy: { type: 'boolean', default: false },
         link: { type: 'boolean', default: false },
         force: { type: 'boolean', default: false },
@@ -956,6 +1232,7 @@ async function runCli() {
       global: values.global,
       project: values.project,
       target: values.target,
+      agent: values.agent,
       copy: values.copy,
       link: values.link,
       force: values.force,
@@ -966,23 +1243,12 @@ async function runCli() {
       return
     }
 
-    if (command === 'status') {
-      if (!result.installed) {
-        console.log(`design-kit-skill: NOT INSTALLED at ${result.targetDir} (source v${result.sourceVersion})`)
-      } else {
-        const syncLabel = result.upToDate ? 'up-to-date' : 'outdated/unmanaged'
-        console.log(
-          `design-kit-skill: INSTALLED (${result.mode}) v${result.installedVersion ?? 'unknown'} at ${result.targetDir} [${syncLabel}; source v${result.sourceVersion}]`,
-        )
-      }
-    } else if (command === 'uninstall') {
-      if (result.removed) {
-        console.log(`design-kit-skill: UNINSTALLED from ${result.targetDir}`)
-      } else {
-        console.log(`design-kit-skill: nothing to uninstall at ${result.targetDir}`)
+    if (Array.isArray(result.targets)) {
+      for (const item of result.targets) {
+        printSingleResult(command, item)
       }
     } else {
-      console.log(`design-kit-skill: ${command.toUpperCase()} (${result.mode}) v${result.version} -> ${result.targetDir}`)
+      printSingleResult(command, result)
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)

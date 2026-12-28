@@ -1,6 +1,6 @@
 # 受入条件
 
-P1–P4および共通括弧UI部品（`Bracket` / `Checkbox` / `Radio` / `Switch` / `Slider` / `Progress`）を実装し、`test:chat` 25件・`test:logs` 11件・`test:portfolio` 6件・`test:guardrails` 12件・`test:skill` 9件・`check:design-kit` 75ファイル・`check:version`・色240組・Orca内蔵ブラウザーでの主要操作と4幅×両テーマを確認済みです。確認結果・環境・未確認は [括弧UIの記録](../handoff/controls-bracket-2026-12-26.md)（[240組の色検査](../handoff/contrast-controls-2026-12-26.md)、[P4の記録](../handoff/p4-portfolio-2026-12-25.md)、[P3の記録](../handoff/p3-logs-2026-12-25.md)、[P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）を参照してください。純粋関数テストの合格を、実機受入完了と混同しません。
+P1–P4および共通括弧UI部品（`Bracket` / `Checkbox` / `Radio` / `Switch` / `Slider` / `Progress`）を実装し、`test:chat` 25件・`test:logs` 11件・`test:portfolio` 6件・`test:guardrails` 12件・`test:skill` 13件・`check:design-kit` 75ファイル・`check:version`・色240組・Orca内蔵ブラウザーでの主要操作と4幅×両テーマを確認済みです。確認結果・環境・未確認は [括弧UIの記録](../handoff/controls-bracket-2026-12-26.md)（[240組の色検査](../handoff/contrast-controls-2026-12-26.md)、[P4の記録](../handoff/p4-portfolio-2026-12-25.md)、[P3の記録](../handoff/p3-logs-2026-12-25.md)、[P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）を参照してください。純粋関数テストの合格を、実機受入完了と混同しません。
 
 P1の見た目・主要操作・`U02` 押下状態・`X03` OS動的切替・`X05` 4幅×両テーマ・`X08` `reduced-motion` は [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) および [構造整理の記録](../handoff/refactoring-conventions-2026-12-24.md) で確認済みです。実機IME（`C05`）、200%拡大（`X06`）、Windows `forced-colors`（`X08`）、スクリーンリーダー（`X09`）、補助ブラウザー（Firefox / Safari）等は実機確認待ちとして引き継ぎます。
 

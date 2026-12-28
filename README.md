@@ -80,7 +80,7 @@ npm run preview
 
 ## 検証状況と残件
 
-現在の自動検査はすべて合格しています（`typecheck`、`lint` [`strictTypeChecked` / 境界ルール]、`build`、`build:lib`、`check:design-kit` 75ファイル、`check:version`、`test:chat` 25件、`test:logs` 11件、`test:portfolio` 6件、`test:guardrails` 12件、`test:skill` 9件〔Windows サンドボックス環境ではシンボリックリンク検証1件スキップ〕、`check:contrast` 240組）。主要なマイルストーン記録は以下を参照してください。
+現在の自動検査はすべて合格しています（`typecheck`、`lint` [`strictTypeChecked` / 境界ルール]、`build`、`build:lib`、`check:design-kit` 75ファイル、`check:version`、`test:chat` 25件、`test:logs` 11件、`test:portfolio` 6件、`test:guardrails` 12件、`test:skill` 13件〔Windows サンドボックス環境ではシンボリックリンク検証1件スキップ〕、`check:contrast` 240組）。主要なマイルストーン記録は以下を参照してください。
 
 - 文書整合性監査・履歴アーカイブ整理・Button外縁リム仕上げ（`2a78cba`）同期: [文書監査の記録](handoff/docs-audit-2026-12-26.md)（D41・D42）
 - 括弧UI部品・`07 Controls`・`SeriesChart` 統合: [括弧UI実装記録](handoff/controls-bracket-2026-12-26.md) / [240組コントラスト検査](handoff/contrast-controls-2026-12-26.md)
