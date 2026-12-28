@@ -128,6 +128,11 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | ファイル | 内容 |
 |---|---|
 | [Bracket.tsx](src/ui/Bracket/Bracket.tsx) / [Bracket.module.css](src/ui/Bracket/Bracket.module.css) | 左右括弧の共通装飾部品 |
+| [index.ts](src/ui/index.ts) | ライブラリ公開用エクスポート入口（11部品＋Props/Variant型） |
+| [vite.lib.config.ts](vite.lib.config.ts) / [tsconfig.lib.json](tsconfig.lib.json) | ライブラリビルド・型定義出力設定（`dist-lib/`） |
+| [finalize-lib-css.mjs](scripts/finalize-lib-css.mjs) | `tokens.css` / `base.css` / `components.css` の結合・配布CSS生成 |
+| [check-design-kit.mjs](skills/nobu-design-kit/scripts/check-design-kit.mjs) / [check-design-kit.test.mjs](scripts/check-design-kit.test.mjs) | 外部依存ゼロのデザインガードレール機械検査CLI（`design-kit-check`）と単体テスト |
+| [nobu-design-kit SKILL.md](skills/nobu-design-kit/SKILL.md) / [references/](skills/nobu-design-kit/references/components-api.md) | 他プロジェクト・AIハーネス向け利用スキルとAPI/トークン/導入ガイド |
 | [Checkbox.tsx](src/ui/Checkbox/Checkbox.tsx) / [Checkbox.module.css](src/ui/Checkbox/Checkbox.module.css) | チェックボックス（`indeterminate`・`disabled` 対応） |
 | [Radio.tsx](src/ui/Radio/Radio.tsx) / [Radio.module.css](src/ui/Radio/Radio.module.css) | ラジオボタン（行＋補助値の括弧囲み） |
 | [Switch.tsx](src/ui/Switch/Switch.tsx) / [Switch.module.css](src/ui/Switch/Switch.module.css) | トグルスイッチ（`role="switch"`・`locked` 対応） |

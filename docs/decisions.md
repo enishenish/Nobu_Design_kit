@@ -188,6 +188,13 @@
 - `src/styles/tokens.css` に `--button-edge-top: 3px`、`--button-edge-side: 4px`、`--button-edge-chamfer: 8px` を追加しました。既存の `--button-tint-*` / `--button-danger-tint-*` / `--button-tint-disabled-opacity` は、`scripts/check-contrast.mjs` における保守的合成コントラスト境界、`ChannelList` の未読バッジ、および `Button:disabled::after` の均一3%フォールバック向けに維持しています。
 - 2px / 3px / 4px の輪郭太さ遷移、不透明な文字・輪郭、独立した青緑外側フォーカス、`forced-colors` および `reduced-motion` 対応は維持しています。
 
+## 2026-12-27：D43 他プロジェクト向けライブラリ配布・機械的ガードレール検査・AI利用スキルの整備
+
+- 他プロジェクトおよび AI ハーネスから本デザインキットを安全に再利用できるよう、既存のプレビューアプリ（`npm run build`）とは別にライブラリ配布構成を追加しました。
+  - 公開入口 [src/ui/index.ts](../src/ui/index.ts)、ライブラリビルド設定 [vite.lib.config.ts](../vite.lib.config.ts) / [tsconfig.lib.json](../tsconfig.lib.json)、および CSS 統合スクリプト [finalize-lib-css.mjs](../scripts/finalize-lib-css.mjs) により、`dist-lib/` へ ESM モジュール・型定義（`.d.ts`）・結合済みスタイルシート（`styles.css`, `tokens.css`, `base.css`, `components.css`）を出力します（`npm run build:lib`、`package.json` の `exports` / `peerDependencies` 設定済み）。
+- AI が利用先プロジェクトで生の HEX 色、`border-radius`、`font:` ショートハンド、破線 disabled、独自グロー、非標準ブレークポイント、生の `<input type="checkbox|radio|range">` / `<progress>` を書いてしまう逸脱を機械的に検出するため、外部依存ゼロの CLI [check-design-kit.mjs](../skills/nobu-design-kit/scripts/check-design-kit.mjs)（`bin`: `design-kit-check`）と単体テスト [check-design-kit.test.mjs](../scripts/check-design-kit.test.mjs) を追加しました（本リポジトリ自身も `npm run check:design-kit` の `--self` モードで検査可能）。
+- 利用先での AI 向け運用ガイドとして、段階的開示（progressive disclosure）構成のスキル [skills/nobu-design-kit/SKILL.md](../skills/nobu-design-kit/SKILL.md) および `references/`（部品 API・トークン早見表・利用先 `AGENTS.md` 導入テンプレート）をリポジトリ内へ整備しました。
+
 ## 以後の記録形式
 
 日付、変更する判断ID、以前の内容、新しい内容、理由、影響するファイル/受入ID、実画面での確認結果を短く追記します。初期値の調整とデザイン方針の変更は区別します。

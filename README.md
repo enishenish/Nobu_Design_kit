@@ -23,7 +23,10 @@ npm run test:chat
 npm run test:logs
 npm run test:portfolio
 npm run check:contrast
+npm run check:design-kit
+npm run test:guardrails
 npm run build
+npm run build:lib
 npm run preview
 ```
 
@@ -80,4 +83,4 @@ npm run preview
 
 実機IME（`C05`）・Mac `Cmd+Enter`・200%拡大（`X06`）・Windows `forced-colors`（`X08`）・スクリーンリーダー（`X09`）・Firefox/Safari等の実機確認は未実施であり、完了扱いにしません。再現手順は各実施記録および [受入条件](docs/acceptance.md) に残しています。
 
-過去のv0.3 Markdown / CSS / JSON / 検査結果の原本は、この一式には含まれていません。`goal-concept.png` の作成元や旧v0.3画像との同一性も未確認です。全ファイルは [同梱一覧](FILES.md) に記載しています。`SHA256SUMS` は初回引き渡し時点のスナップショットであり、編集後の一致は要求しません。
+- 履歴やアーカイブを含む全ファイルは [同梱一覧](FILES.md) を参照してください。他プロジェクトから利用する際は `npm run build:lib` で生成した `dist-lib/` と [nobu-design-kit スキル](skills/nobu-design-kit/SKILL.md)（および機械的検査 `design-kit-check`）を使用します。

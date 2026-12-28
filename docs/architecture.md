@@ -26,7 +26,8 @@ UIライブラリ、Tailwind等のCSSフレームワーク、Sass、CSS-in-JS、
 | src/main.tsx | 起動とグローバルスタイルの取り込み |
 | src/app/ | 画面選択、限定的なURL解釈、テーマの適用 |
 | src/styles/ | tokens.css、最小リセット、基本文字組み |
-| src/ui/Button/等 | TSXとCSS Moduleを隣接。機能データを持たない共通部品（Button / Panel / Field / ControlFrame / Status / Bracket / Checkbox / Radio / Switch / Slider / Progress） |
+| src/ui/Button/等 | TSXとCSS Moduleを隣接。機能データを持たない共通部品（Button / Panel / Field / ControlFrame / Status / Bracket / Checkbox / Radio / Switch / Slider / Progress）とライブラリ公開入口 `src/ui/index.ts` |
+| skills/nobu-design-kit/ | 他プロジェクトからAIハーネスで利用するためのスキル定義・リファレンス・機械的ガードレール検査CLI（`design-kit-check`） |
 | src/features/chat/ | ChatScreen、専用部品、状態、固定データ、モック処理 |
 | src/features/logs/ | ログ・グラフ、検索、絞り込み、固定データ（`SeriesChart` は共通 `Checkbox` を利用） |
 | src/features/portfolio/ | 自己紹介、作品、用途固有レイアウト |
