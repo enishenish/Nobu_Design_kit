@@ -7,6 +7,7 @@ export default defineConfig({
   build: {
     outDir: 'dist-lib',
     emptyOutDir: true,
+    copyPublicDir: false,
     lib: {
       entry: resolve(import.meta.dirname, 'src/ui/index.ts'),
       formats: ['es'],

@@ -2,12 +2,14 @@
 name: nobu-design-kit
 description: >-
   Use this skill whenever building, styling, or reviewing UI in a project that consumes
-  the `design-kit` component library (`@enish/design-kit` / `Nobu_Design_kit`). It provides
+  the `design-kit` component library (`Nobu_Design_kit`). It provides
   the setup imports, 11-component decision guide, strict chamfered design guardrails,
   and the mandatory `design-kit-check` mechanical verification workflow.
 ---
 
 # Nobu Design Kit Consumer Guide
+
+**Version**: `0.2.0`
 
 Follow these rules whenever creating or editing UI screens, CSS Modules, or forms in a consumer project.
 
@@ -49,7 +51,7 @@ For full Props and JSX snippets, read [references/components-api.md](./reference
 ## 3. Non-Negotiable Design Guardrails
 
 1. **45° chamfered corners, zero `border-radius`**: Never use `border-radius` (other than `0`). Panels use 6px cuts (`--cut-panel`), buttons use asymmetric 4px/12px cuts, and fields use 4px cuts (`--cut-field`).
-2. **Tokens only**: Never hardcode `#hex`, `rgb()`, `rgba()`, or `hsl()` colors in component/page CSS or `style={{ ... }}`. Use `--color-*` and `color-mix()` with tokens. See [references/tokens-cheatsheet.md](./references/tokens-cheatsheet.md).
+2. **Tokens only**: Never hardcode `#hex`, `rgb()`, `rgba()`, `hsl()`, `hsla()`, `oklch()`, `oklab()`, or `color()` values in component/page CSS or `style={{ ... }}`. Use `--color-*` and `color-mix()` with tokens. See [references/tokens-cheatsheet.md](./references/tokens-cheatsheet.md).
 3. **Typography**: Never use `font:` shorthand (it resets `line-height`). Use `--font-sans` / `--font-mono`, `--text-small` / `--text-body` / `--text-title`, and weights `400` / `500` / `600` / `700` only.
 4. **Disabled & dividers**: Never use `dashed` borders/outlines for disabled states; use solid neutral surfaces (`--color-field-disabled-surface`) and `--color-divider`. Internal dividers are straight solid lines.
 5. **No ambient glow / drop shadow**: Never add `box-shadow` glow or drop shadows to panels, cards, or buttons. (Only bracketed controls use `--control-glow` / `--control-complete-glow`, and sticky table headers may use zero-blur `inset` hairlines.)
@@ -61,18 +63,19 @@ For full Props and JSX snippets, read [references/components-api.md](./reference
 After **every** UI or CSS edit, run the mechanical guardrail checker before finishing:
 
 ```powershell
-npx design-kit-check src
+npx --no-install design-kit-check src
 ```
 
 If running directly from the skill folder (without `design-kit` bin):
 
 ```powershell
-node ./scripts/check-design-kit.mjs src
+node <skill-dir>/scripts/check-design-kit.mjs src
 ```
 
 - Fix every reported violation (`no-border-radius`, `no-hardcoded-color`, `no-font-shorthand`, `no-dashed-disabled`, `no-glow-box-shadow`, `no-nonstandard-weight`, `no-nonstandard-breakpoint`, `no-raw-control`, `no-inline-color-style`, `no-raw-html-injection`, `missing-design-kit-styles`).
-- Only use `/* design-kit-ignore <rule-id> */` (CSS) or `// design-kit-ignore <rule-id>` (TSX) when an intentional exception is strictly required.
-- Pass `--json` for machine-readable output.
+- Only use `/* design-kit-ignore <rule-id> */` (CSS) or `// design-kit-ignore <rule-id>` (TSX) when an intentional exception is strictly required. Note that `no-raw-html-injection` cannot be suppressed unless `--allow-unsafe-ignore` is explicitly passed, and statically checks unquoted/quoted `dangerouslySetInnerHTML` prop keys across `.tsx`/`.jsx`/`.ts`/`.js` files (not runtime taint analysis).
+- Supported CLI options: `--json` (machine-readable output), `--skip-setup` (skip `design-kit/styles.css` import check), `--allow-unsafe-ignore`, `--version`, `--help`, and `--self` (for checking `Design_Kit` itself).
+- In consumer projects, `design-kit-check` also inspects `node_modules/design-kit/package.json` and emits a compatibility warning if the major version (or minor version in `0.x`) differs from the checker/skill version. Explicit symlinked scan roots are refused, and non-code assets are skipped before the 5 MB size check.
 
 ## 5. Final Visual & Keyboard Checklist
 

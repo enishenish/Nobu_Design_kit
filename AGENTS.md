@@ -14,7 +14,7 @@
 
 ## 実装の原則
 
-- Vite + React + TypeScript。スタイルはCSS Modules。実行時の直接依存は原則 react / react-dom。
+- Vite + React + TypeScript。スタイルはCSS Modules。実行時の直接依存は原則 react / react-dom（ライブラリ配布では peerDependencies）。
 - React標準機能とHTML標準要素で実現する。独自の複雑なコンボボックスや汎用ルーターを作らない。
 - 外部ライブラリが必要な場合は、目的、標準機能での代替、保守負担を示す。追加が既存の依頼範囲を超える場合だけユーザーと相談する。
 - TSXと.module.cssは同じ部品フォルダーへ。グローバルCSSはリセット・トークン・基本文字組み。
@@ -33,7 +33,7 @@
 
 ## 完了条件
 
-- P0で定義する npm run typecheck / npm run lint / npm run test:chat / npm run test:logs / npm run test:portfolio / npm run check:contrast / npm run build を実行する。スクリプトが未整備なら先に整備し、実行していない検査を合格にしない。
+- P0で定義する npm run typecheck / npm run lint / npm run test:chat / npm run test:logs / npm run test:portfolio / npm run check:contrast / npm run build に加え、ライブラリ・配布検査（npm run check:design-kit / npm run check:version / npm run test:guardrails / npm run test:skill / npm run build:lib）を実行する。スクリプトが未整備なら先に整備し、実行していない検査を合格にしない。
 - 変更範囲に関係する docs/acceptance.md の項目を確認する。見た目は両テーマ、キーボード、狭幅、200%拡大を実画面で確認する。
 - 日本語IMEなど実機が必要な項目を自動操作だけで合格にしない。未確認は理由と再現手順を残す。
 - 自動テストは壊れると困る状態遷移などに限定し、形だけのテストや不要な依存を増やさない。

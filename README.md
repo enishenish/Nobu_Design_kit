@@ -1,6 +1,6 @@
 # Design Kit — Component Library
 
-アプリ: **v0.1.0** / デザイン仕様: **v0.3** / 更新日: 2026-12-26
+アプリ: **v0.2.0** / デザイン仕様: **v0.3** / 更新日: 2026-12-28
 
 Vite + React + TypeScript + CSS Modulesによるデザインキットです。P0（開発基盤）、P1（両テーマ・共通部品・部品一覧）、P2（チャット）、P3（ログ・グラフ）、P4（自己紹介・作品表示）、および共通括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実装と内蔵ブラウザー検証を完了しています。実機IME・200%拡大・支援環境等の実機受入確認は残っています。
 
@@ -24,11 +24,20 @@ npm run test:logs
 npm run test:portfolio
 npm run check:contrast
 npm run check:design-kit
+npm run check:version
 npm run test:guardrails
+npm run test:skill
 npm run build
 npm run build:lib
 npm run preview
 ```
+
+スキル管理コマンド（`design-kit-skill` CLI）:
+
+- `npm run skill:install` : `nobu-design-kit` スキルを配置（`-- --global` で `~/.gemini/config/skills/nobu-design-kit`、既定は `./.agents/skills/nobu-design-kit`）
+- `npm run skill:update` : 配置済みスキルを最新に更新
+- `npm run skill:status` : 配置先・モード・バージョン同期状態を確認
+- `npm run skill:uninstall` : マニフェスト管理下の配置済みスキルを安全に削除
 
 `build` は型検査を含みます。Vite **8.3.0**、React / React DOM **19.2.8**、TypeScript **6.0.2**、ESLint **10.10.0**を採用し、`package-lock.json` で固定しています。詳しい起動手順やトラブルシュートは [ローカル開始手順](docs/local-setup.md) を参照してください。
 
@@ -46,7 +55,7 @@ npm run preview
 - チャット、ログ・小規模グラフ、自己紹介・作品表示の3用途で共通のデザイン規則を使う。
 - 主アクセントはオレンジ。黄色は注意、赤はエラー・危険、ミント系は成功・接続、青緑はフォーカス・補助情報。
 - 中立色の直線、浅い四隅カットと非対称なボタンカット、日英の読みやすい文字組み。パネルやボタンの常時発光・多重フレーム・色付き装飾レールは使わない（括弧UI小部品の選択・現在値インジケーターの光彩は [デザイン仕様](docs/design.md) / D40を参照）。
-- 単一のViteアプリ。実行時依存は `react` / `react-dom` のみ。CSS Modules、React標準機能、標準HTML要素を基本にする。
+- 単一のViteアプリ。実行時依存は `react` / `react-dom` のみ（ライブラリ配布では `peerDependencies`）。CSS Modules、React標準機能、標準HTML要素を基本にする。
 - UIライブラリ、CSSフレームワーク、ルーター、状態管理、グラフライブラリ、Storybookは初期導入しない。
 - 実際の通信・認証・メッセージの永続化は対象外。固定データと再現可能なモック処理を使う。
 
@@ -71,7 +80,7 @@ npm run preview
 
 ## 検証状況と残件
 
-現在の自動検査はすべて合格しています（`typecheck`、`lint` [`strictTypeChecked` / 境界ルール]、`build`、`test:chat` 25件、`test:logs` 11件、`test:portfolio` 6件、`check:contrast` 240組）。主要なマイルストーン記録は以下を参照してください。
+現在の自動検査はすべて合格しています（`typecheck`、`lint` [`strictTypeChecked` / 境界ルール]、`build`、`build:lib`、`check:design-kit` 75ファイル、`check:version`、`test:chat` 25件、`test:logs` 11件、`test:portfolio` 6件、`test:guardrails` 12件、`test:skill` 9件〔Windows サンドボックス環境ではシンボリックリンク検証1件スキップ〕、`check:contrast` 240組）。主要なマイルストーン記録は以下を参照してください。
 
 - 文書整合性監査・履歴アーカイブ整理・Button外縁リム仕上げ（`2a78cba`）同期: [文書監査の記録](handoff/docs-audit-2026-12-26.md)（D41・D42）
 - 括弧UI部品・`07 Controls`・`SeriesChart` 統合: [括弧UI実装記録](handoff/controls-bracket-2026-12-26.md) / [240組コントラスト検査](handoff/contrast-controls-2026-12-26.md)
@@ -83,4 +92,4 @@ npm run preview
 
 実機IME（`C05`）・Mac `Cmd+Enter`・200%拡大（`X06`）・Windows `forced-colors`（`X08`）・スクリーンリーダー（`X09`）・Firefox/Safari等の実機確認は未実施であり、完了扱いにしません。再現手順は各実施記録および [受入条件](docs/acceptance.md) に残しています。
 
-- 履歴やアーカイブを含む全ファイルは [同梱一覧](FILES.md) を参照してください。他プロジェクトから利用する際は `npm run build:lib` で生成した `dist-lib/` と [nobu-design-kit スキル](skills/nobu-design-kit/SKILL.md)（および機械的検査 `design-kit-check`）を使用します。
+- 履歴やアーカイブを含む全ファイルは [同梱一覧](FILES.md) を参照してください。他プロジェクトから利用する際は `npm run build:lib` で生成した `dist-lib/` と [nobu-design-kit スキル](skills/nobu-design-kit/SKILL.md)（導入・更新は `design-kit-skill`、機械的検査は `design-kit-check`）を使用します。

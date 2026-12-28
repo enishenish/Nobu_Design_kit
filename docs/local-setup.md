@@ -1,6 +1,6 @@
 # ローカルで起動する手順
 
-P0–P4および共通括弧UI部品（`07 Controls`）を実装済みです。既存資料を保持してViteを取り込み、package-lock.jsonを生成しています。通常の起動でテンプレートを生成し直す必要はありません。
+アプリ **v0.2.0** / デザイン仕様 **v0.3**。P0–P4、共通括弧UI部品（`07 Controls`）、およびライブラリ配布・スキル管理CLIを実装済みです。既存資料を保持してViteを取り込み、package-lock.jsonを生成しています。通常の起動でテンプレートを生成し直す必要はありません。
 
 ## 1. fnmの環境を使う
 
@@ -46,21 +46,33 @@ npm run test:chat
 npm run test:logs
 npm run test:portfolio
 npm run check:contrast
+npm run check:design-kit
+npm run check:version
+npm run test:guardrails
+npm run test:skill
 npm run build
+npm run build:lib
 npm run preview
 ```
 
 | コマンド | 責務 |
 |---|---|
 | npm run dev | Vite開発サーバー |
-| npm run typecheck | tsc -bでアプリ・Vite設定を検査 |
+| npm run typecheck | `tsc -b && tsc -p tsconfig.lib.json --noEmit` でアプリ・Vite設定・ライブラリ型定義を検査 |
 | npm run lint | ESLint（`typescript-eslint` `strictTypeChecked`・依存境界ルール含む）。警告も失敗扱い |
 | npm run test:chat | Node標準 `node:test` でチャット状態・モック17件とURL境界8件（計25件）を検査。追加ライブラリ不要 |
-| npm run test:logs | Node標準 `node:test` でログ検索・絞り込み・グラフ状態8件を検査 |
+| npm run test:logs | Node標準 `node:test` でログ検索・絞り込み・グラフ状態11件を検査 |
 | npm run test:portfolio | Node標準 `node:test` でタグ絞り込み・詳細開閉・安全リンク解決6件を検査 |
+| npm run test:guardrails | Node標準 `node:test` で `design-kit-check` CLI・利用先E2E・`dist-lib` SSR スモーク・ガードレール回帰テスト12件を検査（`npm run build:lib` および `node_modules` が必要） |
 | npm run check:contrast | CSSから色・参照トークン・opacityを読み、Secondary・合成色・変更不可フィールド・未読バッジ・P3グラフ3系列・D40括弧UIを含む現在の240組を検査 |
 | npm run check:contrast -- --report handoff/contrast-new.md | 上記の検査と指定した新規ファイルへの保存。既存ファイルは上書きせず失敗する。引数なしではファイルを生成しない |
+| npm run check:design-kit | `design-kit-check` CLIを `--self` モードで本リポジトリ `src/` に実行 |
+| npm run check:version | `package.json`・`package-lock.json`・`check-design-kit.mjs`（`TOOL_VERSION`）・`SKILL.md`・`CHANGELOG.md`・`README.md` のバージョン整合を検査 |
+| npm run test:skill | `manage-skill` CLI（install / update / status / uninstall）のライフサイクル・安全性テスト9件を検査 |
+| npm run skill:install / skill:update / skill:status / skill:uninstall | `nobu-design-kit` スキルの配置・更新・状態確認・安全削除（`-- --global` / `-- --project <dir>` / `-- --target <dir>` / `-- --copy` / `-- --link` / `-- --force` / `-- --json` / `-- --version` / `-- --help`、`$DESIGN_KIT_SKILL_HOME` 対応） |
 | npm run build | typecheck成功後にViteでdistを生成 |
+| npm run build:lib | Viteライブラリビルド・`.d.ts`生成・`dist-lib/styles.css` 等を生成 |
+| npm run prepare | パッケージ化・Git URL 導入時に `npm run build:lib` を自動実行 |
 | npm run preview | distのローカル確認用サーバー |
 
 P0/P1初版時に別の空ディレクトリへソースと設定をコピーし、ロックと取得済みキャッシュから `npm ci --offline --no-audit --no-fund`、続いてbuildが成功しました。これは当時の依存展開の確認で、P2での再実施結果ではありません。[初版の記録](../handoff/archive/implementation-report-2026-09-17.md) と [P2第1回の記録](../handoff/archive/p2-core-2026-09-17.md) を区別してください。
@@ -69,7 +81,7 @@ P0/P1初版時に別の空ディレクトリへソースと設定をコピーし
 
 公式react-tsテンプレートを空の `.work/vite-seed` に生成して比較しました。既存のREADME / AGENTS / docs / 参考画像をテンプレートで置き換えていません。生成時のテンプレートはOxlintを使用していましたが、本プロジェクトの指定に合わせてESLintを構成しました。変更理由と版は [判断記録](decisions.md) にあります。
 
-.gitignoreはnode_modules、dist、.work、ローカル環境ファイル等を除外します。package-lock.json、設定、ソース、資料、検証画像は追跡対象です。初版は06aaec1にコミット済みです。リモートへpushはしていません。SHA256SUMSは初回資料の履歴として保持しています。
+.gitignoreはnode_modules、dist、dist-lib、.work、ローカル環境ファイル等を除外します。package-lock.json、設定、ソース、資料、検証画像は追跡対象です。初版は06aaec1にコミット済みです。リモートへpushはしていません。SHA256SUMSは初回資料の履歴として保持しています。
 
 ## うまく起動できない場合
 

@@ -105,7 +105,7 @@ export function App() {
         <div className={styles.identity}>
           <span className={styles.mark} aria-hidden="true">//</span>
           <span>DESIGN KIT</span>
-          <span className={styles.version}>v0.1</span>
+          <span className={styles.version}>v{__APP_VERSION__}</span>
         </div>
         <span className={styles.headerNote}>日常のツールに、少しの未来を。</span>
         <span className={styles.themeLabel}>
@@ -141,7 +141,7 @@ export function App() {
               </p>
             </div>
             <dl className={styles.summary}>
-              <div><dt>共通部品</dt><dd>04</dd></div>
+              <div><dt>共通部品</dt><dd>11</dd></div>
               <div><dt>テーマ</dt><dd>02</dd></div>
               <div><dt>デザイン仕様</dt><dd>0.3</dd></div>
             </dl>

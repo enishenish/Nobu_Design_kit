@@ -1,8 +1,8 @@
 # 同梱ファイル一覧
 
-Design v0.3 / handoff-01 / 2026-12-26
+アプリ v0.2.0 / Design v0.3 / handoff-01 / 2026-12-28
 
-P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実装・検証ファイルを反映し、現行仕様（`docs/`）・現行マイルストーン記録（`handoff/`）・過去の履歴アーカイブ（`handoff/archive/`）を整理しました。`.git`、`node_modules`、`dist`、`.work` 等の生成物を除きます。P1–P4および括弧UI拡張はすべて内蔵ブラウザー検証まで完了（実機受入残あり）です。
+P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実装・検証ファイルを反映し、現行仕様（`docs/`）・現行マイルストーン記録（`handoff/`）・過去の履歴アーカイブ（`handoff/archive/`）を整理しました。`.git`、`node_modules`、`dist`、`dist-lib`、`.work` 等の生成物を除きます。P1–P4および括弧UI拡張はすべて内蔵ブラウザー検証まで完了（実機受入残あり）です。
 
 ## 現行の仕様・案内資料と参考画像
 
@@ -11,11 +11,12 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | [AGENTS.md](AGENTS.md) | エージェントの作業規約 |
 | [FILES.md](FILES.md) | 全同梱ファイルの一覧 |
 | [README.md](README.md) | 入口・読む順序・現在地 |
+| [CHANGELOG.md](CHANGELOG.md) | 変更履歴（Keep a Changelog / SemVer `v0.1.0`〜`v0.2.0`） |
 | [SHA256SUMS](SHA256SUMS) | 引き渡し時点の各ファイルのハッシュ |
 | [docs/acceptance.md](docs/acceptance.md) | 45項目の受入条件 |
 | [docs/architecture.md](docs/architecture.md) | 配置・依存・責務・共通UI/CSS規約 |
 | [docs/components.md](docs/components.md) | 共通部品の最小契約 |
-| [docs/decisions.md](docs/decisions.md) | 判断とその理由（D01–D42） |
+| [docs/decisions.md](docs/decisions.md) | 判断とその理由（D01–D44） |
 | [docs/design.md](docs/design.md) | v0.3のデザイン規則 |
 | [docs/fixtures.md](docs/fixtures.md) | 固定データとシナリオ |
 | [docs/interactions.md](docs/interactions.md) | チャット・各用途・括弧UI部品の動作 |
@@ -35,10 +36,10 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 
 | ファイル | 内容 |
 |---|---|
-| [.gitignore](.gitignore) / [.node-version](.node-version) | 生成物除外、fnmのNode指定 |
+| [.gitignore](.gitignore) / [.gitattributes](.gitattributes) / [.node-version](.node-version) | 生成物除外、`.mjs` LF固定、fnmのNode指定 |
 | [package.json](package.json) / [package-lock.json](package-lock.json) | スクリプト、依存、再現用ロック |
 | [index.html](index.html) | HTML入口 |
-| [vite.config.ts](vite.config.ts) / [eslint.config.js](eslint.config.js) | ViteとESLintの設定 |
+| [vite.config.ts](vite.config.ts) / [eslint.config.js](eslint.config.js) / [src/vite-env.d.ts](src/vite-env.d.ts) | Vite（`__APP_VERSION__`注入）・ESLint設定・型定義 |
 | [tsconfig.json](tsconfig.json) / [tsconfig.app.json](tsconfig.app.json) / [tsconfig.node.json](tsconfig.node.json) | TypeScript検査対象とコンパイラー設定 |
 | [src/main.tsx](src/main.tsx) | React起動と共通CSSの取り込み |
 | [App.tsx](src/app/App.tsx) / [App.module.css](src/app/App.module.css) | 画面とテーマ・設定UI |
@@ -131,8 +132,10 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | [index.ts](src/ui/index.ts) | ライブラリ公開用エクスポート入口（11部品＋Props/Variant型） |
 | [vite.lib.config.ts](vite.lib.config.ts) / [tsconfig.lib.json](tsconfig.lib.json) | ライブラリビルド・型定義出力設定（`dist-lib/`） |
 | [finalize-lib-css.mjs](scripts/finalize-lib-css.mjs) | `tokens.css` / `base.css` / `components.css` の結合・配布CSS生成 |
-| [check-design-kit.mjs](skills/nobu-design-kit/scripts/check-design-kit.mjs) / [check-design-kit.test.mjs](scripts/check-design-kit.test.mjs) | 外部依存ゼロのデザインガードレール機械検査CLI（`design-kit-check`）と単体テスト |
-| [nobu-design-kit SKILL.md](skills/nobu-design-kit/SKILL.md) / [references/](skills/nobu-design-kit/references/components-api.md) | 他プロジェクト・AIハーネス向け利用スキルとAPI/トークン/導入ガイド |
+| [check-design-kit.mjs](skills/nobu-design-kit/scripts/check-design-kit.mjs) / [check-design-kit.test.mjs](scripts/check-design-kit.test.mjs) | 外部依存ゼロのデザインガードレール機械検査CLI（`design-kit-check`）と単体テスト（12件） |
+| [check-version.mjs](scripts/check-version.mjs) | パッケージ・スキル・ドキュメントのバージョン整合検査 |
+| [manage-skill.mjs](scripts/manage-skill.mjs) / [manage-skill.test.mjs](scripts/manage-skill.test.mjs) | `nobu-design-kit` スキルの導入・更新・確認・削除CLI（`design-kit-skill`）とテスト（9件） |
+| [nobu-design-kit SKILL.md](skills/nobu-design-kit/SKILL.md) / [components-api.md](skills/nobu-design-kit/references/components-api.md) / [tokens-cheatsheet.md](skills/nobu-design-kit/references/tokens-cheatsheet.md) / [consumer-agents-snippet.md](skills/nobu-design-kit/references/consumer-agents-snippet.md) | 他プロジェクト・AIハーネス向け利用スキルとAPI/トークン/導入ガイド |
 | [Checkbox.tsx](src/ui/Checkbox/Checkbox.tsx) / [Checkbox.module.css](src/ui/Checkbox/Checkbox.module.css) | チェックボックス（`indeterminate`・`disabled` 対応） |
 | [Radio.tsx](src/ui/Radio/Radio.tsx) / [Radio.module.css](src/ui/Radio/Radio.module.css) | ラジオボタン（行＋補助値の括弧囲み） |
 | [Switch.tsx](src/ui/Switch/Switch.tsx) / [Switch.module.css](src/ui/Switch/Switch.module.css) | トグルスイッチ（`role="switch"`・`locked` 対応） |

@@ -6,14 +6,14 @@
 
 | 項目 | 方針 |
 |---|---|
-| 実行時の直接依存 | react / react-dom |
+| 実行時の直接依存 | react / react-dom（ライブラリ配布では peerDependencies、本リポジトリの devDependencies に固定） |
 | 開発用 | Vite 8.3.0、公式Reactプラグイン6.1.1、TypeScript 6.0.2、React型、ESLint 10.10.0。実バージョンはpackage-lock.json |
 | 初期テンプレート | react-ts。React Compiler等の追加構成は初期対象外 |
 | スタイル | .module.cssとCSSカスタムプロパティ |
 | 状態 | useState、関連した遷移にuseReducer、必要な共通設定だけContext |
 | アイコン | 少数のインラインSVG。装飾は読み上げ対象外、操作には名前を付ける |
 | グラフ | 小規模SVG。数表とテキストの要約も用意 |
-| 検査 | 型検査、lint、build、Node標準の状態・モック・URLテスト、変更範囲の実画面確認 |
+| 検査 | 型検査、lint、build、build:lib、Node標準の状態・モック・URL・ガードレール・スキル・バージョン整合テスト、変更範囲の実画面確認 |
 
 ViteはCSS Modulesを標準で扱います。TypeScriptの変換と型検査は別なので、型検査スクリプトを用意します。[Vite Features](https://vite.dev/guide/features)
 
@@ -28,8 +28,9 @@ UIライブラリ、Tailwind等のCSSフレームワーク、Sass、CSS-in-JS、
 | src/styles/ | tokens.css、最小リセット、基本文字組み |
 | src/ui/Button/等 | TSXとCSS Moduleを隣接。機能データを持たない共通部品（Button / Panel / Field / ControlFrame / Status / Bracket / Checkbox / Radio / Switch / Slider / Progress）とライブラリ公開入口 `src/ui/index.ts` |
 | skills/nobu-design-kit/ | 他プロジェクトからAIハーネスで利用するためのスキル定義・リファレンス・機械的ガードレール検査CLI（`design-kit-check`） |
+| scripts/ | コントラスト検査（`check-contrast`）、バージョン整合検査（`check-version`）、スキル管理CLI（`manage-skill`）、ライブラリCSS結合（`finalize-lib-css`）とCLIテスト |
 | src/features/chat/ | ChatScreen、専用部品、状態、固定データ、モック処理 |
-| src/features/logs/ | ログ・グラフ、検索、絞り込み、固定データ（`SeriesChart` は共通 `Checkbox` を利用） |
+| src/features/logs/ | ログ・グラフ、検索、絞り込み、固定データ（`SeriesChart` は共通 `Checkbox` / `Slider` を利用） |
 | src/features/portfolio/ | 自己紹介、作品、用途固有レイアウト |
 | src/preview/ | ComponentGallery、`ControlLab`（`07 Controls`）、シナリオ選択、確認用の操作 |
 | public/fonts/ | 採用したときだけフォントとライセンスを置く |
@@ -75,7 +76,7 @@ P2では[chatState.ts](../src/features/chat/chatState.ts)が純粋な遷移、[c
 
 Appは[ChatScreen](../src/features/chat/ChatScreen/ChatScreen.tsx)へscenario / channelId / onChannelChangeを渡し、画面・シナリオ・reset keyでfeatureの寿命を管理します。themeとchannelでは再マウントしません。URLの純粋な読取・生成は[previewLocation.ts](../src/app/previewLocation.ts)、ブラウザー購読・履歴書込・テーマ保存は[previewState.ts](../src/app/previewState.ts)へ分離しています。featureはURLを読み書きしません。
 
-Node 24の標準 `node:test` でTypeScriptを直接読み、追加のテストライブラリ・実行時依存なしで `npm run test:chat`（25件：状態・モック17件 + URL境界8件）、`npm run test:logs`（11件）、`npm run test:portfolio`（6件）を検査し、`npm run check:contrast` で240組の色検査を行います。hookの実際のマウント、フォーカス、実機IME、通知の読み上げは純粋関数テストだけでは合格にせず、各マイルストーンの実施記録（[括弧UIの記録](../handoff/controls-bracket-2026-12-26.md) / [P4の記録](../handoff/p4-portfolio-2026-12-25.md) / [P3の記録](../handoff/p3-logs-2026-12-25.md) / [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）の未確認項目へ記録します。
+Node 24の標準 `node:test` でTypeScriptを直接読み、追加のテストライブラリ・実行時依存なしで `npm run test:chat`（25件：状態・モック17件 + URL境界8件）、`npm run test:logs`（11件）、`npm run test:portfolio`（6件）、`npm run test:guardrails`（12件）、`npm run test:skill`（9件）を検査し、`npm run check:design-kit`（75ファイル）、`npm run check:version`、`npm run check:contrast`（240組）を実行します。hookの実際のマウント、フォーカス、実機IME、通知の読み上げは純粋関数テストだけでは合格にせず、各マイルストーンの実施記録（[括弧UIの記録](../handoff/controls-bracket-2026-12-26.md) / [P4の記録](../handoff/p4-portfolio-2026-12-25.md) / [P3の記録](../handoff/p3-logs-2026-12-25.md) / [P2第2回の記録](../handoff/p2-round2-2026-12-24.md)）の未確認項目へ記録します。
 
 ## ブラウザーと端末
 

@@ -75,16 +75,37 @@ test('resolveWorkLink blocks null, empty, and non-http schemes while permitting 
   assert.deepEqual(resolveWorkLink({ label: 'Valid', href: 'https://example.com' }), {
     kind: 'external',
     label: 'Valid',
-    href: 'https://example.com',
+    href: 'https://example.com/',
   })
   assert.deepEqual(resolveWorkLink({ label: 'Http', href: 'http://example.com' }), {
     kind: 'external',
     label: 'Http',
-    href: 'http://example.com',
+    href: 'http://example.com/',
   })
   assert.deepEqual(resolveWorkLink({ label: 'Trimmed', href: '  https://example.com/demo  ' }), {
     kind: 'external',
     label: 'Trimmed',
     href: 'https://example.com/demo',
+  })
+  assert.deepEqual(resolveWorkLink({ label: 'Upper', href: 'HTTPS://example.com/docs' }), {
+    kind: 'external',
+    label: 'Upper',
+    href: 'https://example.com/docs',
+  })
+  assert.deepEqual(resolveWorkLink({ label: 'NoHost', href: 'https://' }), {
+    kind: 'pending',
+    label: linkPendingLabel,
+  })
+  assert.deepEqual(resolveWorkLink({ label: 'Creds', href: 'https://user:pass@example.com' }), {
+    kind: 'pending',
+    label: linkPendingLabel,
+  })
+  assert.deepEqual(resolveWorkLink({ label: 'NoSlashes', href: 'https:docs.example' }), {
+    kind: 'pending',
+    label: linkPendingLabel,
+  })
+  assert.deepEqual(resolveWorkLink({ label: 'SingleSlash', href: 'https:/example.com' }), {
+    kind: 'pending',
+    label: linkPendingLabel,
   })
 })

@@ -25,15 +25,46 @@ function readChartSeriesTokens(block) {
   return readTokenEntries(block, /--(chart-series-\d+):\s*(#[\da-f]{6})/gi)
 }
 
+function extractThemeBlock(css, selector) {
+  let index = 0
+  while (index < css.length) {
+    const pos = css.indexOf(selector, index)
+    if (pos === -1) break
+    let cursor = pos + selector.length
+    while (cursor < css.length && /\s/.test(css[cursor])) cursor += 1
+    if (css[cursor] === '{') {
+      const start = cursor + 1
+      let depth = 1
+      cursor += 1
+      while (cursor < css.length && depth > 0) {
+        if (css[cursor] === '{') depth += 1
+        else if (css[cursor] === '}') depth -= 1
+        cursor += 1
+      }
+      if (depth === 0) {
+        return css.slice(start, cursor - 1)
+      }
+    }
+    index = pos + selector.length
+  }
+  throw new Error(`Missing CSS theme block for selector: ${selector}`)
+}
+
 function readRgbaToken(block, name) {
-  const match = block.match(new RegExp(`--${name}:\\s*rgba\\((\\d+),\\s*(\\d+),\\s*(\\d+),\\s*([\\d.]+)\\)`, 'i'))
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const match = block.match(new RegExp(`--${escaped}:\\s*rgba\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*([\\d.]+)\\s*\\)`, 'i'))
   if (!match) {
     throw new Error(`Missing rgba token: --${name}`)
   }
-  return {
-    tintRgb: [Number(match[1]), Number(match[2]), Number(match[3])],
-    alpha: Number(match[4]),
+  const channels = [Number(match[1]), Number(match[2]), Number(match[3])]
+  const alpha = Number(match[4])
+  if (channels.some(c => !Number.isInteger(c) || c < 0 || c > 255)) {
+    throw new Error(`Invalid RGB channel in --${name}`)
   }
+  if (!Number.isFinite(alpha) || alpha < 0 || alpha > 1) {
+    throw new Error(`Invalid alpha in --${name}: ${match[4]}`)
+  }
+  return { tintRgb: channels, alpha }
 }
 
 function resolveColors(tokens) {
@@ -290,8 +321,8 @@ function formatContrastReport(results) {
 
 const { values: options } = parseArgs({ options: { report: { type: 'string' } } })
 const css = await readFile(new URL('../src/styles/tokens.css', import.meta.url), 'utf8')
-const darkBlock = css.match(/:root\s*\{([^}]+)\}/)[1]
-const lightBlock = css.match(/:root\[data-theme='light'\]\s*\{([^}]+)\}/)[1]
+const darkBlock = extractThemeBlock(css, ':root')
+const lightBlock = extractThemeBlock(css, ":root[data-theme='light']")
 const darkTokens = readColorTokens(darkBlock)
 const lightTokens = readColorTokens(lightBlock)
 const themes = {

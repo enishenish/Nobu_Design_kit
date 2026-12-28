@@ -72,10 +72,10 @@ IMEのcomposition中を判定し、変換確定で送信されないことを実
 
 D40で追加した `07 Controls`（[ControlLab.tsx](../src/preview/ControlLab/ControlLab.tsx)）では、括弧UI小部品の操作を確認できます。
 
-- **Checkbox**: 親チェックボックス（全入力ソース）と子チェックボックス（マイク / システム音声）が `indeterminate` 状態で連動します。P3 `SeriesChart` の系列選択でも同じ `Checkbox` 部品を使用します。
+- **Checkbox**: 親チェックボックス（すべて選択）と子チェックボックス（マイク / システム音）が `indeterminate` 状態で連動します。P3 `SeriesChart` の系列選択でも同じ `Checkbox` 部品を使用します。
 - **Radio**: ビットレート選択（96 / 160 / 320 kbps）を行単位の括弧囲みで選択できます。
-- **Switch**: `role="switch"` でノイズ除去を切り替え、`locked` 指定の自動調整は鍵アイコン＋`disabled` で操作を抑止します。
-- **Slider**: 0–100%・5%刻み目盛り付きの音量スライダーで、変更に応じてプレビュー波形の本数が連動します。
+- **Switch**: `role="switch"` でノイズ除去や自動補正を切り替え、`locked` 指定の空間音響は鍵アイコン＋`disabled` で操作を抑止します。
+- **Slider**: 0–100%・5%刻み目盛り付きの出力レベルスライダーで、変更に応じてプレビュー波形の本数が連動します。
 - **Progress**: ユーザー操作（再開 / 一時停止 / 再実行）でのみ進行し、100%到達で `complete` 完了状態（`--color-success`）へ切り替わります。
 
 ## 保存とリセット

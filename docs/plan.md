@@ -1,12 +1,12 @@
 # 実装計画と進捗
 
-更新日: 2026-12-26 / design v0.3 / handoff-01
+更新日: 2026-12-28 / アプリ v0.2.0 / design v0.3 / handoff-01
 
 ## 現在地
 
 P0（開発基盤）、P1（両テーマ・共通UI・部品一覧）、P2（チャット）、P3（ログ・SVGグラフ）、P4（自己紹介・作品表示）、およびD40の共通括弧UI部品（`Bracket` / `Checkbox` / `Radio` / `Switch` / `Slider` / `Progress`、`07 Controls`、`SeriesChart` への `Checkbox` 統合）まで実装とOrca内蔵ブラウザー検証を完了しています。
 
-現在の自動検査は、`npm run typecheck`、`npm run lint`（`strictTypeChecked` + 依存境界ルール）、`npm run build`、`npm run test:chat`（25件）、`npm run test:logs`（11件）、`npm run test:portfolio`（6件）、および `npm run check:contrast`（240組）のすべてに合格しています。
+現在の自動検査は、`npm run typecheck`、`npm run lint`（`strictTypeChecked` + 依存境界ルール）、`npm run build`、`npm run build:lib`、`npm run check:design-kit`（75ファイル）、`npm run check:version`、`npm run test:chat`（25件）、`npm run test:logs`（11件）、`npm run test:portfolio`（6件）、`npm run test:guardrails`（12件）、`npm run test:skill`（9件〔Windows サンドボックスではシンボリックリンク検証1件スキップ〕）、および `npm run check:contrast`（240組）のすべてに合格しています。
 
 詳細な実施結果・スクリーンショット・コマンド出力は各マイルストーン記録（[括弧UI拡張](../handoff/controls-bracket-2026-12-26.md) / [240組コントラスト](../handoff/contrast-controls-2026-12-26.md) / [P4の記録](../handoff/p4-portfolio-2026-12-25.md) / [P3の記録](../handoff/p3-logs-2026-12-25.md) / [P2第2回の記録](../handoff/p2-round2-2026-12-24.md) / [構造整理の記録](../handoff/refactoring-conventions-2026-12-24.md)）を参照してください。実機IME・Mac `Cmd+Enter`（`C05`）、200%拡大（`X06`）、Windows `forced-colors`（`X08`）、スクリーンリーダー（`X09`）、補助ブラウザー（Firefox / Safari）等の実機受入確認は残っています。
 
@@ -14,7 +14,9 @@ P0（開発基盤）、P1（両テーマ・共通UI・部品一覧）、P2（チ
 
 | 時点 | 主な内容 | 記録 |
 |---|---|---|
-| 2026-12-26 | 品質・リファクタリング・CSS整合性・テスト監査（CSS規約統一、`SeriesChart` / `LogTable` / `ControlFrame` / `Progress` / `Slider` 改善、`test:logs` 11件） | 本ブランチの監査対応（`enish/quality-audit`） |
+| 2026-12-28 | 統一バージョニング（`v0.2.0`）・`CHANGELOG.md`・`check:version`・`design-kit-skill` CLI / `test:skill`（9件）・`prepare`・`devDependencies`/`peerDependencies`整理・`check-design-kit` 強化（D44） | [判断記録 D44](decisions.md) / [CHANGELOG](../CHANGELOG.md) |
+| 2026-12-27 | ライブラリ配布・`design-kit-check` CLI・`nobu-design-kit` スキル整備および3監査修正・E2E拡充（D43） | [判断記録 D43](decisions.md) / [ガードレールテスト](../scripts/check-design-kit.test.mjs) |
+| 2026-12-26 | 品質・リファクタリング・CSS整合性・テスト監査（CSS規約統一、`SeriesChart` / `LogTable` / `ControlFrame` / `Progress` / `Slider` 改善、`test:logs` 11件） | 統合済み（`058d08b`） |
 | 2026-12-26 | 文書整合性監査・履歴アーカイブ整理・`eslint.config.js` `temp` 除外削除（D41） | [文書監査の記録](../handoff/docs-audit-2026-12-26.md) |
 | 2026-12-26 | 括弧と光のライン共通UI部品追加、`07 Controls`、`SeriesChart` 統合、色240組検証（D40） | [括弧UIの記録](../handoff/controls-bracket-2026-12-26.md) / [240組](../handoff/contrast-controls-2026-12-26.md) |
 | 2026-12-25 | P4 自己紹介・作品表示（`#portfolio`）実装、`test:portfolio` 6件・`test:chat` 25件確認（D39） | [P4の記録](../handoff/p4-portfolio-2026-12-25.md) |
@@ -37,6 +39,7 @@ P0（開発基盤）、P1（両テーマ・共通UI・部品一覧）、P2（チ
 | P3 | ログ検索・状態フィルター・SVGグラフ | L01–L05、関係するX項目 | 実装・検証済み（`X06` / `X08` `forced-colors` / `X09` 等は実機確認待ち） |
 | P4 | プロフィール・作品表示 | P01–P03、関係するX項目 | 実装・検証済み（`X06` / `X08` `forced-colors` / `X09` 等は実機確認待ち） |
 | UI拡張（D40） | Bracket / Checkbox / Radio / Switch / Slider / Progress、`07 Controls`、`SeriesChart` 統合 | U01 / U04 / U06 / U07、L03 / L05、色240組 | 実装・検証済み（`X06` / `X08` `forced-colors` / `X09` 等は実機確認待ち） |
+| 配布・スキル基盤（D43–D44） | ライブラリ配布（`dist-lib/`）、`design-kit-check` / `design-kit-skill` CLI、`v0.2.0` 統一バージョニング | `build:lib`、`check:design-kit`、`check:version`、`test:guardrails`（12件）、`test:skill`（9件） | 実装・自動検査済み（利用先プロジェクトでの実地検証待ち） |
 
 ## P2の進め方（実施履歴）
 
@@ -54,11 +57,13 @@ P0（開発基盤）、P1（両テーマ・共通UI・部品一覧）、P2（チ
 
 ## 自動テストの構成
 
-Node 24標準の `node:test` でTypeScriptを直接読み、追加のテストライブラリ・実行時依存なしで以下の計42件を検査しています。
+Node 24標準の `node:test` でTypeScriptを直接読み、追加のテストライブラリ・実行時依存なしでアプリ純粋ロジック42件およびCLI・配布基盤21件の計63件を検査しています。
 
 - `npm run test:chat`: 25件（`src/features/chat/*.test.mjs` の状態・モック17件 ＋ `src/app/previewLocation.test.mjs` のURL境界8件）
 - `npm run test:logs`: 11件（`src/features/logs/logsState.test.mjs` の検索・AND絞り込み・系列選択・Y軸スケール・要約・窓スライド・終端ラベル配置）
 - `npm run test:portfolio`: 6件（`src/features/portfolio/portfolioState.test.mjs` のタグ収集・絞り込み・詳細開閉・安全なリンク解決）
+- `npm run test:guardrails`: 12件（`scripts/check-design-kit.test.mjs` の CSS/TSX ガードレール・CLI E2E・`dist-lib` SSR スモーク・ReDoS 回帰・`--self` 検査。`dist-lib` 生成と `devDependencies` の `react`/`react-dom` を使用）
+- `npm run test:skill`: 9件（`scripts/manage-skill.test.mjs` の `install` / `status` / `update` / `uninstall` ライフサイクル・非管理ディレクトリ保護・Windows マニフェスト境界・CLI 実行）
 
 純粋関数テストの合格で、フォーカス・実機日本語IME・スクリーンリーダー読み上げの実機確認を代用しません。
 

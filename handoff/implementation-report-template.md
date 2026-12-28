@@ -6,7 +6,7 @@
 
 - 日付:
 - 実装段階 / 依頼範囲:
-- デザイン版:
+- アプリ版 / デザイン版:
 - Git commit（管理している場合）:
 - OS / CPU:
 - Node / npm / Vite / React / TypeScript:
@@ -23,7 +23,16 @@
 | npm ci（再現確認時） | 未実施 | |
 | npm run typecheck | 未実施 | |
 | npm run lint | 未実施 | |
+| npm run test:chat | 未実施 | |
+| npm run test:logs | 未実施 | |
+| npm run test:portfolio | 未実施 | |
+| npm run test:guardrails | 未実施 | |
+| npm run test:skill | 未実施 | |
+| npm run check:contrast | 未実施 | |
+| npm run check:design-kit | 未実施 | |
+| npm run check:version | 未実施 | |
 | npm run build | 未実施 | |
+| npm run build:lib | 未実施 | |
 | npm run dev / preview | 未実施 | 実際のURL |
 
 ## 受入確認

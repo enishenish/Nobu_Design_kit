@@ -1,6 +1,6 @@
 # 判断記録
 
-更新日: 2026-12-26。状態は「継承」「初期案」「保留」で区別します。会話で確認できない内容をユーザーの確定指定にしません。
+更新日: 2026-12-28。状態は「継承」「初期案」「保留」で区別します。会話で確認できない内容をユーザーの確定指定にしません。
 
 この文書は判断した時点の履歴です。変更は後続の節に追記しており、初期の値・表現が現在も有効とは限りません。現在の規則は [design.md](design.md)、値は [tokens.md](tokens.md)、実装状況と残件は [plan.md](plan.md) を参照してください。
 
@@ -194,6 +194,16 @@
   - 公開入口 [src/ui/index.ts](../src/ui/index.ts)、ライブラリビルド設定 [vite.lib.config.ts](../vite.lib.config.ts) / [tsconfig.lib.json](../tsconfig.lib.json)、および CSS 統合スクリプト [finalize-lib-css.mjs](../scripts/finalize-lib-css.mjs) により、`dist-lib/` へ ESM モジュール・型定義（`.d.ts`）・結合済みスタイルシート（`styles.css`, `tokens.css`, `base.css`, `components.css`）を出力します（`npm run build:lib`、`package.json` の `exports` / `peerDependencies` 設定済み）。
 - AI が利用先プロジェクトで生の HEX 色、`border-radius`、`font:` ショートハンド、破線 disabled、独自グロー、非標準ブレークポイント、生の `<input type="checkbox|radio|range">` / `<progress>` を書いてしまう逸脱を機械的に検出するため、外部依存ゼロの CLI [check-design-kit.mjs](../skills/nobu-design-kit/scripts/check-design-kit.mjs)（`bin`: `design-kit-check`）と単体テスト [check-design-kit.test.mjs](../scripts/check-design-kit.test.mjs) を追加しました（本リポジトリ自身も `npm run check:design-kit` の `--self` モードで検査可能）。
 - 利用先での AI 向け運用ガイドとして、段階的開示（progressive disclosure）構成のスキル [skills/nobu-design-kit/SKILL.md](../skills/nobu-design-kit/SKILL.md) および `references/`（部品 API・トークン早見表・利用先 `AGENTS.md` 導入テンプレート）をリポジトリ内へ整備しました。
+
+## 2026-12-28：D44 統一バージョニング（v0.2.0）とスキルライフサイクルCLI（design-kit-skill）の採用
+
+- **背景**: 他プロジェクトから `design-kit` および `nobu-design-kit` スキルを読み込んで利用するにあたり、パッケージ本体・スキル・静的チェッカー・UI表示のバージョン不整合を防ぎ、導入後の更新・状態確認・アンインストールを安全に行える仕組みが必要になった。
+- **決定**:
+  1. 配布バージョンを `0.2.0`（SemVer）に統一し、`CHANGELOG.md` と `npm run check:version`（`scripts/check-version.mjs`）で `package.json` / `package-lock.json` / `TOOL_VERSION` / `SKILL.md` / `README.md` の同期を機械検証する。アプリヘッダー表示は `vite.config.ts` の `__APP_VERSION__` 注入により自動追従させる。
+  2. `package.json` に `prepare: "npm run build:lib"` を追加し、`react` / `react-dom` を `dependencies` から `devDependencies`（`peerDependencies: ^19.0.0` は維持）へ移して消費側の React 重複インストールを防止する。
+  3. `scripts/manage-skill.mjs`（`bin: design-kit-skill`）を追加し、`install` / `update` / `status` / `uninstall` と `.design-kit-skill.json` マニフェストによる非管理ディレクトリ誤削除防止を実装する。
+  4. `check-design-kit` に `--version` と `node_modules/design-kit/package.json` とのメジャー（`0.x` ではマイナー）不一致警告を追加する。
+- **影響**: 1–2プロジェクトでの実地検証後に `v1.0.0` へ昇格可能な配布基盤が整う。
 
 ## 以後の記録形式
 

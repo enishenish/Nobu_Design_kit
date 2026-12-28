@@ -30,6 +30,7 @@ export function Slider({
   id,
   disabled = false,
   className,
+  style,
   'aria-valuetext': ariaValueText,
   ...props
 }: SliderProps) {
@@ -37,8 +38,8 @@ export function Slider({
   const sliderId = id ?? generatedId
   const span = max - min
   const ratio = span > 0 ? Math.max(0, Math.min(100, ((value - min) / span) * 100)) : 0
-  const percentText = valueDisplay ?? `${String(value)}${unit}`
-  const sliderStyle = { '--slider-value': `${String(ratio)}%` } as CSSProperties
+  const percentText = ariaValueText ?? valueDisplay ?? `${String(value)}${unit}`
+  const sliderStyle = { ...style, '--slider-value': `${String(ratio)}%` } as CSSProperties
 
   return (
     <div

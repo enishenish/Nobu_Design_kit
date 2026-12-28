@@ -8,7 +8,7 @@ From a sibling local clone (during active development):
 npm install ../Design_Kit
 ```
 
-Or from GitHub (make sure `dist-lib` is built or committed/prepared as needed, or run `npm run build:lib` in `Design_Kit` first for local `file:` installs):
+Or from GitHub (`package.json` defines `"prepare": "npm run build:lib"`, so Git URL installs build `dist-lib` automatically; for local `file:` installs, run `npm run build:lib` in `Design_Kit` first if `dist-lib` is not yet built):
 
 ```json
 "dependencies": {
@@ -16,7 +16,25 @@ Or from GitHub (make sure `dist-lib` is built or committed/prepared as needed, o
 }
 ```
 
-## 2. Add to the Consumer Project's `package.json` Scripts
+## 2. Install, Update, and Uninstall the `nobu-design-kit` Skill
+
+In the consumer project (after installing `design-kit`):
+
+```powershell
+npx --no-install design-kit-skill install
+npx --no-install design-kit-skill status
+npx --no-install design-kit-skill update
+npx --no-install design-kit-skill uninstall
+```
+
+Supported `design-kit-skill` options:
+- `--global`: Target `~/.gemini/config/skills/nobu-design-kit` (or `$DESIGN_KIT_SKILL_HOME`) instead of `<project>/.agents/skills/nobu-design-kit`
+- `--project <dir>` / `--target <dir>`: Specify target project or explicit target directory
+- `--copy` (default, writes `.design-kit-skill.json` manifest) / `--link` (symlink or directory junction)
+- `--force`: Overwrite an existing managed installation during `install` (never removes or overwrites unmanaged directories or user-modified copies)
+- `--json`, `--version`, `--help`
+
+## 3. Add to the Consumer Project's `package.json` Scripts
 
 ```json
 "scripts": {
@@ -24,7 +42,7 @@ Or from GitHub (make sure `dist-lib` is built or committed/prepared as needed, o
 }
 ```
 
-## 3. Add to the Consumer Project's `AGENTS.md`
+## 4. Add to the Consumer Project's `AGENTS.md`
 
 Paste this short block into the consumer repo's `AGENTS.md` so any AI agent loads the skill and runs the mechanical check:
 
@@ -34,5 +52,5 @@ Paste this short block into the consumer repo's `AGENTS.md` so any AI agent load
 - UI は `design-kit`（`Button`, `Panel`, `Field`, `ControlFrame`, `Status`, `Bracket`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Progress`）と `design-kit/styles.css` を使用する。
 - UI 実装・CSS 編集の前に `nobu-design-kit` スキルを確認すること。
 - 生の HEX 色、`border-radius`、独自ボタン、ネイティブの checkbox/radio/range/progress を書かないこと。
-- UI 変更後は必ず `npm run check:design-kit`（`npx design-kit-check src`）を実行し、違反 0 件を確認すること。
+- UI 変更後は必ず `npm run check:design-kit`（または `npx --no-install design-kit-check src`）を実行し、違反 0 件を確認すること。
 ```

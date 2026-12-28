@@ -38,8 +38,20 @@ export function resolveWorkLink(link: WorkLink | null): ResolvedWorkLink {
     return { kind: 'pending', label: linkPendingLabel }
   }
   const href = link.href.trim()
-  if (href.startsWith('https://') || href.startsWith('http://')) {
-    return { kind: 'external', label: link.label, href }
+  if (!href) {
+    return { kind: 'pending', label: linkPendingLabel }
+  }
+  if (!/^https?:\/\//i.test(href)) {
+    return { kind: 'pending', label: linkPendingLabel }
+  }
+  try {
+    const parsed = new URL(href)
+    const isHttp = parsed.protocol === 'https:' || parsed.protocol === 'http:'
+    if (isHttp && parsed.hostname.length > 0 && !parsed.username && !parsed.password) {
+      return { kind: 'external', label: link.label, href: parsed.href }
+    }
+  } catch {
+    return { kind: 'pending', label: linkPendingLabel }
   }
   return { kind: 'pending', label: linkPendingLabel }
 }
