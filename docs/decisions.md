@@ -205,6 +205,14 @@
   4. `check-design-kit` に `--version` と `node_modules/design-kit/package.json` とのメジャー（`0.x` ではマイナー）不一致警告を追加する。
 - **影響**: 1–2プロジェクトでの実地検証後に `v1.0.0` へ昇格可能な配布基盤が整う。
 
+## 2026-12-30：D45 ControlFrame 内 select の矢印位置の OS 間統一
+
+- **以前の内容**: `ControlFrame.module.css` の `<select>` は `appearance: none` を指定せず、Chromium 既定の矢印描画に委ねていたため、macOS では矢印が右枠線直前に張り付き、Windows と比べて右寄りになっていた。
+- **新しい内容**: `src/ui/ControlFrame/ControlFrame.module.css` でドロップダウン用の単一選択 `<select>`（`:not([multiple]):not([size])` および `[size='1']`）に対し、`appearance: none`、右余白 `var(--space-8)`、右端から `var(--space-3)` 内側へ配置した `currentColor` ベースの CSS `linear-gradient` シェブロン矢印を適用した。`@media (forced-colors: active)` では `appearance: auto`・`padding-inline-end: var(--space-3)`・`background-image: none` へ戻す。
+- **理由**: TSX・トークン・公開 API を変えずに CSS 1 ファイルの最小変更で Windows / macOS 間の矢印位置と余白を一致させ、生 HEX 色禁止や `forced-colors` 対応の規則も維持するため。
+- **影響**: `src/ui/ControlFrame/ControlFrame.module.css`（確認用設定・`LogFilter`・狭幅 `ChannelList` および `dist-lib/` の全 `<select>` に反映）、[components.md](components.md)（関連受入 ID: `U01` / `U04` / `U05` / `U07` / `X05` / `X07` / `X08`）。
+- **確認結果**: 自動検査 11/12 項目が合格（`build:lib`, `typecheck`, `lint`, `test:chat` 25件, `test:logs` 11件, `test:portfolio` 6件, `check:contrast` 240組, `check:design-kit`, `check:version`, `test:guardrails` 12件, `build`；なお `test:skill` は macOS の `os.tmpdir()` `/var`→`/private/var` シンボリックリンクに起因する既知の環境差 4/13 件で未変更）。Orca 内蔵ブラウザー（macOS）で 1440×900（Dark `#components`・Light `#logs`）と 390×844（Dark `#chat` 狭幅チャンネル選択含む）、`#screen-select` へのフォーカス枠表示、およびコンソールエラー 0 件を確認済み。Windows 実機での目視比較・Windows `forced-colors` 実機・200% 拡大・Firefox/Safari は未確認。
+
 ## 以後の記録形式
 
 日付、変更する判断ID、以前の内容、新しい内容、理由、影響するファイル/受入ID、実画面での確認結果を短く追記します。初期値の調整とデザイン方針の変更は区別します。
