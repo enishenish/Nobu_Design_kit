@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, realpath, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { promisify } from 'node:util'
@@ -11,7 +11,8 @@ const execFileAsync = promisify(execFile)
 const CLI_PATH = resolve(process.cwd(), 'scripts/manage-skill.mjs')
 
 async function withTempDir(fn) {
-  const dir = await mkdtemp(resolve(tmpdir(), 'design-kit-skill-test-'))
+  const rawDir = await mkdtemp(resolve(tmpdir(), 'design-kit-skill-test-'))
+  const dir = await realpath(rawDir)
   try {
     return await fn(dir)
   } finally {
@@ -139,7 +140,11 @@ test('rejects symlinked ancestors and unrelated symlinks when symlinks are permi
       throw error
     }
 
-    await assert.rejects(() => manageSkill('status', { project: dir }), /symlinked parent/i)
+    const symlinkStatus = await manageSkill('status', { project: dir })
+    assert.equal(symlinkStatus.ok, true)
+    assert.equal(symlinkStatus.pathValid, false)
+    assert.match(symlinkStatus.pathIssue, /symlinked parent/i)
+    await assert.rejects(() => manageSkill('install', { project: dir }), /symlinked parent/i)
 
     // Also verify unrelated symlink at target leaf is treated as unmanaged
     const proj2 = resolve(dir, 'proj2')
@@ -369,4 +374,21 @@ test('CLI subprocess supports --version, --global with DESIGN_KIT_SKILL_HOME, an
     const afterRes = await execFileAsync(process.execPath, [CLI_PATH, 'status', '--global', '--json'], { env })
     assert.equal(JSON.parse(afterRes.stdout).installed, false)
   })
+
+  // Exercise raw un-canonicalized tmpdir() (e.g., macOS /var -> /private/var) for DESIGN_KIT_SKILL_HOME and --target
+  const rawHome = await mkdtemp(resolve(tmpdir(), 'design-kit-skill-raw-'))
+  try {
+    const canonicalHome = await realpath(rawHome)
+    const rawEnv = { ...process.env, DESIGN_KIT_SKILL_HOME: rawHome }
+    const envInstall = await execFileAsync(process.execPath, [CLI_PATH, 'install', '--global', '--json'], { env: rawEnv })
+    assert.equal(JSON.parse(envInstall.stdout).targetDir, resolve(canonicalHome, 'nobu-design-kit'))
+    await execFileAsync(process.execPath, [CLI_PATH, 'uninstall', '--global', '--json'], { env: rawEnv })
+
+    const rawCustomTarget = resolve(rawHome, 'custom/nobu-design-kit')
+    const targetInstall = await execFileAsync(process.execPath, [CLI_PATH, 'install', '--target', rawCustomTarget, '--json'])
+    assert.equal(JSON.parse(targetInstall.stdout).targetDir, resolve(canonicalHome, 'custom/nobu-design-kit'))
+    await execFileAsync(process.execPath, [CLI_PATH, 'uninstall', '--target', rawCustomTarget, '--json'])
+  } finally {
+    await rm(rawHome, { recursive: true, force: true })
+  }
 })

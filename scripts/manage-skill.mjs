@@ -134,7 +134,7 @@ async function findDeepestExistingAncestor(startPath) {
       if (!info.isDirectory()) {
         throw new Error(`Ancestor is not a directory: ${current}`)
       }
-      return await realpath(current)
+      return { existingPath: current, realPath: await realpath(current) }
     } catch (error) {
       if (error && error.code === 'ENOENT') {
         const parent = dirname(current)
@@ -271,9 +271,11 @@ export async function resolveValidatedTargets(options = {}) {
 
   if (target !== undefined) {
     assertNonEmptyString(target, '--target')
-    const targetDir = resolve(cwd, target)
+    const rawTargetDir = resolve(cwd, target)
+    await validateCommonTarget(rawTargetDir, protectedBase)
+    const { existingPath, realPath: anchorRealPath } = await findDeepestExistingAncestor(dirname(rawTargetDir))
+    const targetDir = resolve(anchorRealPath, relative(existingPath, rawTargetDir))
     await validateCommonTarget(targetDir, protectedBase)
-    const anchorRealPath = await findDeepestExistingAncestor(dirname(targetDir))
     const anchorInfo = await lstat(anchorRealPath, { bigint: true })
     const anchorIdentity = { dev: anchorInfo.dev, ino: anchorInfo.ino }
     await assertStableAnchor(anchorRealPath, anchorIdentity, targetDir)
@@ -313,13 +315,15 @@ export async function resolveValidatedTargets(options = {}) {
           throw new Error('DESIGN_KIT_SKILL_HOME must be an absolute path.')
         }
         const skillsParent = resolve(envHome)
-        const targetDir = resolve(skillsParent, SKILL_NAME)
+        const rawTargetDir = resolve(skillsParent, SKILL_NAME)
+        await validateCommonTarget(rawTargetDir, protectedRoots)
+        const { existingPath, realPath: anchorRealPath } = await findDeepestExistingAncestor(skillsParent)
+        const targetDir = resolve(anchorRealPath, relative(existingPath, rawTargetDir))
         await validateCommonTarget(targetDir, protectedRoots)
-        const anchorRealPath = await findDeepestExistingAncestor(skillsParent)
         const anchorInfo = await lstat(anchorRealPath, { bigint: true })
         const anchorIdentity = { dev: anchorInfo.dev, ino: anchorInfo.ino }
         await assertStableAnchor(anchorRealPath, anchorIdentity, targetDir)
-        const parentCheck = await checkDirComponent(skillsParent)
+        const parentCheck = await checkDirComponent(dirname(targetDir))
         specs.push({
           agents: [ag],
           targetDir,
