@@ -25,7 +25,7 @@ All 11 components are exported from `'design-kit'` and accept standard HTML attr
 ```
 
 ## `ControlFrame`
-- **Props**: `ComponentProps<'span'>`. Wraps native controls like `<select>` with the 4px chamfered frame and solid disabled state.
+- **Props**: `ComponentProps<'span'>`. Wraps native controls like `<select>` with the 4px chamfered frame and solid disabled state. For single-select dropdown `<select>` elements, it also aligns the chevron inset across Windows/macOS automatically (`forced-colors` restores the native arrow)—do not add custom `appearance: none` or duplicate arrows in consumer CSS.
 ```tsx
 <ControlFrame>
   <select value={theme} onChange={e => setTheme(e.target.value)}>
