@@ -1,6 +1,6 @@
 # Component API & Snippets
 
-All 11 components are exported from `'design-kit'` and accept standard HTML attributes (including `ref` and `className`) via React 19 `ComponentProps<...>`.
+All 12 components are exported from `'design-kit'` and accept standard HTML attributes (including `ref` and `className`) via React 19 `ComponentProps<...>` (or explicit typed props for `Select`).
 
 ## `Button`
 - **Props**: `variant?: 'primary' | 'secondary' | 'danger'` (default `'secondary'`), `appearance?: 'outlined' | 'quiet'` (default `'outlined'`), `busy?: boolean`, `busyLabel?: string` (default `'処理中…'`), plus `ComponentProps<'button'>`.
@@ -22,6 +22,18 @@ All 11 components are exported from `'design-kit'` and accept standard HTML attr
 ```tsx
 <Field label="表示名" value={name} onChange={e => setName(e.target.value)} hint="日英対応" />
 <Field as="textarea" rows={3} label="メモ" value={note} onChange={e => setNote(e.target.value)} />
+```
+
+## `Select`
+- **Props**: `options: readonly SelectOption<T>[]` (`{ value, label, disabled? }`), `value: T`, `onChange: (value: T) => void`, `id?: string`, `name?: string`, `placeholder?: string`, `disabled?: boolean`, `invalid?: boolean`, `className?: string`, `aria-label` / `aria-labelledby` / `aria-describedby`, `ref?: Ref<HTMLButtonElement>`. Renders a 45-degree chamfered trigger and portal listbox (`role="listbox"`) with keyboard navigation, auto-flip placement, and `forced-colors` support across all OSes/browsers.
+```tsx
+<Select
+  id="theme-select"
+  aria-labelledby="theme-select-label"
+  options={[{ value: 'dark', label: 'ダーク' }, { value: 'light', label: 'ライト' }]}
+  value={theme}
+  onChange={setTheme}
+/>
 ```
 
 ## `ControlFrame`

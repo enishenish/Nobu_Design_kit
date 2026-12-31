@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Button } from '../ui/Button/Button'
-import { ControlFrame } from '../ui/ControlFrame/ControlFrame'
+import { Select } from '../ui/Select/Select'
+import type { SelectOption } from '../ui/Select/Select'
 import { ComponentGallery } from '../preview/ComponentGallery/ComponentGallery'
 import { ChatScreen } from '../features/chat/ChatScreen/ChatScreen'
 import { chatScenarios, isChatScenario } from '../features/chat/chatTypes'
@@ -33,6 +34,19 @@ const screenLabels: Record<PreviewScreen, string> = {
   logs: 'ログ・グラフ',
   portfolio: 'プロフィール・作品',
 }
+
+const screenOptions: readonly SelectOption<PreviewScreen>[] = [
+  { value: 'components', label: screenLabels.components },
+  { value: 'chat', label: screenLabels.chat },
+  { value: 'logs', label: screenLabels.logs },
+  { value: 'portfolio', label: screenLabels.portfolio },
+]
+
+const themeOptions: readonly SelectOption<ThemePreference>[] = [
+  { value: 'dark', label: 'ダーク' },
+  { value: 'light', label: 'ライト' },
+  { value: 'system', label: 'OSに合わせる' },
+]
 
 export function App() {
   const href = useSyncExternalStore(subscribeToLocation, readHref)
@@ -141,7 +155,7 @@ export function App() {
               </p>
             </div>
             <dl className={styles.summary}>
-              <div><dt>共通部品</dt><dd>11</dd></div>
+              <div><dt>共通部品</dt><dd>12</dd></div>
               <div><dt>テーマ</dt><dd>02</dd></div>
               <div><dt>デザイン仕様</dt><dd>0.3</dd></div>
             </dl>
@@ -155,84 +169,69 @@ export function App() {
           </div>
           <div className={styles.settingsControls}>
             <div className={styles.themeControl}>
-              <label htmlFor="screen-select">画面</label>
-              <ControlFrame className={styles.themeSelectFrame}>
-                <select
-                  id="screen-select"
-                  value={location.activeScreen}
-                  onChange={event => {
-                    const value = event.target.value
-                    if (isPreviewScreen(value)) {
-                      changePreviewUrl({ type: 'screen', value })
-                      setNotice('')
-                    }
-                  }}
-                >
-                  <option value="components">部品一覧</option>
-                  <option value="chat">チャット</option>
-                  <option value="logs">ログ・グラフ</option>
-                  <option value="portfolio">プロフィール・作品</option>
-                </select>
-              </ControlFrame>
+              <label id="screen-select-label" htmlFor="screen-select">画面</label>
+              <Select
+                id="screen-select"
+                aria-labelledby="screen-select-label"
+                className={styles.themeSelectFrame}
+                options={screenOptions}
+                value={location.activeScreen}
+                onChange={value => {
+                  if (isPreviewScreen(value)) {
+                    changePreviewUrl({ type: 'screen', value })
+                    setNotice('')
+                  }
+                }}
+              />
             </div>
             {location.activeScreen !== 'components' && (
               <div className={styles.themeControl}>
-                <label htmlFor="scenario-select">シナリオ</label>
-                <ControlFrame className={styles.themeSelectFrame}>
-                  <select
-                    id="scenario-select"
-                    value={
-                      location.activeScreen === 'logs'
-                        ? logsScenario
-                        : location.activeScreen === 'portfolio'
-                          ? portfolioScenario
-                          : chatScenario
-                    }
-                    onChange={event => {
-                      const value = event.target.value
-                      if (location.activeScreen === 'logs' && isLogsScenario(value)) {
-                        changePreviewUrl({ type: 'scenario', value })
-                        setNotice('')
-                      } else if (location.activeScreen === 'portfolio' && isPortfolioScenario(value)) {
-                        changePreviewUrl({ type: 'scenario', value })
-                        setNotice('')
-                      } else if (location.activeScreen === 'chat' && isChatScenario(value)) {
-                        changePreviewUrl({ type: 'scenario', value })
-                        setNotice('')
-                      }
-                    }}
-                  >
-                    {location.activeScreen === 'logs'
-                      ? logsScenarios.map(scenario => (
-                        <option key={scenario} value={scenario}>{logsScenarioLabels[scenario]}</option>
-                      ))
+                <label id="scenario-select-label" htmlFor="scenario-select">シナリオ</label>
+                <Select
+                  id="scenario-select"
+                  aria-labelledby="scenario-select-label"
+                  className={styles.themeSelectFrame}
+                  options={
+                    location.activeScreen === 'logs'
+                      ? logsScenarios.map(scenario => ({ value: scenario, label: logsScenarioLabels[scenario] }))
                       : location.activeScreen === 'portfolio'
-                        ? portfolioScenarios.map(scenario => (
-                          <option key={scenario} value={scenario}>{portfolioScenarioLabels[scenario]}</option>
-                        ))
-                        : chatScenarios.map(scenario => (
-                          <option key={scenario} value={scenario}>{scenarioLabels[scenario]}</option>
-                        ))}
-                  </select>
-                </ControlFrame>
+                        ? portfolioScenarios.map(scenario => ({ value: scenario, label: portfolioScenarioLabels[scenario] }))
+                        : chatScenarios.map(scenario => ({ value: scenario, label: scenarioLabels[scenario] }))
+                  }
+                  value={
+                    location.activeScreen === 'logs'
+                      ? logsScenario
+                      : location.activeScreen === 'portfolio'
+                        ? portfolioScenario
+                        : chatScenario
+                  }
+                  onChange={value => {
+                    if (location.activeScreen === 'logs' && isLogsScenario(value)) {
+                      changePreviewUrl({ type: 'scenario', value })
+                      setNotice('')
+                    } else if (location.activeScreen === 'portfolio' && isPortfolioScenario(value)) {
+                      changePreviewUrl({ type: 'scenario', value })
+                      setNotice('')
+                    } else if (location.activeScreen === 'chat' && isChatScenario(value)) {
+                      changePreviewUrl({ type: 'scenario', value })
+                      setNotice('')
+                    }
+                  }}
+                />
               </div>
             )}
             <div className={styles.themeControl}>
-              <label htmlFor="theme-select">テーマ</label>
-              <ControlFrame className={styles.themeSelectFrame}>
-                <select
-                  id="theme-select"
-                  value={preference}
-                  onChange={event => {
-                    const value = event.target.value
-                    if (isTheme(value)) changeTheme(value)
-                  }}
-                >
-                  <option value="dark">ダーク</option>
-                  <option value="light">ライト</option>
-                  <option value="system">OSに合わせる</option>
-                </select>
-              </ControlFrame>
+              <label id="theme-select-label" htmlFor="theme-select">テーマ</label>
+              <Select
+                id="theme-select"
+                aria-labelledby="theme-select-label"
+                className={styles.themeSelectFrame}
+                options={themeOptions}
+                value={preference}
+                onChange={value => {
+                  if (isTheme(value)) changeTheme(value)
+                }}
+              />
             </div>
             <Button className={styles.resetButton} onClick={resetData}>
               データをリセット <span aria-hidden="true">↺</span>

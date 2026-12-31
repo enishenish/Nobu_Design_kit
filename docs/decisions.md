@@ -213,6 +213,13 @@
 - **影響**: `src/ui/ControlFrame/ControlFrame.module.css`（確認用設定・`LogFilter`・狭幅 `ChannelList` および `dist-lib/` の全 `<select>` に反映）、[components.md](components.md)（関連受入 ID: `U01` / `U04` / `U05` / `U07` / `X05` / `X07` / `X08`）。
 - **確認結果**: 自動検査 11/12 項目が合格（`build:lib`, `typecheck`, `lint`, `test:chat` 25件, `test:logs` 11件, `test:portfolio` 6件, `check:contrast` 240組, `check:design-kit`, `check:version`, `test:guardrails` 12件, `build`；なお `test:skill` は macOS の `os.tmpdir()` `/var`→`/private/var` シンボリックリンクに起因する既知の環境差 4/13 件で未変更）。Orca 内蔵ブラウザー（macOS）で 1440×900（Dark `#components`・Light `#logs`）と 390×844（Dark `#chat` 狭幅チャンネル選択含む）、`#screen-select` へのフォーカス枠表示、およびコンソールエラー 0 件を確認済み。Windows 実機での目視比較・Windows `forced-colors` 実機・200% 拡大・Firefox/Safari は未確認。
 
+## 2026-12-30：D46 単一選択専用の軽量共通 Select 部品（src/ui/Select/）の追加
+
+- **以前の内容**: 確認用設定（画面・シナリオ・テーマ）・狭幅チャンネル選択・ログ状態フィルターはすべてネイティブ `<select>` を `ControlFrame` で囲み、候補リストの描画は OS / ブラウザー標準に委ねていた（D45 で閉じた状態のシェブロン位置のみ統一）。
+- **新しい内容**: 検索入力や複数選択を持たない単一選択専用の軽量リストボックス部品 `Select`（`src/ui/Select/Select.tsx` / `Select.module.css` / `selectState.ts`）を 12 番目の共通公開部品として新設し、アプリ内 5 箇所の `<select>` および `ComponentGallery`（`04 Fields`）へ適用した。既存の `ControlFrame` + `<select>` 互換スタイルは後方互換のため維持する。
+- **理由**: macOS Safari / Chrome / Windows 間でネイティブ `<select>` のポップアップが OS 標準（角丸メニュー）のまま残り、Design Kit の 45 度カット・ダーク／ライト配色と揃わない問題を解消するため。複雑な汎用コンボボックスを作らない原則を維持しつつ、単一選択リストボックスにスコープを限定して `createPortal`（親 `clip-path` 切り抜き回避）・上下反転／スクロール追従・キーボード操作（`Enter` / `Space` / `↑` `↓` / `Home` `End` / `Esc` / `Tab` / 先頭文字タイプアヘッド）・`forced-colors`・`reduced-motion` を実装し、純粋ロジックを `selectState.test.mjs`（4 件）で固定した。
+- **影響**: `src/ui/Select/`、`src/ui/index.ts`、`src/app/App.tsx`（共通部品数 `12`）、`src/features/chat/ChannelList/ChannelList.tsx`、`src/features/logs/LogFilter/LogFilter.tsx`、`src/preview/ComponentGallery/ComponentGallery.tsx`、`package.json`（`test:select`）、`scripts/check-design-kit.test.mjs`、関連ドキュメント（関連受入 ID: `U01` / `U04` / `U05` / `U07` / `X05` / `X07` / `X08`）。
+
 ## 以後の記録形式
 
 日付、変更する判断ID、以前の内容、新しい内容、理由、影響するファイル/受入ID、実画面での確認結果を短く追記します。初期値の調整とデザイン方針の変更は区別します。

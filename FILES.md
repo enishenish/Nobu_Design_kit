@@ -16,7 +16,7 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | [docs/acceptance.md](docs/acceptance.md) | 45項目の受入条件 |
 | [docs/architecture.md](docs/architecture.md) | 配置・依存・責務・共通UI/CSS規約 |
 | [docs/components.md](docs/components.md) | 共通部品の最小契約 |
-| [docs/decisions.md](docs/decisions.md) | 判断とその理由（D01–D44） |
+| [docs/decisions.md](docs/decisions.md) | 判断とその理由（D01–D46） |
 | [docs/design.md](docs/design.md) | v0.3のデザイン規則 |
 | [docs/fixtures.md](docs/fixtures.md) | 固定データとシナリオ |
 | [docs/interactions.md](docs/interactions.md) | チャット・各用途・括弧UI部品の動作 |
@@ -129,7 +129,7 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | ファイル | 内容 |
 |---|---|
 | [Bracket.tsx](src/ui/Bracket/Bracket.tsx) / [Bracket.module.css](src/ui/Bracket/Bracket.module.css) | 左右括弧の共通装飾部品 |
-| [index.ts](src/ui/index.ts) | ライブラリ公開用エクスポート入口（11部品＋Props/Variant型） |
+| [index.ts](src/ui/index.ts) | ライブラリ公開用エクスポート入口（12部品＋Props/Variant型） |
 | [vite.lib.config.ts](vite.lib.config.ts) / [tsconfig.lib.json](tsconfig.lib.json) | ライブラリビルド・型定義出力設定（`dist-lib/`） |
 | [finalize-lib-css.mjs](scripts/finalize-lib-css.mjs) | `tokens.css` / `base.css` / `components.css` の結合・配布CSS生成 |
 | [check-design-kit.mjs](skills/nobu-design-kit/scripts/check-design-kit.mjs) / [check-design-kit.test.mjs](scripts/check-design-kit.test.mjs) | 外部依存ゼロのデザインガードレール機械検査CLI（`design-kit-check`）と単体テスト（12件） |
@@ -141,6 +141,7 @@ P0–P4および括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実�
 | [Switch.tsx](src/ui/Switch/Switch.tsx) / [Switch.module.css](src/ui/Switch/Switch.module.css) | トグルスイッチ（`role="switch"`・`locked` 対応） |
 | [Slider.tsx](src/ui/Slider/Slider.tsx) / [Slider.module.css](src/ui/Slider/Slider.module.css) | スライダー（5%刻み目盛り・縦線つまみ） |
 | [Progress.tsx](src/ui/Progress/Progress.tsx) / [Progress.module.css](src/ui/Progress/Progress.module.css) | 進捗バー（先端ハイライト・完了状態対応） |
+| [Select.tsx](src/ui/Select/Select.tsx) / [Select.module.css](src/ui/Select/Select.module.css) / [selectState.ts](src/ui/Select/selectState.ts) / [selectState.test.mjs](src/ui/Select/selectState.test.mjs) | 単一選択専用の軽量リストボックス部品（ポータル・上下反転・キーボード対応）とテスト（4件） |
 | [ControlLab.tsx](src/preview/ControlLab/ControlLab.tsx) / [ControlLab.module.css](src/preview/ControlLab/ControlLab.module.css) | 部品一覧 `07 Controls` サウンド設定見本 |
 | [実装記録](handoff/controls-bracket-2026-12-26.md) / [色の検査](handoff/contrast-controls-2026-12-26.md) | 実装・検証記録と240組のコントラスト検査結果 |
 | [Dark](handoff/screenshots/controls-dark-2026-12-26.png) / [Light](handoff/screenshots/controls-light-2026-12-26.png) | 1440×900のDark・Light `07 Controls` |

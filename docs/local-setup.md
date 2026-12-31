@@ -50,6 +50,7 @@ npm run check:design-kit
 npm run check:version
 npm run test:guardrails
 npm run test:skill
+npm run test:select
 npm run build
 npm run build:lib
 npm run preview
@@ -69,6 +70,7 @@ npm run preview
 | npm run check:design-kit | `design-kit-check` CLIを `--self` モードで本リポジトリ `src/` に実行 |
 | npm run check:version | `package.json`・`package-lock.json`・`check-design-kit.mjs`（`TOOL_VERSION`）・`SKILL.md`・`CHANGELOG.md`・`README.md` のバージョン整合を検査 |
 | npm run test:skill | `manage-skill` CLI（install / update / status / uninstall）のライフサイクル・安全性テスト13件を検査 |
+| npm run test:select | `Select` 部品の選択・キーボード探索・タイプアヘッド・上下反転配置テスト4件を検査 |
 | npm run skill:install / skill:update / skill:status / skill:uninstall | `nobu-design-kit` スキルの配置・更新・状態確認・安全削除（`-- --agent <agy|claude|codex|all>` / `-- --global` / `-- --project <dir>` / `-- --target <dir>` / `-- --copy` / `-- --link` / `-- --force` / `-- --json` / `-- --version` / `-- --help`、`$DESIGN_KIT_SKILL_HOME` 対応） |
 | npm run build | typecheck成功後にViteでdistを生成 |
 | npm run build:lib | Viteライブラリビルド・`.d.ts`生成・`dist-lib/styles.css` 等を生成 |

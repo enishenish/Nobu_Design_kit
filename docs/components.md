@@ -1,6 +1,6 @@
 # 共通部品の最小契約
 
-共通UI部品（Button、Panel、Field、ControlFrame、Status、および括弧UI部品 Bracket / Checkbox / Radio / Switch / Slider / Progress）を実装済みです。ソースは `src/ui/`、見本は `src/preview/ComponentGallery` と `src/preview/ControlLab` にあります。以下の最小契約を適用しています。
+共通UI部品（Button、Panel、Field、ControlFrame、Select、Status、および括弧UI部品 Bracket / Checkbox / Radio / Switch / Slider / Progress）を実装済みです。ソースは `src/ui/`、見本は `src/preview/ComponentGallery` と `src/preview/ControlLab` にあります。以下の最小契約を適用しています。
 
 ## 共通実装規約
 
@@ -38,7 +38,7 @@
 - 通常枠は四隅4pxの中立色の実線。共通のControlFrameで装飾層を切り欠き、入力本体と外側focusは切り抜かない。`ControlFrame` は `className` を受け取り、伸縮指定は親側に委ねる。textareaのネイティブな縦リサイズに追従する。エラー時は赤い枠に加えて具体的な文言を出す。
 - disabledはネイティブ属性を保ち、専用の中立背景・補助本文色と、ラベル内の鍵付き「変更不可」バッジで区別する。輪郭は実線で、破線は使わない。鍵は装飾扱い。変更できない理由は呼び出し元のhintから入力へ関連付ける。
 - placeholderは例示であり、ラベルの代わりにしない。
-- selectはネイティブを使い、ControlFrameで入力欄と同じ四隅4pxを適用する。複雑な独自選択UIを作らない。テーマ選択のlabelとselectはhtmlFor / idで明示的に接続する。`ControlFrame` は `ComponentProps<'span'>` を継承し、`ControlFrameProps` をエクスポートする。ドロップダウン用の単一選択selectには `appearance: none`、右余白 `var(--space-8)`、および `var(--space-3)` 内側に配置した `currentColor` のCSSシェブロン矢印を適用してWindows / macOS間の矢印位置を揃え、`forced-colors` 環境では `appearance: auto` へ戻す。
+- selectはネイティブ `<select>` + `ControlFrame` に加え、OS横断で開いた候補リストの見た目（45度カット・配色）を統一したい単一選択向けに軽量共通部品 `Select`（`SelectOption`, `SelectProps`）を提供する。複雑な検索付きコンボボックスや複数選択は作らない。テーマ・画面・シナリオ等の選択は `aria-labelledby` / `id` でラベルと接続し、ポータル描画・上下反転・キーボード操作・`forced-colors` に対応する。
 
 ## Status
 

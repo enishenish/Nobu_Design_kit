@@ -1,7 +1,7 @@
 {
   "name": "design-kit",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "exports": {
     ".": {
@@ -37,6 +37,7 @@
     "check:version": "node scripts/check-version.mjs",
     "test:guardrails": "node --test scripts/check-design-kit.test.mjs",
     "test:skill": "node --test scripts/manage-skill.test.mjs",
+    "test:select": "node --test src/ui/Select/*.test.mjs",
     "skill:install": "node scripts/manage-skill.mjs install",
     "skill:update": "node scripts/manage-skill.mjs update",
     "skill:status": "node scripts/manage-skill.mjs status",

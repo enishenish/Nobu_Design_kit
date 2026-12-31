@@ -1,6 +1,6 @@
 # Design Kit — Component Library
 
-アプリ: **v0.2.0** / デザイン仕様: **v0.3** / 更新日: 2026-12-28
+アプリ: **v0.3.0** / デザイン仕様: **v0.3** / 更新日: 2026-12-30
 
 Vite + React + TypeScript + CSS Modulesによるデザインキットです。P0（開発基盤）、P1（両テーマ・共通部品・部品一覧）、P2（チャット）、P3（ログ・グラフ）、P4（自己紹介・作品表示）、および共通括弧UI部品（`07 Controls`・`SeriesChart` 統合）の実装と内蔵ブラウザー検証を完了しています。実機IME・200%拡大・支援環境等の実機受入確認は残っています。
 
@@ -27,6 +27,7 @@ npm run check:design-kit
 npm run check:version
 npm run test:guardrails
 npm run test:skill
+npm run test:select
 npm run build
 npm run build:lib
 npm run preview
@@ -80,7 +81,7 @@ npm run preview
 
 ## 検証状況と残件
 
-現在の自動検査はすべて合格しています（`typecheck`、`lint` [`strictTypeChecked` / 境界ルール]、`build`、`build:lib`、`check:design-kit` 75ファイル、`check:version`、`test:chat` 25件、`test:logs` 11件、`test:portfolio` 6件、`test:guardrails` 12件、`test:skill` 13件〔Windows サンドボックス環境ではシンボリックリンク検証1件スキップ〕、`check:contrast` 240組）。主要なマイルストーン記録は以下を参照してください。
+現在の自動検査はすべて合格しています（`typecheck`、`lint` [`strictTypeChecked` / 境界ルール]、`build`、`build:lib`、`check:design-kit` 78ファイル、`check:version`、`test:chat` 25件、`test:logs` 11件、`test:portfolio` 6件、`test:guardrails` 12件、`test:skill` 13件〔Windows サンドボックス環境ではシンボリックリンク検証1件スキップ〕、`test:select` 4件、`check:contrast` 240組）。主要なマイルストーン記録は以下を参照してください。
 
 - 文書整合性監査・履歴アーカイブ整理・Button外縁リム仕上げ（`2a78cba`）同期: [文書監査の記録](handoff/docs-audit-2026-12-26.md)（D41・D42）
 - 括弧UI部品・`07 Controls`・`SeriesChart` 統合: [括弧UI実装記録](handoff/controls-bracket-2026-12-26.md) / [240組コントラスト検査](handoff/contrast-controls-2026-12-26.md)

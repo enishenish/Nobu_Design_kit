@@ -1,5 +1,5 @@
 import { Button } from '../../../ui/Button/Button'
-import { ControlFrame } from '../../../ui/ControlFrame/ControlFrame'
+import { Select } from '../../../ui/Select/Select'
 import { channelSendStatusLabels } from '../chatContent'
 import { channelIds, isChannelId } from '../chatTypes'
 import type { ChannelId, ChatState } from '../chatTypes'
@@ -61,16 +61,18 @@ export function ChannelList({ channelId, channels, onChange }: Props) {
       </div>
       <div className={styles.narrow}>
         <div className={`${styles.heading} ${styles.narrowHeading}`}>
-          <label htmlFor="chat-channel-select">チャンネル</label>
+          <label id="chat-channel-select-label" htmlFor="chat-channel-select">チャンネル</label>
           {totalUnread > 0 && <UnreadBadge count={totalUnread} />}
         </div>
-        <ControlFrame>
-          <select id="chat-channel-select" value={channelId} onChange={event => {
-            if (isChannelId(event.target.value)) onChange(event.target.value)
-          }}>
-            {items.map(({ id, detailText }) => <option key={id} value={id}># {id} — {detailText}</option>)}
-          </select>
-        </ControlFrame>
+        <Select
+          id="chat-channel-select"
+          aria-labelledby="chat-channel-select-label"
+          options={items.map(({ id, detailText }) => ({ value: id, label: `# ${id} — ${detailText}` }))}
+          value={channelId}
+          onChange={value => {
+            if (isChannelId(value)) onChange(value)
+          }}
+        />
       </div>
     </aside>
   )

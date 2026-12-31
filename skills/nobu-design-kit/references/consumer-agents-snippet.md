@@ -50,7 +50,7 @@ Paste this short block into the consumer repo's `AGENTS.md` so any AI agent load
 ```markdown
 ## UI Design System (`design-kit`)
 
-- UI は `design-kit`（`Button`, `Panel`, `Field`, `ControlFrame`, `Status`, `Bracket`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Progress`）と `design-kit/styles.css` を使用する。
+- UI は `design-kit`（`Button`, `Panel`, `Field`, `ControlFrame`, `Select`, `Status`, `Bracket`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Progress`）と `design-kit/styles.css` を使用する。
 - UI 実装・CSS 編集の前に `nobu-design-kit` スキルを確認すること。
 - 生の HEX 色、`border-radius`、独自ボタン、ネイティブの checkbox/radio/range/progress を書かないこと。
 - UI 変更後は必ず `npm run check:design-kit`（または `npx --no-install design-kit-check src`）を実行し、違反 0 件を確認すること。

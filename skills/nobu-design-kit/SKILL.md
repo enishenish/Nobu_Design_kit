@@ -9,7 +9,7 @@ description: >-
 
 # Nobu Design Kit Consumer Guide
 
-**Version**: `0.2.0`
+**Version**: `0.3.0`
 
 Follow these rules whenever creating or editing UI screens, CSS Modules, or forms in a consumer project.
 
@@ -24,7 +24,7 @@ import 'design-kit/styles.css'
 Import components and types from `'design-kit'`:
 
 ```tsx
-import { Button, Panel, Field, Checkbox, Radio, Switch, Slider, Progress, Status } from 'design-kit'
+import { Button, Panel, Field, Select, Checkbox, Radio, Switch, Slider, Progress, Status } from 'design-kit'
 ```
 
 - **Themes**: Dark is the default (`:root`). Switch to Light by setting `document.documentElement.dataset.theme = 'light'` (or remove `data-theme` / set `'dark'` for Dark).
@@ -37,6 +37,7 @@ import { Button, Panel, Field, Checkbox, Radio, Switch, Slider, Progress, Status
 | Primary / secondary / danger / quiet action | `Button` (`variant="primary" \| "secondary" \| "danger"`, `appearance="outlined" \| "quiet"`, `busy`) | Raw styled `<button>` for standard actions |
 | Section / card container | `Panel` (`density="comfortable" \| "compact"`, `header`, `as="section" \| "div"`) | Custom rounded cards |
 | Text input or textarea with label/hint/error | `Field` (`as="input" \| "textarea"`, `label`, `hint`, `error`, `disabled`) | Unwrapped `<input>` / `<textarea>` |
+| Single-select dropdown with consistent cross-OS popup | `Select` (`options`, `value`, `onChange`, `disabled`, `invalid`) | Unstyled OS-native dropdown when Design Kit popup is desired |
 | Custom native input wrapper (e.g. `<select>`) | `ControlFrame` | Custom border/cut wrapper |
 | Semantic status badge / inline state | `Status` (`tone="success" \| "warning" \| "danger" \| "info" \| "neutral"`) | Color-only dots without text/symbol |
 | Multi-select checkbox (with `indeterminate`) | `Checkbox` | `<input type="checkbox">` |

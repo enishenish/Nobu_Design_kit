@@ -262,13 +262,13 @@ test('CLI subprocess E2E: compliant vs non-compliant consumer projects and symli
   }
 })
 
-test('dist-lib bundle smoke test: exports 11 components, SSR markup classes match styles.css cascade', async () => {
+test('dist-lib bundle smoke test: exports 12 components, SSR markup classes match styles.css cascade', async () => {
   const distLibDir = resolve(repoRoot, 'dist-lib')
   assert.ok(existsSync(resolve(distLibDir, 'index.js')), 'Run npm run build:lib before test:guardrails')
   const lib = await import(pathToFileURL(resolve(distLibDir, 'index.js')).href)
   const expectedExports = [
     'Bracket', 'Button', 'Checkbox', 'ControlFrame', 'Field',
-    'Panel', 'Progress', 'Radio', 'Slider', 'Status', 'Switch',
+    'Panel', 'Progress', 'Radio', 'Select', 'Slider', 'Status', 'Switch',
   ]
   assert.deepEqual(Object.keys(lib).sort(), expectedExports.sort())
   for (const name of expectedExports) {
@@ -287,6 +287,11 @@ test('dist-lib bundle smoke test: exports 11 components, SSR markup classes matc
       { header: 'Title' },
       createElement(lib.Button, { variant: 'primary' }, 'Save'),
       createElement(lib.Checkbox, { label: 'Enable', checked: true, onChange: () => {} }),
+      createElement(lib.Select, {
+        options: [{ value: 'a', label: 'Alpha' }],
+        value: 'a',
+        onChange: () => {},
+      }),
     ),
   )
   const classes = [...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/))

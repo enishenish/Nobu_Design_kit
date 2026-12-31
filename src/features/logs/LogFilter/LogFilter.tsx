@@ -1,6 +1,6 @@
 import { Button } from '../../../ui/Button/Button'
-import { ControlFrame } from '../../../ui/ControlFrame/ControlFrame'
 import { Field } from '../../../ui/Field/Field'
+import { Select } from '../../../ui/Select/Select'
 import { logStatusLabels } from '../logsContent'
 import { isLogStatusFilter, logStatusFilters } from '../logsTypes'
 import type { LogStatusFilter } from '../logsTypes'
@@ -41,25 +41,19 @@ export function LogFilter({
           onChange={event => onQueryChange(event.target.value)}
         />
         <div className={styles.statusControl}>
-          <label htmlFor="log-status-filter" className={styles.statusLabel}>状態</label>
-          <ControlFrame className={styles.statusFrame}>
-            <select
-              id="log-status-filter"
-              value={status}
-              onChange={event => {
-                const value = event.target.value
-                if (isLogStatusFilter(value)) {
-                  onStatusChange(value)
-                }
-              }}
-            >
-              {logStatusFilters.map(option => (
-                <option key={option} value={option}>
-                  {logStatusLabels[option]}
-                </option>
-              ))}
-            </select>
-          </ControlFrame>
+          <label id="log-status-filter-label" htmlFor="log-status-filter" className={styles.statusLabel}>状態</label>
+          <Select
+            id="log-status-filter"
+            aria-labelledby="log-status-filter-label"
+            className={styles.statusFrame}
+            options={logStatusFilters.map(option => ({ value: option, label: logStatusLabels[option] }))}
+            value={status}
+            onChange={value => {
+              if (isLogStatusFilter(value)) {
+                onStatusChange(value)
+              }
+            }}
+          />
         </div>
         <Button
           variant="secondary"

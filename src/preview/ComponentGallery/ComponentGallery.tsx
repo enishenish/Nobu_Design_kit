@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Button } from '../../ui/Button/Button'
 import { Field } from '../../ui/Field/Field'
 import { Panel } from '../../ui/Panel/Panel'
+import { Select } from '../../ui/Select/Select'
+import type { SelectOption } from '../../ui/Select/Select'
 import { Status } from '../../ui/Status/Status'
 import { ControlLab } from '../ControlLab/ControlLab'
 import { buttonColors, initialFields, palette, resultViews, statusSamples } from './galleryContent'
@@ -27,10 +29,18 @@ function SectionTitle({ number, title, caption, id }: SectionTitleProps) {
   )
 }
 
+const environmentOptions: readonly SelectOption[] = [
+  { value: 'preview', label: 'プレビュー（Preview）' },
+  { value: 'staging', label: '検証環境（Staging）' },
+  { value: 'archived', label: 'アーカイブ（選択不可）', disabled: true },
+  { value: 'production', label: '本番環境（Production）' },
+]
+
 export function ComponentGallery() {
   const [name, setName] = useState(initialFields.name)
   const [project, setProject] = useState(initialFields.project)
   const [message, setMessage] = useState(initialFields.message)
+  const [environment, setEnvironment] = useState('preview')
   const demo = useGalleryDemo()
   const result = resultViews[demo.result]
 
@@ -150,12 +160,27 @@ export function ComponentGallery() {
               onChange={event => setMessage(event.target.value)}
               hint="Enterで改行できます。この一覧では送信しません。"
             />
-            <Field
-              label="ワークスペースID"
-              value="DK-0001"
-              hint="システムが設定するIDです。この画面では変更できません。"
-              disabled
-            />
+            <div className={styles.fieldPair}>
+              <Field
+                label="ワークスペースID"
+                value="DK-0001"
+                hint="システムが設定するIDです。この画面では変更できません。"
+                disabled
+              />
+              <div className={styles.selectField}>
+                <label id="gallery-select-label" htmlFor="gallery-select" className={styles.selectLabel}>
+                  対象環境（Select）
+                </label>
+                <Select
+                  id="gallery-select"
+                  aria-labelledby="gallery-select-label"
+                  options={environmentOptions}
+                  value={environment}
+                  onChange={setEnvironment}
+                />
+                <p className={styles.selectHint}>45度カットのリストボックス。無効項目やキーボード操作に対応。</p>
+              </div>
+            </div>
           </div>
         </Panel>
       </div>

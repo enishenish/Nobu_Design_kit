@@ -3,6 +3,18 @@
 All notable changes to Design Kit are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-30
+
+### Added
+
+- Lightweight single-select `Select` shared UI primitive (`src/ui/Select/Select.tsx`, `Select.module.css`, `selectState.ts`, `selectState.test.mjs` / `npm run test:select`), exported as the 12th component from `design-kit` with `SelectOption` / `SelectProps`, portal listbox rendering, auto-flip placement, keyboard navigation, and `forced-colors` support.
+- `--agent <agy|claude|codex|all>` multi-agent skill lifecycle support and destination path checks in `scripts/manage-skill.mjs`.
+
+### Changed
+
+- Replaced all 5 `<select>` instances (`App.tsx`, `ChannelList.tsx`, `LogFilter.tsx`) with `<Select>` and added an interactive `Select` sample in `ComponentGallery` (`04 Fields`).
+- Aligned native `<select>` chevron inset across Windows and macOS in `ControlFrame.module.css` (`D45`).
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

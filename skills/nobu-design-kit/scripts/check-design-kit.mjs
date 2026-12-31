@@ -6,7 +6,7 @@ import { parseArgs } from 'node:util'
 import { fileURLToPath } from 'node:url'
 
 const ALLOWED_WEIGHTS = new Set([400, 500, 600, 700])
-export const TOOL_VERSION = '0.2.0'
+export const TOOL_VERSION = '0.3.0'
 const ALLOWED_BREAKPOINTS = new Set([1080, 720, 360])
 const IGNORE_DIRS = new Set(['node_modules', 'dist', 'dist-lib', '.git', '.work'])
 const CSS_EXTENSIONS = new Set(['.css'])

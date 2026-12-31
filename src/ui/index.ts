@@ -22,6 +22,9 @@ export type { ProgressProps } from './Progress/Progress'
 export { Radio } from './Radio/Radio'
 export type { RadioProps } from './Radio/Radio'
 
+export { Select } from './Select/Select'
+export type { SelectOption, SelectProps } from './Select/Select'
+
 export { Slider } from './Slider/Slider'
 export type { SliderProps } from './Slider/Slider'
 
