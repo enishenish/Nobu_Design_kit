@@ -36,6 +36,10 @@ test('install -> status -> update -> uninstall lifecycle in project copy mode', 
 
     const skillStat = await stat(resolve(installed.targetDir, 'SKILL.md'))
     assert.equal(skillStat.isFile(), true)
+    for (const rel of manifest.files) {
+      const contentBuf = await readFile(resolve(installed.targetDir, ...rel.split('/')))
+      assert.equal(contentBuf.includes(13), false, `Expected LF-only line endings in ${rel}`)
+    }
 
     const st = await manageSkill('status', { project: dir })
     assert.equal(st.installed, true)
